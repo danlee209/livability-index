@@ -1,4 +1,11 @@
-export type Archetype = 'rail_suburb' | 'mid_sized_city' | 'lifestyle_uni';
+export type Archetype = 'major_metro_core' | 'rail_suburb' | 'mid_sized_city' | 'lifestyle_uni';
+
+export const ALL_ARCHETYPES: Archetype[] = [
+  'major_metro_core',
+  'rail_suburb',
+  'mid_sized_city',
+  'lifestyle_uni',
+];
 
 export type PillarKey =
   | 'economic_gravity'
@@ -179,6 +186,12 @@ export const ARCHETYPE_META: Record<
   Archetype,
   { label: string; shortLabel: string; color: string; bgTint: string }
 > = {
+  major_metro_core: {
+    label: 'Major Cities',
+    shortLabel: 'Major City',
+    color: '#27272A',
+    bgTint: '#F4F4F5',
+  },
   rail_suburb: {
     label: 'Rail Suburbs',
     shortLabel: 'Rail Suburb',

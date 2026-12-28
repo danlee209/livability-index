@@ -66,7 +66,7 @@ export const CORE_CONCEPTS: Record<string, ConceptDefinition> = {
     symbol: 'α',
     short: 'Quality outperformance vs. cost expectation from a live OLS regression of Q on ln(C).',
     detail:
-      'Every time you move a weight slider or change income tier, the app runs an Ordinary Least Squares (OLS) regression of Quality (Q) against log Monthly Carry ln(C) across all 100 cities. Value Alpha is each city’s vertical residual above or below that market-clearing trendline.',
+      'Every time you move a weight slider or change income tier, the app runs an Ordinary Least Squares (OLS) regression of Quality (Q) against log Monthly Carry ln(C) across the full universe. Value Alpha is each city’s vertical residual above or below that market-clearing trendline.',
     formula: 'α = Q_actual − Q̂(C)   where Q̂(C) = β₀ + β₁ · ln(C)',
     interpretation:
       'Positive α (green) = undervalued livability relative to cost. Negative α (red) = paying a scarcity, legacy, or hype premium.',
@@ -77,7 +77,7 @@ export const CORE_CONCEPTS: Record<string, ConceptDefinition> = {
     symbol: 'Hull',
     short: 'Non-dominated upper-left cities: no other city offers both higher Quality and lower Cost.',
     detail:
-      'Connects the mathematical frontier of best-available tradeoffs across the 100-city universe. If a city sits on the crimson Pareto Frontier line, you cannot improve Quality (Q) without paying more Monthly Carry (C), nor cut Cost without giving up Quality.',
+      'Connects the mathematical frontier of best-available tradeoffs across the universe. If a city sits on the crimson Pareto Frontier line, you cannot improve Quality (Q) without paying more Monthly Carry (C), nor cut Cost without giving up Quality.',
     interpretation:
       'Dynamically recomputed live whenever you adjust weights, mortgage rate, or household income tier.',
   },
@@ -86,7 +86,7 @@ export const CORE_CONCEPTS: Record<string, ConceptDefinition> = {
     term: 'Hard Data vs. Structured Vibes',
     short: '50/50 default split between objective public datasets (4 pillars) and Pairwise Elo ratings (5 pillars).',
     detail:
-      'Hard Data pillars are derived from public statistical agencies (BLS, Census, BTS/OpenFlights, SEDA, FBI, NOAA, EPA, FEMA) via log-transform and 1st/99th percentile winsorization. Structured Vibe pillars are rated through a 2,500-matchup pairwise LLM-judge tournament fitted with a Bradley-Terry model to eliminate grade inflation.',
+      'Hard Data pillars are derived from public statistical agencies (BLS, Census, BTS/OpenFlights, SEDA, FBI, NOAA, EPA, FEMA) via log-transform and 1st/99th percentile winsorization. Structured Vibe pillars are rated through a pairwise LLM-judge tournament fitted with a Bradley-Terry model to eliminate grade inflation.',
     interpretation:
       'Use the left weight rail or top presets to tilt toward Pure Hard Data, Vibes First, Tethered Commuter, or Full Remote.',
   },
@@ -99,22 +99,24 @@ export const CORE_CONCEPTS: Record<string, ConceptDefinition> = {
   },
 };
 
-export const ARCHETYPE_DEFINITIONS: Record<Archetype, { label: string; count: number; description: string }> = {
+export const ARCHETYPE_DEFINITIONS: Record<Archetype, { label: string; description: string }> = {
+  major_metro_core: {
+    label: 'Major Cities',
+    description:
+      'Flagship U.S. urban cores and NYC boroughs (e.g., Manhattan, Brooklyn, Queens, San Francisco, Boston, Chicago, Seattle, Washington DC) with peak job density, transit reach, and cultural infrastructure.',
+  },
   rail_suburb: {
     label: 'Rail Suburbs',
-    count: 40,
     description:
       'Walkable, transit-connected inner-ring towns orbiting major U.S. hubs (e.g., Montclair NJ, Brookline MA, Evanston IL, Mill Valley CA). High regional job gravity and rail access.',
   },
   mid_sized_city: {
     label: 'Mid-Sized Cities',
-    count: 40,
     description:
       'Self-sustaining regional hubs with independent job markets, commercial airports, and distinct urban neighborhoods (e.g., Minneapolis MN, Richmond VA, Pittsburgh PA, Raleigh NC).',
   },
   lifestyle_uni: {
     label: 'Lifestyle / Uni',
-    count: 20,
     description:
       'High-amenity outdoor, coastal, or research-university towns where nature access or campus culture anchors daily life (e.g., Boulder CO, Ann Arbor MI, Bend OR, Charlottesville VA).',
   },

@@ -5,9 +5,9 @@ import type { Topology, GeometryCollection } from 'topojson-specification';
 import { LocateFixed, MapPin, Minus, Plus } from 'lucide-react';
 import statesAtlas from 'us-atlas/states-10m.json';
 import {
+  ALL_ARCHETYPES,
   ARCHETYPE_META,
   PILLAR_LABELS,
-  type Archetype,
   type IncomeTier,
   type ScoredCity,
 } from '../lib/scoring';
@@ -371,7 +371,7 @@ export function USMap({
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-[#57534E]">
           {colorMode === 'archetype' && (
             <>
-              {(['rail_suburb', 'mid_sized_city', 'lifestyle_uni'] as Archetype[]).map((arch) => (
+              {ALL_ARCHETYPES.map((arch) => (
                 <span key={arch} className="inline-flex items-center gap-1.5">
                   <span
                     className="w-2.5 h-2.5 rounded-full inline-block"

@@ -6,7 +6,7 @@ import {
   PILLAR_DEFINITIONS,
   TELEMETRY_DEFINITIONS,
 } from '../lib/definitions';
-import { ARCHETYPE_META, HARD_PILLARS, VIBE_PILLARS, type Archetype } from '../lib/scoring';
+import { ALL_ARCHETYPES, ARCHETYPE_META, HARD_PILLARS, VIBE_PILLARS } from '../lib/scoring';
 
 interface FieldGuideModalProps {
   onClose: () => void;
@@ -282,10 +282,10 @@ export function FieldGuideModal({ onClose, initialTab = 'pillars' }: FieldGuideM
               {!q && (
                 <div className="pt-2">
                   <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#57534E] border-b border-[#DDD8CE] pb-1 mb-2.5">
-                    The Three City Archetypes (N = 100)
+                    The Four City Archetypes
                   </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    {(['rail_suburb', 'mid_sized_city', 'lifestyle_uni'] as Archetype[]).map((arch) => {
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {ALL_ARCHETYPES.map((arch) => {
                       const def = ARCHETYPE_DEFINITIONS[arch];
                       const meta = ARCHETYPE_META[arch];
                       return (
@@ -297,9 +297,6 @@ export function FieldGuideModal({ onClose, initialTab = 'pillars' }: FieldGuideM
                           <div className="flex items-baseline justify-between mb-1">
                             <span className="font-serif font-bold text-[14px] text-[#141413]">
                               {def.label}
-                            </span>
-                            <span className="font-mono text-[10.5px] text-[#57534E] num">
-                              N={def.count}
                             </span>
                           </div>
                           <p className="text-[11.5px] text-[#57534E] leading-relaxed">

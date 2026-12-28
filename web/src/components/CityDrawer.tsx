@@ -70,7 +70,7 @@ export function CityDrawer({
                   />
                 </span>
                 <div className="num font-mono text-[11px] flex items-center gap-2">
-                  <span className="text-[#78716C] text-[10px]" title="Percentile within 100-city universe">
+                  <span className="text-[#78716C] text-[10px]" title="Percentile within the full city universe">
                     P{pctile}
                   </span>
                   <span className="font-semibold text-[#141413] w-8 text-right">

@@ -10,6 +10,7 @@ import { USMap } from './components/USMap';
 import { WeightSliders } from './components/WeightSliders';
 import { CORE_CONCEPTS } from './lib/definitions';
 import {
+  ALL_ARCHETYPES,
   ARCHETYPE_META,
   DEFAULT_SLIDERS,
   WEIGHT_PRESETS,
@@ -129,7 +130,7 @@ export function App() {
   if (!dataset || !evaluation) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F9F7F2] text-[#57534E] font-mono text-xs">
-        Loading 100-city livability universe...
+        Loading livability universe...
       </div>
     );
   }
@@ -150,7 +151,7 @@ export function App() {
         <div className="px-4 lg:px-5 py-2.5 border-b border-[#EAE5DC] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-baseline gap-3">
             <h1 className="font-serif text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-[#141413]">
-              Top 100 U.S. Livability Index
+              Top {evaluation.cities.length} U.S. Livability Index
             </h1>
             <span className="hidden md:inline-block text-[11px] text-[#57534E] border-l border-[#DDD8CE] pl-3">
               Geometric Quality · OLS Value Alpha · Pareto Frontier
@@ -227,7 +228,7 @@ export function App() {
             >
               All ({evaluation.cities.length})
             </button>
-            {(['rail_suburb', 'mid_sized_city', 'lifestyle_uni'] as Archetype[]).map((arch) => {
+            {ALL_ARCHETYPES.map((arch) => {
               const active = archetypeFilter === arch;
               const count = evaluation.cities.filter((c) => c.archetype === arch).length;
               return (

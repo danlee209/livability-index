@@ -505,7 +505,7 @@ async def run_tournament(args: argparse.Namespace) -> None:
     if len(city_ids) < 2:
         raise RuntimeError("No dossiers found! Run `pipeline/build_dossiers.py` first.")
 
-    matchups_per_pillar = args.matchups_per_pillar or (20 if args.dry_run else 500)
+    matchups_per_pillar = args.matchups_per_pillar or (20 if args.dry_run else max(500, len(city_ids) * 5))
     cache = load_cache()
     sem = asyncio.Semaphore(args.concurrency)
 
