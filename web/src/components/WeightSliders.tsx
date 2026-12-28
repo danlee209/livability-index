@@ -1,4 +1,5 @@
-import { RotateCcw } from 'lucide-react';
+import { BookOpen, RotateCcw } from 'lucide-react';
+import { CORE_CONCEPTS, PILLAR_DEFINITIONS } from '../lib/definitions';
 import {
   HARD_PILLARS,
   PILLAR_LABELS,
@@ -6,6 +7,7 @@ import {
   type PillarKey,
   type WeightSliders as WeightSlidersType,
 } from '../lib/scoring';
+import { InfoTooltip } from './InfoTooltip';
 
 interface WeightSlidersProps {
   sliders: WeightSlidersType;
@@ -16,6 +18,7 @@ interface WeightSlidersProps {
   onChangeSlider: (pillar: PillarKey, value: number) => void;
   onChangeMortgageRate: (rate: number) => void;
   onReset: () => void;
+  onOpenFieldGuide?: () => void;
 }
 
 const MORTGAGE_RATES = [0.055, 0.06, 0.065, 0.07, 0.075];
@@ -29,6 +32,7 @@ export function WeightSliders({
   onChangeSlider,
   onChangeMortgageRate,
   onReset,
+  onOpenFieldGuide,
 }: WeightSlidersProps) {
   const renderGroup = (title: string, share: number, pillars: PillarKey[], accentClass: string) => (
     <div className="py-3 border-b border-[#DDD8CE] last:border-b-0">
@@ -44,15 +48,24 @@ export function WeightSliders({
         {pillars.map((key) => {
           const val = sliders[key];
           const pct = normalizedWeights[key] * 100;
+          const def = PILLAR_DEFINITIONS[key];
           return (
             <div key={key} className="group">
-              <div className="flex items-center justify-between text-[11.5px] mb-1">
-                <label
-                  htmlFor={`slider-${key}`}
-                  className="text-[#141413] font-medium truncate pr-2 cursor-pointer"
-                >
-                  {PILLAR_LABELS[key].label}
-                </label>
+              <div className="flex items-center justify-between text-[11.5px] mb-1 gap-1">
+                <div className="flex items-center gap-1 min-w-0">
+                  <label
+                    htmlFor={`slider-${key}`}
+                    className="text-[#141413] font-medium truncate cursor-pointer"
+                  >
+                    {PILLAR_LABELS[key].label}
+                  </label>
+                  <InfoTooltip
+                    title={def.title}
+                    meta={`${def.group === 'hard' ? 'Hard Data' : 'Elo Vibe'} · ${def.defaultWeightPct}%`}
+                    body={def.description}
+                    anchors={def.calibrationAnchors}
+                  />
+                </div>
                 <div className="flex items-center gap-1.5 shrink-0 num font-mono text-[11px]">
                   <span className="text-[#57534E] w-9 text-right">{pct.toFixed(1)}%</span>
                   <span className="inline-flex items-center justify-center w-5 h-4 text-[10px] font-semibold bg-[#E8E3D9] text-[#141413] rounded-[2px]">
@@ -85,11 +98,19 @@ export function WeightSliders({
     >
       <div className="px-4 py-3 border-b border-[#DDD8CE] flex items-center justify-between">
         <div>
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#141413]">
-            Pillar Weights (1–10)
-          </h2>
+          <div className="flex items-center gap-1.5">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#141413]">
+              Pillar Weights (1–10)
+            </h2>
+            <InfoTooltip
+              title={CORE_CONCEPTS.quality.term}
+              meta="Formula"
+              body={CORE_CONCEPTS.quality.detail}
+              formula={CORE_CONCEPTS.quality.formula}
+            />
+          </div>
           <p className="text-[10.5px] text-[#57534E] mt-0.5">
-            Weighted Geometric Mean · live OLS
+            Hover <span className="font-mono">?</span> for field definitions
           </p>
         </div>
         <button
@@ -107,8 +128,13 @@ export function WeightSliders({
       {/* Compact Hard vs Vibe Balance Bar */}
       <div className="px-4 py-2 border-b border-[#DDD8CE] bg-[#ECE8DF]">
         <div className="flex justify-between text-[10px] font-mono num mb-1">
-          <span className="text-[#1E40AF] font-medium">
+          <span className="text-[#1E40AF] font-medium inline-flex items-center gap-1">
             HARD {(hardWeightShare * 100).toFixed(0)}%
+            <InfoTooltip
+              title={CORE_CONCEPTS.hard_vs_vibe.term}
+              meta="50/50 Default"
+              body={CORE_CONCEPTS.hard_vs_vibe.detail}
+            />
           </span>
           <span className="text-[#0F766E] font-medium">
             VIBE {(vibeWeightShare * 100).toFixed(0)}%
@@ -133,8 +159,14 @@ export function WeightSliders({
         {/* Configurable Mortgage Rate for Cost Axis */}
         <div className="py-3 border-t border-[#DDD8CE]">
           <div className="flex items-baseline justify-between mb-2">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#57534E]">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#57534E] inline-flex items-center gap-1">
               30-Yr Mortgage Rate
+              <InfoTooltip
+                title={CORE_CONCEPTS.monthly_carry.term}
+                meta="Cost Axis C"
+                body={CORE_CONCEPTS.monthly_carry.detail}
+                formula={CORE_CONCEPTS.monthly_carry.formula}
+              />
             </span>
             <span className="num font-mono text-[11px] font-semibold text-[#141413]">
               {(mortgageRate * 100).toFixed(2)}%
@@ -163,6 +195,17 @@ export function WeightSliders({
           <p className="text-[10px] text-[#57534E] mt-1.5 leading-snug">
             Cost axis = 20% down P&amp;I + effective property tax + state/local income tax carry.
           </p>
+
+          {onOpenFieldGuide && (
+            <button
+              type="button"
+              onClick={onOpenFieldGuide}
+              className="mt-3 w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-[#141413] bg-[#F9F7F2] hover:bg-white border border-[#C9C3B8] hover:border-[#141413] rounded-[2px] transition-colors cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[#1E40AF]" />
+              Open Full Field Guide
+            </button>
+          )}
         </div>
       </div>
     </aside>

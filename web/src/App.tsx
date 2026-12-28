@@ -1,9 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
+import { BookOpen, LayoutGrid, Map as MapIcon, ScatterChart } from 'lucide-react';
 import { CityDrawer } from './components/CityDrawer';
 import { CityTable } from './components/CityTable';
 import { CompareModal } from './components/CompareModal';
+import { FieldGuideModal } from './components/FieldGuideModal';
 import { FrontierChart } from './components/FrontierChart';
+import { InfoTooltip } from './components/InfoTooltip';
+import { USMap } from './components/USMap';
 import { WeightSliders } from './components/WeightSliders';
+import { CORE_CONCEPTS } from './lib/definitions';
 import {
   ARCHETYPE_META,
   DEFAULT_SLIDERS,
@@ -18,6 +23,7 @@ import {
 } from './lib/scoring';
 
 type ArchetypeFilter = 'all' | Archetype;
+type VizView = 'both' | 'frontier' | 'map';
 
 const INCOME_TIERS: IncomeTier[] = [150000, 300000, 500000];
 
@@ -30,10 +36,12 @@ export function App() {
   const [mortgageRate, setMortgageRate] = useState<number>(0.065);
   const [sliders, setSliders] = useState<WeightSlidersType>({ ...DEFAULT_SLIDERS });
   const [activePresetId, setActivePresetId] = useState<string>('balanced');
+  const [vizView, setVizView] = useState<VizView>('both');
 
   const [selectedCityId, setSelectedCityId] = useState<string | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState<boolean>(false);
+  const [fieldGuideOpen, setFieldGuideOpen] = useState<boolean>(false);
 
   useEffect(() => {
     const embedded = (window as unknown as { __CITIES_DATA__?: CitiesDataset }).__CITIES_DATA__;
@@ -138,7 +146,7 @@ export function App() {
     <div className="min-h-screen flex flex-col bg-[#F9F7F2] text-[#141413]">
       {/* Editorial Top Masthead & Controls */}
       <header className="bg-white border-b border-[#C9C3B8] sticky top-0 z-30">
-        {/* Row 1: Title + Live Universe Status + Income Tier Toggle */}
+        {/* Row 1: Title + Field Guide + Live Universe Status + Income Tier Toggle */}
         <div className="px-4 lg:px-5 py-2.5 border-b border-[#EAE5DC] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-baseline gap-3">
             <h1 className="font-serif text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-[#141413]">
@@ -149,7 +157,7 @@ export function App() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <span
               className="hidden xl:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase px-2 py-0.5 bg-[#F2EFE8] border border-[#DDD8CE] text-[#57534E] rounded-[2px]"
               title="Structured Vibe scoring source"
@@ -159,6 +167,16 @@ export function App() {
                 ? 'Live Bradley-Terry Elo'
                 : 'Calibrated Anchors (Pre-Elo)'}
             </span>
+
+            <button
+              id="btn-open-field-guide"
+              type="button"
+              onClick={() => setFieldGuideOpen(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-[#141413] bg-[#F9F7F2] hover:bg-[#EFECE5] border border-[#C9C3B8] hover:border-[#141413] rounded-[2px] transition-colors cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[#1E40AF]" />
+              Field Guide
+            </button>
 
             {/* Household Income Toggle */}
             <div className="flex items-center gap-1.5">
@@ -273,14 +291,26 @@ export function App() {
           onChangeSlider={handleSliderChange}
           onChangeMortgageRate={setMortgageRate}
           onReset={handleReset}
+          onOpenFieldGuide={() => setFieldGuideOpen(true)}
         />
 
         <main className="flex-1 min-w-0 p-4 lg:p-5 space-y-4">
           {/* Compact Desk Telemetry Strip */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <div className="bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5">
-              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">
+            <div
+              onClick={() => topRanked && setSelectedCityId(topRanked.city_id)}
+              className={`bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5 ${
+                topRanked ? 'cursor-pointer hover:border-[#9E988C] transition-colors' : ''
+              }`}
+            >
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C] flex items-center gap-1">
                 #1 Composite Quality
+                <InfoTooltip
+                  title={CORE_CONCEPTS.quality.term}
+                  meta="1–100"
+                  body={CORE_CONCEPTS.quality.short}
+                  formula={CORE_CONCEPTS.quality.formula}
+                />
               </div>
               <div className="flex items-baseline justify-between mt-0.5">
                 <span className="font-serif font-bold text-[15px] text-[#141413] truncate pr-2">
@@ -292,9 +322,20 @@ export function App() {
               </div>
             </div>
 
-            <div className="bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5">
-              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">
+            <div
+              onClick={() => topAlpha && setSelectedCityId(topAlpha.city_id)}
+              className={`bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5 ${
+                topAlpha ? 'cursor-pointer hover:border-[#9E988C] transition-colors' : ''
+              }`}
+            >
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C] flex items-center gap-1">
                 Top Value Alpha (<span className="normal-case">α</span>)
+                <InfoTooltip
+                  title={CORE_CONCEPTS.value_alpha.term}
+                  meta="OLS Residual"
+                  body={CORE_CONCEPTS.value_alpha.detail}
+                  formula={CORE_CONCEPTS.value_alpha.formula}
+                />
               </div>
               <div className="flex items-baseline justify-between mt-0.5">
                 <span className="font-serif font-bold text-[15px] text-[#141413] truncate pr-2">
@@ -307,8 +348,13 @@ export function App() {
             </div>
 
             <div className="bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5">
-              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C] flex items-center gap-1">
                 Median Monthly Carry
+                <InfoTooltip
+                  title={CORE_CONCEPTS.monthly_carry.term}
+                  meta="$/mo"
+                  body={CORE_CONCEPTS.monthly_carry.short}
+                />
               </div>
               <div className="flex items-baseline justify-between mt-0.5">
                 <span className="num font-mono font-bold text-[16px] text-[#141413]">
@@ -321,8 +367,13 @@ export function App() {
             </div>
 
             <div className="bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5">
-              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C] flex items-center gap-1">
                 Pareto Frontier Hull
+                <InfoTooltip
+                  title={CORE_CONCEPTS.pareto_frontier.term}
+                  meta="Optimal Tradeoffs"
+                  body={CORE_CONCEPTS.pareto_frontier.detail}
+                />
               </div>
               <div className="flex items-baseline justify-between mt-0.5">
                 <span className="num font-mono font-bold text-[16px] text-[#991B1B]">
@@ -335,17 +386,71 @@ export function App() {
             </div>
           </div>
 
-          {/* Hero Visualization: Efficiency Frontier */}
-          <FrontierChart
-            visibleCities={visibleCities}
-            allCities={evaluation.cities}
-            paretoFrontier={evaluation.paretoFrontier}
-            regression={evaluation.regression}
-            incomeTier={incomeTier}
-            selectedCityId={selectedCityId}
-            compareIds={compareIds}
-            onSelectCity={(c) => setSelectedCityId(c.city_id)}
-          />
+          {/* Visualization View Switcher */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div
+              role="group"
+              aria-label="Primary visualization layout"
+              className="inline-flex border border-[#C9C3B8] rounded-[2px] overflow-hidden bg-white"
+            >
+              {(
+                [
+                  { id: 'both', label: 'Frontier + U.S. Map', icon: LayoutGrid },
+                  { id: 'frontier', label: 'Efficiency Frontier', icon: ScatterChart },
+                  { id: 'map', label: 'U.S. Map', icon: MapIcon },
+                ] as const
+              ).map(({ id, label, icon: Icon }) => {
+                const active = vizView === id;
+                return (
+                  <button
+                    key={id}
+                    id={`viz-view-${id}`}
+                    type="button"
+                    onClick={() => setVizView(id)}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#141413] text-[#F9F7F2] font-semibold'
+                        : 'text-[#57534E] hover:text-[#141413] hover:bg-[#F2EFE8]'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="text-[11px] text-[#78716C] hidden sm:inline">
+              Click any city on the frontier, map, or table to open its dossier &amp; photos.
+            </span>
+          </div>
+
+          {/* Hero Visualizations: Efficiency Frontier & U.S. Geographic Map */}
+          <div className="space-y-4">
+            {(vizView === 'both' || vizView === 'frontier') && (
+              <FrontierChart
+                visibleCities={visibleCities}
+                allCities={evaluation.cities}
+                paretoFrontier={evaluation.paretoFrontier}
+                regression={evaluation.regression}
+                incomeTier={incomeTier}
+                selectedCityId={selectedCityId}
+                compareIds={compareIds}
+                onSelectCity={(c) => setSelectedCityId(c.city_id)}
+              />
+            )}
+
+            {(vizView === 'both' || vizView === 'map') && (
+              <USMap
+                visibleCities={visibleCities}
+                allCities={evaluation.cities}
+                incomeTier={incomeTier}
+                selectedCityId={selectedCityId}
+                compareIds={compareIds}
+                onSelectCity={(c) => setSelectedCityId(c.city_id)}
+              />
+            )}
+          </div>
 
           {/* Ranked Sortable Table */}
           <CityTable
@@ -377,6 +482,9 @@ export function App() {
           onClose={() => setCompareOpen(false)}
         />
       )}
+
+      {/* Methodology & Field Definitions Modal */}
+      {fieldGuideOpen && <FieldGuideModal onClose={() => setFieldGuideOpen(false)} />}
     </div>
   );
 }

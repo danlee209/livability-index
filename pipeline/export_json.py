@@ -25,6 +25,7 @@ HARD_DATA_IN = DATA_DIR / "hard_data.json"
 MANIFEST_IN = DATA_DIR / "data_sources.json"
 ELO_FULL_IN = DATA_DIR / "elo_results.json"
 ELO_DRY_IN = DATA_DIR / "elo_results_dry_run.json"
+PHOTOS_IN = DATA_DIR / "city_photos.json"
 WEB_OUT = BASE_DIR.parent / "web" / "public" / "data" / "cities.json"
 
 PILLAR_META = [
@@ -249,6 +250,11 @@ def main() -> None:
                     base[k] = round(float(v), 1)
         vibe_scores_map[cid] = base
 
+    # --- Load Optional City Photos ---
+    city_photos: dict[str, dict[str, Any]] = (
+        json.loads(PHOTOS_IN.read_text()) if PHOTOS_IN.exists() else {}
+    )
+
     # --- Assemble Final City Records ---
     cities_out: list[dict[str, Any]] = []
     for idx, cid in enumerate(city_ids):
@@ -271,20 +277,34 @@ def main() -> None:
         matchups = elo_matchups_by_city.get(cid) or build_placeholder_matchups(
             cid, city_name_map, vibe_scores_map
         )
-
-        cities_out.append(
+        raw_photo = city_photos.get(cid)
+        photo_out = (
             {
-                "city_id": cid,
-                "name": hd["name"],
-                "state": hd["state"],
-                "archetype": hd["archetype"],
-                "fips_place": hd["fips_place"],
-                "fips_county": hd["fips_county"],
-                "lat": hd["lat"],
-                "lon": hd["lon"],
-                "nearest_hub_airport": hd["nearest_hub_airport"],
-                "anchor_metro": hd["anchor_metro"],
-                "scores": {
+                "url": raw_photo["url"],
+                "thumb_url": raw_photo["thumb_url"],
+                "width": raw_photo.get("width"),
+                "height": raw_photo.get("height"),
+                "caption": raw_photo.get("caption", f"{hd['name']}, {hd['state']}"),
+                "attribution": raw_photo.get("attribution", "Wikimedia Commons"),
+                "license": raw_photo.get("license", "Wikimedia Commons"),
+                "source_url": raw_photo.get("source_url", ""),
+            }
+            if raw_photo
+            else None
+        )
+
+        record: dict[str, Any] = {
+            "city_id": cid,
+            "name": hd["name"],
+            "state": hd["state"],
+            "archetype": hd["archetype"],
+            "fips_place": hd["fips_place"],
+            "fips_county": hd["fips_county"],
+            "lat": hd["lat"],
+            "lon": hd["lon"],
+            "nearest_hub_airport": hd["nearest_hub_airport"],
+            "anchor_metro": hd["anchor_metro"],
+            "scores": {
                     "economic_gravity": round(float(econ_scores[idx]), 1),
                     "connectivity": round(float(conn_scores[idx]), 1),
                     "civic_floor": round(float(civic_scores[idx]), 1),
@@ -336,9 +356,11 @@ def main() -> None:
                     ),
                     "vibe_source": "elo_bradley_terry" if cid in elo_ratings else dossier.get("vibe_source", "calibrated_placeholder"),
                 },
-                "elo_matchups": matchups[:6],
-            }
-        )
+            "elo_matchups": matchups[:6],
+        }
+        if photo_out is not None:
+            record["photo"] = photo_out
+        cities_out.append(record)
 
     export_doc = {
         "metadata": {

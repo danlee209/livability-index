@@ -31,6 +31,17 @@ export interface EloMatchup {
   source: string;
 }
 
+export interface CityPhoto {
+  url: string;
+  thumb_url: string;
+  width?: number;
+  height?: number;
+  caption: string;
+  attribution: string;
+  license: string;
+  source_url: string;
+}
+
 export interface CityRecord {
   city_id: string;
   name: string;
@@ -42,6 +53,7 @@ export interface CityRecord {
   lon: number;
   nearest_hub_airport: string;
   anchor_metro: string;
+  photo?: CityPhoto;
   scores: Record<PillarKey, number>;
   cost_inputs: {
     median_home_value: number;

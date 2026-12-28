@@ -353,53 +353,83 @@ export function FrontierChart({
                 const alphaPositive = d.valueAlpha >= 0;
 
                 return (
-                  <div className="bg-[#141413] text-[#F9F7F2] px-3 py-2.5 rounded-[2px] shadow-lg border border-[#2C2B29] min-w-[220px]">
-                    <div className="flex items-baseline justify-between gap-3 border-b border-[#2F2E2C] pb-1.5 mb-1.5">
-                      <div>
-                        <span className="font-mono text-[10px] text-[#A8A29E] mr-1.5">
-                          #{d.rank}
-                        </span>
-                        <span className="font-serif font-semibold text-[14px]">
-                          {d.name}, {d.state}
-                        </span>
-                      </div>
-                      {d.isPareto && (
-                        <span className="text-[9px] font-mono uppercase px-1 py-0.5 bg-[#991B1B] text-white rounded-[2px]">
-                          Pareto
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2 num font-mono text-[11px] mb-2">
-                      <div>
-                        <div className="text-[9.5px] uppercase text-[#A8A29E]">Quality Q</div>
-                        <div className="font-semibold text-[13px]">{d.quality.toFixed(1)}</div>
-                      </div>
-                      <div>
-                        <div className="text-[9.5px] uppercase text-[#A8A29E]">Carry / mo</div>
-                        <div className="font-semibold text-[13px]">{formatCurrency(d.cost)}</div>
-                      </div>
-                      <div>
-                        <div className="text-[9.5px] uppercase text-[#A8A29E]">Alpha α</div>
-                        <div
-                          className={`font-semibold text-[13px] ${
-                            alphaPositive ? 'text-[#4ADE80]' : 'text-[#F87171]'
-                          }`}
-                        >
-                          {alphaPositive ? '+' : ''}
-                          {d.valueAlpha.toFixed(1)}
+                  <div className="bg-[#141413] text-[#F9F7F2] rounded-[2px] shadow-lg border border-[#2C2B29] min-w-[232px] max-w-[260px] overflow-hidden">
+                    {d.raw.photo?.thumb_url && (
+                      <div className="w-full h-24 bg-[#222120] overflow-hidden relative">
+                        <img
+                          src={d.raw.photo.thumb_url}
+                          alt={`${d.name}, ${d.state}`}
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-transparent to-transparent" />
+                        <div className="absolute bottom-1.5 left-3 right-3 flex items-baseline justify-between gap-2">
+                          <div className="truncate">
+                            <span className="font-mono text-[10px] text-[#D6D3D1] mr-1.5">
+                              #{d.rank}
+                            </span>
+                            <span className="font-serif font-semibold text-[14px] text-white">
+                              {d.name}, {d.state}
+                            </span>
+                          </div>
+                          {d.isPareto && (
+                            <span className="text-[9px] font-mono uppercase px-1 py-0.5 bg-[#991B1B] text-white rounded-[2px] shrink-0">
+                              Pareto
+                            </span>
+                          )}
                         </div>
                       </div>
-                    </div>
+                    )}
 
-                    <div className="text-[10.5px] space-y-0.5 text-[#D6D3D1] border-t border-[#2F2E2C] pt-1.5">
-                      <div className="flex justify-between gap-2">
-                        <span className="text-[#A8A29E]">Top Pillar:</span>
-                        <span className="font-medium text-white">{d.topPillar}</span>
+                    <div className="px-3 py-2.5">
+                      {!d.raw.photo?.thumb_url && (
+                        <div className="flex items-baseline justify-between gap-3 border-b border-[#2F2E2C] pb-1.5 mb-1.5">
+                          <div>
+                            <span className="font-mono text-[10px] text-[#A8A29E] mr-1.5">
+                              #{d.rank}
+                            </span>
+                            <span className="font-serif font-semibold text-[14px]">
+                              {d.name}, {d.state}
+                            </span>
+                          </div>
+                          {d.isPareto && (
+                            <span className="text-[9px] font-mono uppercase px-1 py-0.5 bg-[#991B1B] text-white rounded-[2px]">
+                              Pareto
+                            </span>
+                          )}
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-3 gap-2 num font-mono text-[11px] mb-2">
+                        <div>
+                          <div className="text-[9.5px] uppercase text-[#A8A29E]">Quality Q</div>
+                          <div className="font-semibold text-[13px]">{d.quality.toFixed(1)}</div>
+                        </div>
+                        <div>
+                          <div className="text-[9.5px] uppercase text-[#A8A29E]">Carry / mo</div>
+                          <div className="font-semibold text-[13px]">{formatCurrency(d.cost)}</div>
+                        </div>
+                        <div>
+                          <div className="text-[9.5px] uppercase text-[#A8A29E]">Alpha α</div>
+                          <div
+                            className={`font-semibold text-[13px] ${
+                              alphaPositive ? 'text-[#4ADE80]' : 'text-[#F87171]'
+                            }`}
+                          >
+                            {alphaPositive ? '+' : ''}
+                            {d.valueAlpha.toFixed(1)}
+                          </div>
+                        </div>
                       </div>
-                      <div className="flex justify-between gap-2">
-                        <span className="text-[#A8A29E]">Lagging:</span>
-                        <span className="font-medium text-[#FCA5A5]">{d.bottomPillar}</span>
+
+                      <div className="text-[10.5px] space-y-0.5 text-[#D6D3D1] border-t border-[#2F2E2C] pt-1.5">
+                        <div className="flex justify-between gap-2">
+                          <span className="text-[#A8A29E]">Top Pillar:</span>
+                          <span className="font-medium text-white">{d.topPillar}</span>
+                        </div>
+                        <div className="flex justify-between gap-2">
+                          <span className="text-[#A8A29E]">Lagging:</span>
+                          <span className="font-medium text-[#FCA5A5]">{d.bottomPillar}</span>
+                        </div>
                       </div>
                     </div>
                   </div>

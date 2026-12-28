@@ -51,3 +51,9 @@ def test_exported_cities_json_schema():
     assert len(sample["scores"]) == 9
     assert all(1.0 <= v <= 100.0 for v in sample["scores"].values())
     assert sample["cost_inputs"]["median_home_value"] > 50_000
+    assert all(
+        isinstance(c.get("photo"), dict)
+        and c["photo"].get("url", "").startswith("https://")
+        and c["photo"].get("thumb_url", "").startswith("https://")
+        for c in doc["cities"]
+    )

@@ -247,7 +247,17 @@
           "reason": "Austin successfully weaves the Colorado River, Barton Creek, and an extensive urban trail system directly into daily neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/The_Anchorage%2C_Montclair%2C_New_Jersey.jpg/960px-The_Anchorage%2C_Montclair%2C_New_Jersey.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/The_Anchorage%2C_Montclair%2C_New_Jersey.jpg/330px-The_Anchorage%2C_Montclair%2C_New_Jersey.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 7360,
+        "height": 4912,
+        "caption": "The Anchorage, 155 Wildwood Ave. Montclair",
+        "attribution": "Jrogers123",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_Anchorage,_Montclair,_New_Jersey.jpg"
+      }
     },
     {
       "city_id": "maplewood-nj",
@@ -355,7 +365,17 @@
           "reason": "Austin integrates natural amenities like Lady Bird Lake, Barton Springs, and the greenbelt directly into urban daily life far better than Maplewood.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Maplewood_NJ_village_Dec_2005.jpg/960px-Maplewood_NJ_village_Dec_2005.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Maplewood_NJ_village_Dec_2005.jpg/330px-Maplewood_NJ_village_Dec_2005.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3008,
+        "height": 2000,
+        "caption": "Maplewood Avenue at Maplewood center, New Jersey village.",
+        "attribution": "Leifern",
+        "license": "CC BY 2.5",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Maplewood_NJ_village_Dec_2005.jpg"
+      }
     },
     {
       "city_id": "brookline-ma",
@@ -460,7 +480,17 @@
           "reason": "Berkeley features immediate, seamless integration of foothill hiking trails and canyon parks directly accessible from daily neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Coolidge_Corner_South_Side%2C_Brookline%2C_MA%2C_USA_-_panoramio.jpg/960px-Coolidge_Corner_South_Side%2C_Brookline%2C_MA%2C_USA_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Coolidge_Corner_South_Side%2C_Brookline%2C_MA%2C_USA_-_panoramio.jpg/330px-Coolidge_Corner_South_Side%2C_Brookline%2C_MA%2C_USA_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4000,
+        "height": 3000,
+        "caption": "Coolidge Corner South Side, Brookline, MA, USA",
+        "attribution": "Pesotsky",
+        "license": "CC BY 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Coolidge_Corner_South_Side,_Brookline,_MA,_USA_-_panoramio.jpg"
+      }
     },
     {
       "city_id": "ardmore-pa",
@@ -565,7 +595,17 @@
           "reason": "Ann Arbor offers superior nature integration with its exceptional ParkScore and Huron River valley weaving directly into the urban fabric.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Ardmore_Schauffele_Plaza.jpg/960px-Ardmore_Schauffele_Plaza.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Ardmore_Schauffele_Plaza.jpg/330px-Ardmore_Schauffele_Plaza.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4032,
+        "height": 3024,
+        "caption": "Ardmore Schauffele Plaza",
+        "attribution": "Ii2nmd",
+        "license": "CC0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ardmore_Schauffele_Plaza.jpg"
+      }
     },
     {
       "city_id": "bethesda-md",
@@ -672,7 +712,17 @@
           "reason": "Bethesda offers superior nature integration with direct access to the Capital Crescent Trail and Rock Creek Stream Valley parks within daily urban life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Bethesda_aerial_2019_%28dehazed%29.jpg/960px-Bethesda_aerial_2019_%28dehazed%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Bethesda_aerial_2019_%28dehazed%29.jpg/330px-Bethesda_aerial_2019_%28dehazed%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4608,
+        "height": 3456,
+        "caption": "Aerial view of Bethesda, Maryland, including the National Institutes of Health and Walter Reed National Military Medical Center campuses...",
+        "attribution": "Antony-22",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bethesda_aerial_2019_(dehazed).jpg"
+      }
     },
     {
       "city_id": "hinsdale-il",
@@ -778,7 +828,17 @@
           "reason": "Bend weaves foothills, the Deschutes River, and extensive trail networks directly into daily neighborhood life far better than suburban Hinsdale.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Downtown_Hinsdale_Illinois.jpg/960px-Downtown_Hinsdale_Illinois.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Downtown_Hinsdale_Illinois.jpg/330px-Downtown_Hinsdale_Illinois.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3264,
+        "height": 2448,
+        "caption": "Downtown Hinsdale, Illinois",
+        "attribution": "Dennisyerger84",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Hinsdale_Illinois.jpg"
+      }
     },
     {
       "city_id": "mill-valley-ca",
@@ -884,7 +944,17 @@
           "reason": "Mill Valley integrates dramatic mountain foothills, redwood canyons, and extensive trail networks directly into daily neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Mill.Valley.jpg/960px-Mill.Valley.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Mill.Valley.jpg/330px-Mill.Valley.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1078,
+        "height": 686,
+        "caption": "Mill Valley, CA",
+        "attribution": "SWENOWENSON",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mill.Valley.jpg"
+      }
     },
     {
       "city_id": "larchmont-ny",
@@ -992,7 +1062,17 @@
           "reason": "Arlington features a higher ParkScore and extensive urban trail networks like the Custis and Mount Vernon trails seamlessly integrated into daily life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Larchmont%2C_New_York.jpg/960px-Larchmont%2C_New_York.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Larchmont%2C_New_York.jpg/330px-Larchmont%2C_New_York.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 7347,
+        "height": 4898,
+        "caption": "Aerial view of Larchmont, New York, a village in Westchester County with a population of 6,630 residents.",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Larchmont,_New_York.jpg"
+      }
     },
     {
       "city_id": "madison-nj",
@@ -1099,7 +1179,17 @@
           "reason": "Charlottesville integrates the Rivanna River and access to the Blue Ridge foothills directly into daily life better than suburban Madison.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Madison_New_Jersey_downtown.jpg/960px-Madison_New_Jersey_downtown.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Madison_New_Jersey_downtown.jpg/330px-Madison_New_Jersey_downtown.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3008,
+        "height": 2000,
+        "caption": "Madison, NJ",
+        "attribution": "Wikimedia Commons contributor",
+        "license": "CC BY-SA 2.5",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Madison_New_Jersey_downtown.jpg"
+      }
     },
     {
       "city_id": "metuchen-nj",
@@ -1206,7 +1296,17 @@
           "reason": "Charleston offers greater coastal and tidal creek access woven into the urban fabric compared to Metuchen's suburban green spaces.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Metuchen1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Metuchen1.jpg/330px-Metuchen1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 527,
+        "caption": "Main Street, Metuchen, New Jersey (April morning)",
+        "attribution": "Metuchenpic",
+        "license": "CC0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Metuchen1.jpg"
+      }
     },
     {
       "city_id": "media-pa",
@@ -1311,7 +1411,17 @@
           "reason": "Asheville integrates mountainous topography and abundant urban parks directly into daily life, scoring much higher on ParkScore than Media.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/State_Street_EB_past_Olive_Street_Media_PA.jpeg/960px-State_Street_EB_past_Olive_Street_Media_PA.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/State_Street_EB_past_Olive_Street_Media_PA.jpeg/330px-State_Street_EB_past_Olive_Street_Media_PA.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4032,
+        "height": 3024,
+        "caption": "Eastbound State Street, which also carries SEPTA’s Route 101 (D1) trolley line, past the intersection with Olive Street in Media, Pennsyl...",
+        "attribution": "Dough4872",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:State_Street_EB_past_Olive_Street_Media_PA.jpeg"
+      }
     },
     {
       "city_id": "collingswood-nj",
@@ -1416,7 +1526,17 @@
           "reason": "Bronxville integrates the Bronx River pathways and parklands directly into its compact walkable fabric, offering superior natural access for daily life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Collingswood_Commercial_Historic_District.jpg/960px-Collingswood_Commercial_Historic_District.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Collingswood_Commercial_Historic_District.jpg/330px-Collingswood_Commercial_Historic_District.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3197,
+        "height": 2398,
+        "caption": "View of Collingswood Commercial Historic District, Collingswood, New Jersey, looking north from approximately 923 Haddon Avenue.",
+        "attribution": "Saucemaster",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Collingswood_Commercial_Historic_District.jpg"
+      }
     },
     {
       "city_id": "evanston-il",
@@ -1522,7 +1642,17 @@
           "reason": "Evanston features extensive lakefront access and parks integrated directly into daily neighborhood life, outperforming Ardmore's park score and natural amenities.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Fountain_Square_Evanston.jpg/960px-Fountain_Square_Evanston.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Fountain_Square_Evanston.jpg/330px-Fountain_Square_Evanston.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3888,
+        "height": 2592,
+        "caption": "View of Fountain Square in Evanston, Illinois looking south-southeast towards Chicago and Lake Michigan",
+        "attribution": "Madcoverboy ( talk )",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fountain_Square_Evanston.jpg"
+      }
     },
     {
       "city_id": "kirkwood-mo",
@@ -1627,7 +1757,17 @@
           "reason": "Arlington boasts a superior ParkScore of 92 and extensive urban trail networks woven directly into dense walkable neighborhoods.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Kirkwood_Park%2C_Missouri.jpg/960px-Kirkwood_Park%2C_Missouri.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Kirkwood_Park%2C_Missouri.jpg/330px-Kirkwood_Park%2C_Missouri.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6000,
+        "height": 4000,
+        "caption": "The park in Kirkwood, Missouri. City Hall can be seen in the background. October 2026",
+        "attribution": "TCP04",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kirkwood_Park,_Missouri.jpg"
+      }
     },
     {
       "city_id": "decatur-ga",
@@ -1732,7 +1872,17 @@
           "reason": "Boulder serves as the calibration anchor for this pillar, seamlessly integrating world-class foothills and trail networks directly into daily neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Decatur_Square.JPG/960px-Decatur_Square.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Decatur_Square.JPG/330px-Decatur_Square.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5456,
+        "height": 3064,
+        "caption": "Downtown Decatur, Georgia, USA",
+        "attribution": "Lincolnh",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Decatur_Square.JPG"
+      }
     },
     {
       "city_id": "summit-nj",
@@ -1839,7 +1989,17 @@
           "reason": "Alexandria offers superior integration with the Potomac River waterfront and extensive regional trail networks embedded directly into daily life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/SummitDowntownSep.jpg/960px-SummitDowntownSep.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/SummitDowntownSep.jpg/330px-SummitDowntownSep.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4032,
+        "height": 2471,
+        "caption": "Summmit downtown on Springfield Avenue",
+        "attribution": "AZacharyZ",
+        "license": "CC0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:SummitDowntownSep.jpg"
+      }
     },
     {
       "city_id": "ridgewood-nj",
@@ -1947,7 +2107,17 @@
           "reason": "Alexandria offers superior integration with natural waterfronts and parks, boasting a higher ParkScore and extensive trail access compared to Ridgewood.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/VAN_DIEN_HOUSE%2C_RIDGEWOOD%2C_BERGEN_COUNTY.jpg/960px-VAN_DIEN_HOUSE%2C_RIDGEWOOD%2C_BERGEN_COUNTY.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/VAN_DIEN_HOUSE%2C_RIDGEWOOD%2C_BERGEN_COUNTY.jpg/330px-VAN_DIEN_HOUSE%2C_RIDGEWOOD%2C_BERGEN_COUNTY.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2784,
+        "height": 1848,
+        "caption": "PROPERTY WAS ACQUIRED BY GARRET VAN DIEN IN 1817 AND ONE OF HIS DESCENDANT BUILT THE HOUSE USING A COMBINATION OF 18TH AND 19TH CENTURY A...",
+        "attribution": "J",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:VAN_DIEN_HOUSE,_RIDGEWOOD,_BERGEN_COUNTY.jpg"
+      }
     },
     {
       "city_id": "hoboken-nj",
@@ -2055,7 +2225,17 @@
           "reason": "Boulder epitomizes mountain and trail integration directly into daily life, setting the calibration standard for nature access.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Hoboken_November_2021_010.jpg/960px-Hoboken_November_2021_010.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Hoboken_November_2021_010.jpg/330px-Hoboken_November_2021_010.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4680,
+        "height": 3120,
+        "caption": "View of Hudson Street to the north, Hoboken , New Jersey .",
+        "attribution": "King of Hearts",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hoboken_November_2021_010.jpg"
+      }
     },
     {
       "city_id": "bronxville-ny",
@@ -2163,7 +2343,17 @@
           "reason": "Asheville integrates mountain access, rivers, and an exceptional ParkScore of 86 directly into daily life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bronxville%2C_NY_%2854548251293%29.jpg/960px-Bronxville%2C_NY_%2854548251293%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bronxville%2C_NY_%2854548251293%29.jpg/330px-Bronxville%2C_NY_%2854548251293%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 9504,
+        "height": 6336,
+        "caption": "Bronxville, NY",
+        "attribution": "ajay_suresh",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bronxville,_NY_(54548251293).jpg"
+      }
     },
     {
       "city_id": "tarrytown-ny",
@@ -2271,7 +2461,17 @@
           "reason": "Berkeley seamlessly integrates regional trails and immediate access to the Berkeley Hills directly into daily urban neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tarrytown_station_from_north_overpass.jpg/960px-Tarrytown_station_from_north_overpass.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tarrytown_station_from_north_overpass.jpg/330px-Tarrytown_station_from_north_overpass.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3264,
+        "height": 1836,
+        "caption": "Tarrytown station from north overpass",
+        "attribution": "Xnatedawgx",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tarrytown_station_from_north_overpass.jpg"
+      }
     },
     {
       "city_id": "rye-ny",
@@ -2379,7 +2579,17 @@
           "reason": "Asheville integrates dramatic mountain topography, rivers, and extensive trails directly into daily urban life far better than Rye.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Rye%2C_New_York.jpg/960px-Rye%2C_New_York.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Rye%2C_New_York.jpg/330px-Rye%2C_New_York.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6946,
+        "height": 4961,
+        "caption": "Aerial view of downtown Rye, New York, a city of 16,592 residents in Westchester County on Long Island Sound.",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Rye,_New_York.jpg"
+      }
     },
     {
       "city_id": "westport-ct",
@@ -2485,7 +2695,17 @@
           "reason": "Ann Arbor integrates nature directly into daily life via its extensive park system and Huron River corridor, outperforming Westport's coastal exclusivity.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Westport%2C_Connecticut_downtown.jpg/960px-Westport%2C_Connecticut_downtown.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Westport%2C_Connecticut_downtown.jpg/330px-Westport%2C_Connecticut_downtown.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5256,
+        "height": 3680,
+        "caption": "Aerial view of Westport, Connecticut",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Westport,_Connecticut_downtown.jpg"
+      }
     },
     {
       "city_id": "cambridge-ma",
@@ -2590,7 +2810,17 @@
           "reason": "Cambridge integrates the Charles River and extensive park systems directly into dense urban neighborhoods better than Alexandria.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/2017_City_Hall_from_south%2C_Cambridge%2C_Massachusetts.jpg/960px-2017_City_Hall_from_south%2C_Cambridge%2C_Massachusetts.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/2017_City_Hall_from_south%2C_Cambridge%2C_Massachusetts.jpg/330px-2017_City_Hall_from_south%2C_Cambridge%2C_Massachusetts.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4349,
+        "height": 3456,
+        "caption": "Cambridge City Hall , located at 795 Massachusetts Avenue between Inman and Bigelow Streets in Cambridge, Massachusetts, was built in 188...",
+        "attribution": "Beyond My Ken",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2017_City_Hall_from_south,_Cambridge,_Massachusetts.jpg"
+      }
     },
     {
       "city_id": "somerville-ma",
@@ -2695,7 +2925,17 @@
           "reason": "Baltimore integrates major natural assets like the Inner Harbor, Gwynns Falls Trail, and Druid Hill Park directly into urban neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Davis_Square_looking_north_down_Holland_Street_2.jpg/960px-Davis_Square_looking_north_down_Holland_Street_2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Davis_Square_looking_north_down_Holland_Street_2.jpg/330px-Davis_Square_looking_north_down_Holland_Street_2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 8256,
+        "height": 5504,
+        "caption": "Davis Square in Somerville, looking north up Holland St.",
+        "attribution": "4300streetcar",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Davis_Square_looking_north_down_Holland_Street_2.jpg"
+      }
     },
     {
       "city_id": "newton-ma",
@@ -2800,7 +3040,17 @@
           "reason": "Newton features superior park scores and natural integration woven into its dense suburban fabric compared to Decatur.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/City_Hall_in_Newton%2C_Massachusetts.jpg/960px-City_Hall_in_Newton%2C_Massachusetts.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/City_Hall_in_Newton%2C_Massachusetts.jpg/330px-City_Hall_in_Newton%2C_Massachusetts.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3000,
+        "height": 2000,
+        "caption": "Newton City Hall in Massachusetts, closer view. 1000 Commonwealth Avenue, Newton Centre.",
+        "attribution": "Kenneth C. Zirkel",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:City_Hall_in_Newton,_Massachusetts.jpg"
+      }
     },
     {
       "city_id": "narberth-pa",
@@ -2905,7 +3155,17 @@
           "reason": "Buffalo integrates extensive waterfront parks and the Olmsted system directly into urban neighborhoods, whereas Narberth lacks significant natural features locally.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Narberth%2C_PA_SEPTA_Train_Station.jpg/960px-Narberth%2C_PA_SEPTA_Train_Station.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Narberth%2C_PA_SEPTA_Train_Station.jpg/330px-Narberth%2C_PA_SEPTA_Train_Station.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1504,
+        "height": 1000,
+        "caption": "Narberth, PA Southeast Pennsylvania Transportation Authority (SEPTA) commuter rail station",
+        "attribution": "Bruce C. Cooper",
+        "license": "CC BY 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Narberth,_PA_SEPTA_Train_Station.jpg"
+      }
     },
     {
       "city_id": "swarthmore-pa",
@@ -3010,7 +3270,17 @@
           "reason": "Brookline offers exceptional urban nature integration with 60 parks within 2km and a high ParkScore of 88, woven directly into daily neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Parrish_Hall.jpg/960px-Parrish_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Parrish_Hall.jpg/330px-Parrish_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2592,
+        "height": 1944,
+        "caption": "Parrish Hall at the center of the en:Swarthmore College campus. Picture taken by me during Ride the Tide, en:2006 .",
+        "attribution": "Ugen64 at English Wikipedia",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Parrish_Hall.jpg"
+      }
     },
     {
       "city_id": "takoma-park-md",
@@ -3117,7 +3387,17 @@
           "reason": "Takoma Park offers superior pedestrian connectivity and integrated green spaces like Sligo Creek Park woven directly into daily life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Takoma_Park_downtown.JPG/960px-Takoma_Park_downtown.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Takoma_Park_downtown.JPG/330px-Takoma_Park_downtown.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4608,
+        "height": 2306,
+        "caption": "The downtown Takoma Park, Maryland",
+        "attribution": "Farragutful",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Takoma_Park_downtown.JPG"
+      }
     },
     {
       "city_id": "alexandria-va",
@@ -3224,7 +3504,17 @@
           "reason": "Alexandria offers superior park accessibility and trail integration along the Potomac River compared to Burlingame's bay-edge setting.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Old_Town_Alexandria_from_George_Washington_Masonic_National_Memorial.jpg/960px-Old_Town_Alexandria_from_George_Washington_Masonic_National_Memorial.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Old_Town_Alexandria_from_George_Washington_Masonic_National_Memorial.jpg/330px-Old_Town_Alexandria_from_George_Washington_Masonic_National_Memorial.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2272,
+        "height": 1704,
+        "caption": "The Old Town district of Alexandria, Virginia as seen from the observation deck of the George Washington Masonic National Memorial.",
+        "attribution": "Ben Schumin",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Old_Town_Alexandria_from_George_Washington_Masonic_National_Memorial.jpg"
+      }
     },
     {
       "city_id": "arlington-va",
@@ -3331,7 +3621,17 @@
           "reason": "Burlington weaves Lake Champlain and extensive regional trail networks directly into daily 10-minute neighborhood life effortlessly.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Rosslyn_from_Georgetown_1.jpg/960px-Rosslyn_from_Georgetown_1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Rosslyn_from_Georgetown_1.jpg/330px-Rosslyn_from_Georgetown_1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4867,
+        "height": 2692,
+        "caption": "Rossyln viewed from Georgetown Waterfront Park in June 2026",
+        "attribution": "Theodore Christopher",
+        "license": "CC0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Rosslyn_from_Georgetown_1.jpg"
+      }
     },
     {
       "city_id": "oak-park-il",
@@ -3437,7 +3737,17 @@
           "reason": "Asheville integrates mountain access, rivers, and an exceptional ParkScore of 86 directly into daily life, unlike suburban Oak Park.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Lake_Street_at_dusk%2C_Oak_Park.jpg/960px-Lake_Street_at_dusk%2C_Oak_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Lake_Street_at_dusk%2C_Oak_Park.jpg/330px-Lake_Street_at_dusk%2C_Oak_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3264,
+        "height": 2448,
+        "caption": "Lake Street at dusk",
+        "attribution": "Dennisyerger84",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Street_at_dusk,_Oak_Park.jpg"
+      }
     },
     {
       "city_id": "la-grange-il",
@@ -3543,7 +3853,17 @@
           "reason": "Ann Arbor offers superior nature integration with a high ParkScore of 90 and extensive urban parks woven directly into daily neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Lyons_Township_Hall_%285978130193%29.jpg/960px-Lyons_Township_Hall_%285978130193%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Lyons_Township_Hall_%285978130193%29.jpg/330px-Lyons_Township_Hall_%285978130193%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3648,
+        "height": 2736,
+        "caption": "Lyons Township Town Hall, now the La Grange Town Hall (1899).",
+        "attribution": "Teemu008 from Palatine, Illinois",
+        "license": "CC BY-SA 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lyons_Township_Hall_(5978130193).jpg"
+      }
     },
     {
       "city_id": "naperville-il",
@@ -3649,7 +3969,17 @@
           "reason": "Arlington boasts superior park access with a higher ParkScore of 92 and more integrated urban green spaces woven into daily neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Naperville_IL_Skyline_2022.jpg/960px-Naperville_IL_Skyline_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Naperville_IL_Skyline_2022.jpg/330px-Naperville_IL_Skyline_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3908,
+        "height": 2217,
+        "caption": "The skyline of Naperville, IL in 2022.",
+        "attribution": "Sea Cow",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Naperville_IL_Skyline_2022.jpg"
+      }
     },
     {
       "city_id": "shaker-heights-oh",
@@ -3754,7 +4084,17 @@
           "reason": "Bellingham offers exceptional daily nature integration with extensive coastal trails and parks woven directly into the urban fabric.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Shaker_Heights_Houses.jpg/960px-Shaker_Heights_Houses.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Shaker_Heights_Houses.jpg/330px-Shaker_Heights_Houses.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2816,
+        "height": 1801,
+        "caption": "A picture of 3 houses across from green lake in Shaker Heights, Ohio , USA.",
+        "attribution": "Spencer",
+        "license": "CC BY-SA 2.5",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shaker_Heights_Houses.jpg"
+      }
     },
     {
       "city_id": "royal-oak-mi",
@@ -3859,7 +4199,17 @@
           "reason": "La Grange features a slightly higher ParkScore and better integrated natural green spaces within its dense suburban fabric compared to Royal Oak.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Downtown_Royal_Oak_%282020%29.jpg/960px-Downtown_Royal_Oak_%282020%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Downtown_Royal_Oak_%282020%29.jpg/330px-Downtown_Royal_Oak_%282020%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5472,
+        "height": 3078,
+        "caption": "Downtown Royal Oak, Michigan (2020) at night looking south toward Detroit",
+        "attribution": "Lrgjr72",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Royal_Oak_(2020).jpg"
+      }
     },
     {
       "city_id": "berkeley-ca",
@@ -3966,7 +4316,17 @@
           "reason": "Berkeley features immediate, seamless integration of foothill hiking trails and canyon parks directly accessible from daily neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Berkeley_cityscape.jpg/960px-Berkeley_cityscape.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Berkeley_cityscape.jpg/330px-Berkeley_cityscape.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5966,
+        "height": 2453,
+        "caption": "The City of Berkeley with San Francisco and the bay in the background.",
+        "attribution": "pedrik",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Berkeley_cityscape.jpg"
+      }
     },
     {
       "city_id": "burlingame-ca",
@@ -4073,7 +4433,17 @@
           "reason": "Alexandria offers superior park accessibility and trail integration along the Potomac River compared to Burlingame's bay-edge setting.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/BBB2.jpg/960px-BBB2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/BBB2.jpg/330px-BBB2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1204,
+        "height": 800,
+        "caption": "Burlingame Avenue",
+        "attribution": "Javelinca",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:BBB2.jpg"
+      }
     },
     {
       "city_id": "palo-alto-ca",
@@ -4180,7 +4550,17 @@
           "reason": "Palo Alto integrates foothills and extensive park networks directly into daily life better than Austin's scattered urban green spaces.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Ramona_Street_Architectural_District%2C_261_Hamilton_St.%2C_Palo_Alto%2C_CA_5-27-2012_2-20-25_PM.JPG/960px-Ramona_Street_Architectural_District%2C_261_Hamilton_St.%2C_Palo_Alto%2C_CA_5-27-2012_2-20-25_PM.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Ramona_Street_Architectural_District%2C_261_Hamilton_St.%2C_Palo_Alto%2C_CA_5-27-2012_2-20-25_PM.JPG/330px-Ramona_Street_Architectural_District%2C_261_Hamilton_St.%2C_Palo_Alto%2C_CA_5-27-2012_2-20-25_PM.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3072,
+        "height": 2115,
+        "caption": "w:National Register of Historic Places listings in Santa Clara County, California Ramona Street Architectural District, Hamilton Building...",
+        "attribution": "Sanfranman59",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ramona_Street_Architectural_District,_261_Hamilton_St.,_Palo_Alto,_CA_5-27-2012_2-20-25_PM.JPG"
+      }
     },
     {
       "city_id": "pasadena-ca",
@@ -4286,7 +4666,17 @@
           "reason": "Pasadena integrates mountain foothills and the Arroyo Seco directly into daily urban life better than Arlington's urban parks.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Pasadena_City_Hall_David_Wakely_%28cropped%29.jpg/960px-Pasadena_City_Hall_David_Wakely_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Pasadena_City_Hall_David_Wakely_%28cropped%29.jpg/330px-Pasadena_City_Hall_David_Wakely_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3000,
+        "height": 1639,
+        "caption": "Pasadena City Hall",
+        "attribution": "David Wakely",
+        "license": "CC BY-SA 2.5",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pasadena_City_Hall_David_Wakely_(cropped).jpg"
+      }
     },
     {
       "city_id": "edmonds-wa",
@@ -4391,7 +4781,17 @@
           "reason": "Edmonds integrates Puget Sound coastlines, beaches, and mountain views directly into daily neighborhood life better than Bethesda.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Edmonds%2C_WA_downtown.jpg/960px-Edmonds%2C_WA_downtown.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Edmonds%2C_WA_downtown.jpg/330px-Edmonds%2C_WA_downtown.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4000,
+        "height": 2250,
+        "caption": "The downtown area of Edmonds, WA.",
+        "attribution": "Sea Cow",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Edmonds,_WA_downtown.jpg"
+      }
     },
     {
       "city_id": "raleigh-nc",
@@ -4496,7 +4896,17 @@
           "reason": "Ann Arbor features exceptional park access and an integrated green network directly woven into daily urban life, outperforming Raleigh.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Raleigh_Skyline.jpg/960px-Raleigh_Skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Raleigh_Skyline.jpg/330px-Raleigh_Skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4000,
+        "height": 2250,
+        "caption": "The Raleigh skyline as viewed from Dorothea Dix Park.",
+        "attribution": "Abhiram Juvvadi",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Raleigh_Skyline.jpg"
+      }
     },
     {
       "city_id": "minneapolis-mn",
@@ -4601,7 +5011,17 @@
           "reason": "Minneapolis features an exceptional ParkScore of 96 and world-class lake and creek trails woven directly into daily urban life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Minneapolis_Skyline_looking_south.jpg/960px-Minneapolis_Skyline_looking_south.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Minneapolis_Skyline_looking_south.jpg/330px-Minneapolis_Skyline_looking_south.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4828,
+        "height": 2672,
+        "caption": "View of the Minneapolis Skyline and the Mississippi River from North Minneapolis",
+        "attribution": "BpA9543",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Minneapolis_Skyline_looking_south.jpg"
+      }
     },
     {
       "city_id": "richmond-va",
@@ -4706,7 +5126,17 @@
           "reason": "Richmond features the James River and extensive urban trail systems woven directly into daily neighborhood life, outperforming Grand Rapids on our calibration anchor.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/A_downtown_view_of_Richmond%2C_VA.jpg/960px-A_downtown_view_of_Richmond%2C_VA.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/A_downtown_view_of_Richmond%2C_VA.jpg/330px-A_downtown_view_of_Richmond%2C_VA.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5424,
+        "height": 3484,
+        "caption": "A downtown view of Richmond, VA",
+        "attribution": "Bruce Emmerling",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:A_downtown_view_of_Richmond,_VA.jpg"
+      }
     },
     {
       "city_id": "pittsburgh-pa",
@@ -4811,7 +5241,17 @@
           "reason": "Pittsburgh integrates dramatic topography, rivers, and extensive trail networks directly into daily urban life much more prominently than Arlington.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Ascending_the_Duquesne_Incline.jpg/960px-Ascending_the_Duquesne_Incline.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Ascending_the_Duquesne_Incline.jpg/330px-Ascending_the_Duquesne_Incline.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 7360,
+        "height": 4912,
+        "caption": "Ascending the Duquesne Incline on Mount Washington .",
+        "attribution": "Dllu",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ascending_the_Duquesne_Incline.jpg"
+      }
     },
     {
       "city_id": "denver-co",
@@ -4916,7 +5356,17 @@
           "reason": "Denver integrates mountain foothills, extensive urban trails, and a high ParkScore directly into daily neighborhood life much better than Durham.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Denver%2C_Colorado_skyline_%28cropped_3x5%29.jpg/960px-Denver%2C_Colorado_skyline_%28cropped_3x5%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Denver%2C_Colorado_skyline_%28cropped_3x5%29.jpg/330px-Denver%2C_Colorado_skyline_%28cropped_3x5%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6439,
+        "height": 3863,
+        "caption": "Skyline of Denver, Colorado, the 19th-most populous city in the United States (715,522).",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Denver,_Colorado_skyline_(cropped_3x5).jpg"
+      }
     },
     {
       "city_id": "austin-tx",
@@ -5021,7 +5471,17 @@
           "reason": "Boise integrates the foothills and the Boise River Greenbelt directly into daily urban life far better than Austin.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Skyline_of_Austin%2C_Texas_%28cropped%29.jpg/960px-Skyline_of_Austin%2C_Texas_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Skyline_of_Austin%2C_Texas_%28cropped%29.jpg/330px-Skyline_of_Austin%2C_Texas_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 10242,
+        "height": 5636,
+        "caption": "The skyline of Austin, the capital city of Texas. With a population of 961,855, it's the 13th-most populous city in the U.S.",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Austin,_Texas_(cropped).jpg"
+      }
     },
     {
       "city_id": "charlotte-nc",
@@ -5126,7 +5586,17 @@
           "reason": "Bend weaves nature and mountain access directly into daily life with a top-tier ParkScore of 94, unlike Charlotte.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Uptown_Charlotte_2018_taking_by_DJI_Phantom_4_pro.jpg/960px-Uptown_Charlotte_2018_taking_by_DJI_Phantom_4_pro.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Uptown_Charlotte_2018_taking_by_DJI_Phantom_4_pro.jpg/330px-Uptown_Charlotte_2018_taking_by_DJI_Phantom_4_pro.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4853,
+        "height": 3065,
+        "caption": "Beautiful Uptown Charlotte",
+        "attribution": "Precisionviews",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Uptown_Charlotte_2018_taking_by_DJI_Phantom_4_pro.jpg"
+      }
     },
     {
       "city_id": "nashville-tn",
@@ -5231,7 +5701,17 @@
           "reason": "Boise integrates the Foothills and the Boise River Greenbelt directly into daily neighborhood life far better than Nashville.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Nashville_from_Cumberland_River_September_2026_005.jpg/960px-Nashville_from_Cumberland_River_September_2026_005.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Nashville_from_Cumberland_River_September_2026_005.jpg/330px-Nashville_from_Cumberland_River_September_2026_005.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5440,
+        "height": 3060,
+        "caption": "Aerial view of the skyline of Nashville , Tennessee , from the Cumberland River , anchored prominently by the John Seigenthaler Pedestria...",
+        "attribution": "King of Hearts",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nashville_from_Cumberland_River_September_2026_005.jpg"
+      }
     },
     {
       "city_id": "portland-me",
@@ -5334,7 +5814,17 @@
           "reason": "Boulder serves as the calibration anchor for this pillar, with foothills, extensive trail networks, and open space seamlessly integrated into daily life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/TheOldPort.jpg/960px-TheOldPort.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/TheOldPort.jpg/330px-TheOldPort.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3872,
+        "height": 2592,
+        "caption": "Old Port in Portland, Maine courtesy of PhilipC's photostream",
+        "attribution": "PhilipC",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:TheOldPort.jpg"
+      }
     },
     {
       "city_id": "madison-wi",
@@ -5437,7 +5927,17 @@
           "reason": "Bend weaves foothills, trails, and the Deschutes River directly into daily life with a stellar ParkScore of 94.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Aerial_View_of_Campus%2C_with_Helen_C._White_Hall_in_foreground_%2814070186173%29.jpg/960px-Aerial_View_of_Campus%2C_with_Helen_C._White_Hall_in_foreground_%2814070186173%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Aerial_View_of_Campus%2C_with_Helen_C._White_Hall_in_foreground_%2814070186173%29.jpg/330px-Aerial_View_of_Campus%2C_with_Helen_C._White_Hall_in_foreground_%2814070186173%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1000,
+        "height": 667,
+        "caption": "The Lake Mendota shoreline is pictured in an aerial view of the University of Wisconsin-Madison campus looking toward the downtown Madiso...",
+        "attribution": "college.library",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Campus,_with_Helen_C._White_Hall_in_foreground_(14070186173).jpg"
+      }
     },
     {
       "city_id": "salt-lake-city-ut",
@@ -5542,7 +6042,17 @@
           "reason": "Salt Lake City integrates dramatic mountain foothills and extensive trail systems directly into daily urban life far better than Ann Arbor.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/SLC_Skyline_2024.jpg/960px-SLC_Skyline_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/SLC_Skyline_2024.jpg/330px-SLC_Skyline_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3000,
+        "height": 1395,
+        "caption": "Salt Lake City skyline view",
+        "attribution": "Invictus323",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:SLC_Skyline_2024.jpg"
+      }
     },
     {
       "city_id": "columbus-oh",
@@ -5647,7 +6157,17 @@
           "reason": "Alexandria offers exceptional integration with the Potomac River waterfront and regional trails, outperforming Columbus in ParkScore and accessible green spaces.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Downtown_Columbus_View_from_Main_St_Bridge_-_edit1.jpg/960px-Downtown_Columbus_View_from_Main_St_Bridge_-_edit1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Downtown_Columbus_View_from_Main_St_Bridge_-_edit1.jpg/330px-Downtown_Columbus_View_from_Main_St_Bridge_-_edit1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6188,
+        "height": 4227,
+        "caption": "Downtown Columbus, Ohio , view from Main St. Bridge (Edited version)",
+        "attribution": "Paul Wasneski",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Columbus_View_from_Main_St_Bridge_-_edit1.jpg"
+      }
     },
     {
       "city_id": "greensboro-nc",
@@ -5750,7 +6270,17 @@
           "reason": "Alexandria features exceptional park accessibility with a ParkScore of 84 and a dense network integrating the Potomac River waterfront into daily urban life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Greensboro_Skyline.jpg/960px-Greensboro_Skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Greensboro_Skyline.jpg/330px-Greensboro_Skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1500,
+        "height": 1125,
+        "caption": "Skyline of Greensboro, North Carolina, United States.",
+        "attribution": "Beyonce245 of English Wikipedia.",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Greensboro_Skyline.jpg"
+      }
     },
     {
       "city_id": "tampa-fl",
@@ -5856,7 +6386,17 @@
           "reason": "Buffalo integrates its extensive park and waterfront systems more seamlessly into urban neighborhoods than Tampa's fragmented suburban layout.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Downtown_Tampa%2C_Florida.jpg/960px-Downtown_Tampa%2C_Florida.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Downtown_Tampa%2C_Florida.jpg/330px-Downtown_Tampa%2C_Florida.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4810,
+        "height": 2762,
+        "caption": "Downtown Tampa, Florida",
+        "attribution": "Clément Bardot",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Tampa,_Florida.jpg"
+      }
     },
     {
       "city_id": "indianapolis-in",
@@ -5961,7 +6501,17 @@
           "reason": "Alexandria offers exceptional integration of waterfront parks, the Mount Vernon Trail, and a ParkScore of 84, far surpassing Indianapolis.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Indianapolis-1872529_1920_%28cropped%29.jpg/960px-Indianapolis-1872529_1920_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Indianapolis-1872529_1920_%28cropped%29.jpg/330px-Indianapolis-1872529_1920_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 8538,
+        "height": 4746,
+        "caption": "indianapolis",
+        "attribution": "Carol M. Highsmith",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Indianapolis-1872529_1920_(cropped).jpg"
+      }
     },
     {
       "city_id": "cincinnati-oh",
@@ -6066,7 +6616,17 @@
           "reason": "Cincinnati integrates riverfront parks, extensive hillside green spaces, and urban trails directly into daily city life better than Ardmore.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Downtown_Cincinnati_viewed_from_Devou_Park_%28cropped%29.jpg/960px-Downtown_Cincinnati_viewed_from_Devou_Park_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Downtown_Cincinnati_viewed_from_Devou_Park_%28cropped%29.jpg/330px-Downtown_Cincinnati_viewed_from_Devou_Park_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5568,
+        "height": 2786,
+        "caption": "Downtown Cincinnati viewed from Devou Park",
+        "attribution": "EEJCC",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Cincinnati_viewed_from_Devou_Park_(cropped).jpg"
+      }
     },
     {
       "city_id": "portland-or",
@@ -6171,7 +6731,17 @@
           "reason": "Portland integrates extensive forests, parks, and trails like Forest Park directly into daily urban neighborhoods far better than Arlington.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Portland_Oregon_Aerial%2C_June_2025.jpg/960px-Portland_Oregon_Aerial%2C_June_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Portland_Oregon_Aerial%2C_June_2025.jpg/330px-Portland_Oregon_Aerial%2C_June_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1920,
+        "height": 1080,
+        "caption": "Drone photo of Portland, Oregon",
+        "attribution": "Spicypepper999",
+        "license": "CC0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Portland_Oregon_Aerial,_June_2025.jpg"
+      }
     },
     {
       "city_id": "sacramento-ca",
@@ -6276,7 +6846,17 @@
           "reason": "Sacramento weaves major rivers and an extensive bike trail network directly into daily urban life better than Bronxville.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Sacramento%2C_CA_skyline_%28cropped%29.jpg/960px-Sacramento%2C_CA_skyline_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Sacramento%2C_CA_skyline_%28cropped%29.jpg/330px-Sacramento%2C_CA_skyline_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 7967,
+        "height": 4484,
+        "caption": "The skyline of downtown Sacramento (pop. 524,943), the capital city of California.",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sacramento,_CA_skyline_(cropped).jpg"
+      }
     },
     {
       "city_id": "boise-id",
@@ -6381,7 +6961,17 @@
           "reason": "Boise integrates the foothills and the Boise River Greenbelt directly into daily urban life far better than Austin.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Boise%2C_Idaho.jpg/960px-Boise%2C_Idaho.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Boise%2C_Idaho.jpg/330px-Boise%2C_Idaho.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3600,
+        "height": 2504,
+        "caption": "Downtown Boise in the winter of 2021",
+        "attribution": "Jyoni Shuler",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Boise,_Idaho.jpg"
+      }
     },
     {
       "city_id": "baltimore-md",
@@ -6487,7 +7077,17 @@
           "reason": "Boulder serves as the calibration anchor for this pillar, featuring world-class mountain trails and open space seamlessly woven into daily life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Fell%27s_Point_Aerial_2022.jpg/960px-Fell%27s_Point_Aerial_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Fell%27s_Point_Aerial_2022.jpg/330px-Fell%27s_Point_Aerial_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2500,
+        "height": 1665,
+        "caption": "An aerial photograph of the Fell's Point waterfront in Baltimore, in June 2022 at sunset.",
+        "attribution": "Matthew Binebrink",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fell%27s_Point_Aerial_2022.jpg"
+      }
     },
     {
       "city_id": "kansas-city-mo",
@@ -6592,7 +7192,17 @@
           "reason": "Bellingham integrates extensive trails, marine access, and foothill proximity directly into daily life with a superior ParkScore of 90.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kansas_City_-_Downtown_-_panoramio_%2815%29.jpg/960px-Kansas_City_-_Downtown_-_panoramio_%2815%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kansas_City_-_Downtown_-_panoramio_%2815%29.jpg/330px-Kansas_City_-_Downtown_-_panoramio_%2815%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1920,
+        "height": 932,
+        "caption": "Downtown",
+        "attribution": "Stephen Edmonds",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kansas_City_-_Downtown_-_panoramio_(15).jpg"
+      }
     },
     {
       "city_id": "st-louis-mo",
@@ -6697,7 +7307,17 @@
           "reason": "Alexandria has superior park access and integration with the Potomac waterfront and regional trail networks within daily urban life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gateway_Arch_-_St._Louis_-_Missouri_%2817275578342%29.jpg/960px-Gateway_Arch_-_St._Louis_-_Missouri_%2817275578342%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gateway_Arch_-_St._Louis_-_Missouri_%2817275578342%29.jpg/330px-Gateway_Arch_-_St._Louis_-_Missouri_%2817275578342%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1200,
+        "height": 662,
+        "caption": "The Gateway Arch is a 630-foot (192 m) monument in St. Louis in the U.S. state of Missouri. Clad in stainless steel and built in the form...",
+        "attribution": "Sam valadi",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gateway_Arch_-_St._Louis_-_Missouri_(17275578342).jpg"
+      }
     },
     {
       "city_id": "omaha-ne",
@@ -6802,7 +7422,17 @@
           "reason": "Boise features the extensive Boise River Greenbelt and foothill trails integrated directly into the urban fabric, outranking Omaha.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Omaha%2C_Nebraska.jpg/960px-Omaha%2C_Nebraska.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Omaha%2C_Nebraska.jpg/330px-Omaha%2C_Nebraska.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 7049,
+        "height": 4406,
+        "caption": "Aerial view of downtown Omaha, Nebraska, the state’s largest city, with a population of 486,051 on the Missouri River.",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Omaha,_Nebraska.jpg"
+      }
     },
     {
       "city_id": "des-moines-ia",
@@ -6907,7 +7537,17 @@
           "reason": "Bozeman integrates mountain foothills and world-class trail networks directly into daily life, vastly outperforming Des Moines in nature access.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Morning_Skyline_-_Des_Moines%2C_Iowa_-_Winter_on_the_Des_Moines_River_%2824805016620%29_%28cropped%29.jpg/960px-Morning_Skyline_-_Des_Moines%2C_Iowa_-_Winter_on_the_Des_Moines_River_%2824805016620%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Morning_Skyline_-_Des_Moines%2C_Iowa_-_Winter_on_the_Des_Moines_River_%2824805016620%29_%28cropped%29.jpg/330px-Morning_Skyline_-_Des_Moines%2C_Iowa_-_Winter_on_the_Des_Moines_River_%2824805016620%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4395,
+        "height": 2664,
+        "caption": "The Des Moines River leading to the Des Moines, Iowa skyline, as viewed from the SE 6th Street bridge.",
+        "attribution": "Tony Webster from Minneapolis, Minnesota, United States",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Morning_Skyline_-_Des_Moines,_Iowa_-_Winter_on_the_Des_Moines_River_(24805016620)_(cropped).jpg"
+      }
     },
     {
       "city_id": "milwaukee-wi",
@@ -7012,7 +7652,17 @@
           "reason": "Brookline offers exceptional nature integration with 60 parks within 2km and an elite ParkScore of 88, weaving green spaces directly into daily neighborhood life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Milwaukee_Skyline_w_New_NW_Mutual_Building_2025_by_Isaac_Rowlett.jpg/960px-Milwaukee_Skyline_w_New_NW_Mutual_Building_2025_by_Isaac_Rowlett.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Milwaukee_Skyline_w_New_NW_Mutual_Building_2025_by_Isaac_Rowlett.jpg/330px-Milwaukee_Skyline_w_New_NW_Mutual_Building_2025_by_Isaac_Rowlett.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2048,
+        "height": 1362,
+        "caption": "Milwaukee Skyline with New NW Mutual Building 2025 by Isaac Rowlett",
+        "attribution": "Bfkenney",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Milwaukee_Skyline_w_New_NW_Mutual_Building_2025_by_Isaac_Rowlett.jpg"
+      }
     },
     {
       "city_id": "grand-rapids-mi",
@@ -7117,7 +7767,17 @@
           "reason": "Burlingame integrates dramatic Bay shoreline access and peninsula foothills into daily life far more effectively than Grand Rapids.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Meyer_May_House.jpg/960px-Meyer_May_House.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Meyer_May_House.jpg/330px-Meyer_May_House.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3738,
+        "height": 2803,
+        "caption": "Meyer May House, a Frank Lloyd Wright-designed house, in Grand Rapids, Michigan.",
+        "attribution": "WMrapids",
+        "license": "CC0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Meyer_May_House.jpg"
+      }
     },
     {
       "city_id": "cleveland-oh",
@@ -7222,7 +7882,17 @@
           "reason": "Encinitas integrates coastal access, beaches, and parks directly into daily neighborhood life much better than Cleveland.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cleveland_skyline_from_Lakewood_Park%2C_January_2026.jpg/960px-Cleveland_skyline_from_Lakewood_Park%2C_January_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cleveland_skyline_from_Lakewood_Park%2C_January_2026.jpg/330px-Cleveland_skyline_from_Lakewood_Park%2C_January_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 8199,
+        "height": 4340,
+        "caption": "Cleveland skyline from Lakewood Park, January 2026",
+        "attribution": "Erik Drost",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cleveland_skyline_from_Lakewood_Park,_January_2026.jpg"
+      }
     },
     {
       "city_id": "buffalo-ny",
@@ -7327,7 +7997,17 @@
           "reason": "Austin integrates natural amenities like Lady Bird Lake and urban greenbelts into daily neighborhood life significantly better than Buffalo.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Buffalo%2C_NY_skyline.jpg/960px-Buffalo%2C_NY_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Buffalo%2C_NY_skyline.jpg/330px-Buffalo%2C_NY_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4032,
+        "height": 2268,
+        "caption": "The skyline of downtown Buffalo, New York, pictured in 2023.",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Buffalo,_NY_skyline.jpg"
+      }
     },
     {
       "city_id": "rochester-ny",
@@ -7432,7 +8112,17 @@
           "reason": "Asheville integrates mountainous topography and exceptional park access directly into daily life, outscoring Rochester on ParkScore and natural proximity.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Downtown_Rochester%2C_NY_HDR_by_patrickashley.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Downtown_Rochester%2C_NY_HDR_by_patrickashley.jpg/330px-Downtown_Rochester%2C_NY_HDR_by_patrickashley.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 900,
+        "height": 600,
+        "caption": "A beautiful night in July 2011 made this shot happen - that, and some HDR work.",
+        "attribution": "Patrick Ashley",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Rochester,_NY_HDR_by_patrickashley.jpg"
+      }
     },
     {
       "city_id": "providence-ri",
@@ -7537,7 +8227,17 @@
           "reason": "",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Providence_RI_skyline.jpg/960px-Providence_RI_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Providence_RI_skyline.jpg/330px-Providence_RI_skyline.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4003,
+        "height": 2714,
+        "caption": "Skyline of Providence, Rhode Island, USA with a view of Providence River Bridge",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Providence_RI_skyline.jpg"
+      }
     },
     {
       "city_id": "new-haven-ct",
@@ -7642,7 +8342,17 @@
           "reason": "Bozeman integrates world-class mountain foothills and extensive trail systems directly into daily neighborhood life, far surpassing New Haven's urban nature access.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/New_Haven%2C_Connecticut_skyline_%28cropped%29.jpg/960px-New_Haven%2C_Connecticut_skyline_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/New_Haven%2C_Connecticut_skyline_%28cropped%29.jpg/330px-New_Haven%2C_Connecticut_skyline_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6818,
+        "height": 3409,
+        "caption": "The skyline of New Haven, Connecticut. It's home to 135,000 residents and Yale University, the city's biggest taxpayer and employer",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:New_Haven,_Connecticut_skyline_(cropped).jpg"
+      }
     },
     {
       "city_id": "durham-nc",
@@ -7747,7 +8457,17 @@
           "reason": "Ann Arbor features exceptional nature integration with a ParkScore of 90 and abundant green spaces woven directly into the daily urban fabric.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Carolina_Theatre_%28Durham_Auditorium_1924%29.jpg/960px-Carolina_Theatre_%28Durham_Auditorium_1924%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Carolina_Theatre_%28Durham_Auditorium_1924%29.jpg/330px-Carolina_Theatre_%28Durham_Auditorium_1924%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3648,
+        "height": 2736,
+        "caption": "This is an image of a place or building that is listed on the National Register of Historic Places in the United States of America . Its...",
+        "attribution": "Maria Miracoli",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Carolina_Theatre_(Durham_Auditorium_1924).jpg"
+      }
     },
     {
       "city_id": "charleston-sc",
@@ -7852,7 +8572,17 @@
           "reason": "Austin successfully weaves nature like Barton Creek, Town Lake, and the greenbelt directly into daily urban life with high accessibility.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/East_Battery_Street_Charleston_Aug2010.jpg/960px-East_Battery_Street_Charleston_Aug2010.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/East_Battery_Street_Charleston_Aug2010.jpg/330px-East_Battery_Street_Charleston_Aug2010.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1600,
+        "height": 1200,
+        "caption": "Homes on East Battery Street in Charleston, South Carolina",
+        "attribution": "Chris Pruitt",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:East_Battery_Street_Charleston_Aug2010.jpg"
+      }
     },
     {
       "city_id": "greenville-sc",
@@ -7957,7 +8687,17 @@
           "reason": "Berkeley integrates urban foothills and a dense network of parks and trails directly into daily life far better than Greenville.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/2024-4-12-Falls_Park_Waterfall_Greenville_South_Carolina_by_Yousef_AbdulHusain.jpg/960px-2024-4-12-Falls_Park_Waterfall_Greenville_South_Carolina_by_Yousef_AbdulHusain.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/2024-4-12-Falls_Park_Waterfall_Greenville_South_Carolina_by_Yousef_AbdulHusain.jpg/330px-2024-4-12-Falls_Park_Waterfall_Greenville_South_Carolina_by_Yousef_AbdulHusain.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4080,
+        "height": 3072,
+        "caption": "Falls Park Waterfall Greenville South Carolina by Yousef AbdulHusain",
+        "attribution": "CantoV",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2024-4-12-Falls_Park_Waterfall_Greenville_South_Carolina_by_Yousef_AbdulHusain.jpg"
+      }
     },
     {
       "city_id": "savannah-ga",
@@ -8060,7 +8800,17 @@
           "reason": "Savannah integrates its famous park squares directly into daily neighborhood life better than Collingswood.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Savannah_river_street.jpg/960px-Savannah_river_street.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Savannah_river_street.jpg/330px-Savannah_river_street.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1600,
+        "height": 1200,
+        "caption": "River Street ( Savannah, Georgia )",
+        "attribution": "Aude",
+        "license": "CC BY-SA 2.5",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Savannah_river_street.jpg"
+      }
     },
     {
       "city_id": "st-petersburg-fl",
@@ -8166,7 +8916,17 @@
           "reason": "St. Petersburg features superior urban nature integration with an extensive waterfront park system along Tampa Bay and a higher ParkScore.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/St._Pete_Pier_-_East.jpg/960px-St._Pete_Pier_-_East.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/St._Pete_Pier_-_East.jpg/330px-St._Pete_Pier_-_East.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5152,
+        "height": 2896,
+        "caption": "The St. Pete Pier in St. Petersburg, Florida, in July 2021.",
+        "attribution": "Jackdude101",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:St._Pete_Pier_-_East.jpg"
+      }
     },
     {
       "city_id": "louisville-ky",
@@ -8271,7 +9031,17 @@
           "reason": "Arlington features a higher ParkScore of 92 and extensive urban trail networks like the Custis and Mount Vernon trails woven into daily life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Louisville_Skyline_2021_%283%29.jpg/960px-Louisville_Skyline_2021_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Louisville_Skyline_2021_%283%29.jpg/330px-Louisville_Skyline_2021_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1415,
+        "height": 777,
+        "caption": "The skyline of Louisville, Kentucky, lit up at night, featuring the KFC Yum! Center and 400 West Market, among other buildings. Taken in...",
+        "attribution": "Charles Delano of LouisvilleUSACE - Louisville District of the US A...",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Louisville_Skyline_2021_(3).jpg"
+      }
     },
     {
       "city_id": "chattanooga-tn",
@@ -8374,7 +9144,17 @@
           "reason": "Chattanooga seamlessly integrates mountains, rivers, and outdoor adventure directly into daily urban life far better than Baltimore.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Chattanooga%2C_Tennessee_%282023%29.jpg/960px-Chattanooga%2C_Tennessee_%282023%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Chattanooga%2C_Tennessee_%282023%29.jpg/330px-Chattanooga%2C_Tennessee_%282023%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3431,
+        "height": 1337,
+        "caption": "Chattanooga, Tennessee's downtown viewed from the side of a mountain.",
+        "attribution": "WeaponizingArchitecture",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chattanooga,_Tennessee_(2023).jpg"
+      }
     },
     {
       "city_id": "tucson-az",
@@ -8479,7 +9259,17 @@
           "reason": "Bellingham offers exceptional waterfront and forest integration into daily urban life, supported by a superior ParkScore of 90.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/View_of_Tucson_from_Sentinel_Peak_2.jpg/960px-View_of_Tucson_from_Sentinel_Peak_2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/View_of_Tucson_from_Sentinel_Peak_2.jpg/330px-View_of_Tucson_from_Sentinel_Peak_2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4000,
+        "height": 3000,
+        "caption": "Downtown Tucson, Arizona taken from Sentinel Peak.",
+        "attribution": "John Diebolt",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:View_of_Tucson_from_Sentinel_Peak_2.jpg"
+      }
     },
     {
       "city_id": "colorado-springs-co",
@@ -8582,7 +9372,17 @@
           "reason": "Bellingham offers exceptional marine and forest integration with a high ParkScore of 90, weaving nature directly into daily urban life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Colorado_Springs%2C_Colorado_%28cropped%29.jpg/960px-Colorado_Springs%2C_Colorado_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Colorado_Springs%2C_Colorado_%28cropped%29.jpg/330px-Colorado_Springs%2C_Colorado_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6479,
+        "height": 4322,
+        "caption": "Skyline of downtown Colorado Springs, Colorado, March 2026.",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Colorado_Springs,_Colorado_(cropped).jpg"
+      }
     },
     {
       "city_id": "boulder-co",
@@ -8687,7 +9487,17 @@
           "reason": "Boulder serves as the calibration anchor for high nature integration, featuring world-class mountain foothills and extensive trail systems woven directly into daily urban life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Pearl_Street_Mall.jpg/960px-Pearl_Street_Mall.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Pearl_Street_Mall.jpg/330px-Pearl_Street_Mall.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1024,
+        "height": 768,
+        "caption": "Pearl Street Mall in downtown Boulder, Colorado in 2009.",
+        "attribution": "Lee Coursey",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pearl_Street_Mall.jpg"
+      }
     },
     {
       "city_id": "louisville-co",
@@ -8792,7 +9602,17 @@
           "reason": "Louisville is part of the Boulder metro area, offering immediate, everyday access to foothills and an extensive trail network directly woven into daily life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/LouisvilleCOLibrary.jpg/960px-LouisvilleCOLibrary.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/LouisvilleCOLibrary.jpg/330px-LouisvilleCOLibrary.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1800,
+        "height": 939,
+        "caption": "Louisville (Colorado, USA) Public Library",
+        "attribution": "Aetheling",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:LouisvilleCOLibrary.jpg"
+      }
     },
     {
       "city_id": "chapel-hill-nc",
@@ -8897,7 +9717,17 @@
           "reason": "Colorado Springs seamlessly integrates world-class mountain foothills and extensive trail systems directly into daily urban life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Franklin_Street_Chapel_Hill_NC.jpg/960px-Franklin_Street_Chapel_Hill_NC.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Franklin_Street_Chapel_Hill_NC.jpg/330px-Franklin_Street_Chapel_Hill_NC.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1620,
+        "height": 1080,
+        "caption": "Intersection of Franklin Street and Columbia Street in Chapel Hill, NC . University United Methodist Church is visible on the left.",
+        "attribution": "(User: Wgreaves )",
+        "license": "CC BY 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Franklin_Street_Chapel_Hill_NC.jpg"
+      }
     },
     {
       "city_id": "charlottesville-va",
@@ -9000,7 +9830,17 @@
           "reason": "Bozeman integrates foothills and alpine trails directly into daily life with an exceptional ParkScore of 92, surpassing Charlottesville.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Charlottesville%2C_Virginia.jpg/960px-Charlottesville%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Charlottesville%2C_Virginia.jpg/330px-Charlottesville%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4326,
+        "height": 2884,
+        "caption": "Aerial view of downtown Charlottesville, Virginia (pop. 46,553).",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Charlottesville,_Virginia.jpg"
+      }
     },
     {
       "city_id": "park-city-ut",
@@ -9105,7 +9945,17 @@
           "reason": "Park City features world-class mountain trails and outdoor recreation woven directly into daily neighborhood life with exceptional park access.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Park_City_overview.jpg/960px-Park_City_overview.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Park_City_overview.jpg/330px-Park_City_overview.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1120,
+        "height": 600,
+        "caption": "Overlooking Park City, Utah",
+        "attribution": "PeteysHead",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Park_City_overview.jpg"
+      }
     },
     {
       "city_id": "encinitas-ca",
@@ -9210,7 +10060,17 @@
           "reason": "Bend weaves foothills, the Deschutes River, and extensive trail systems directly into daily neighborhood life far more seamlessly than Encinitas.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/MoonlightBeach_EncinitasCA.jpg/960px-MoonlightBeach_EncinitasCA.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/MoonlightBeach_EncinitasCA.jpg/330px-MoonlightBeach_EncinitasCA.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1600,
+        "height": 1200,
+        "caption": "Moonlight Beach park - Encinitas - San Diego County, California.",
+        "attribution": "Original uploader was Ohnoitsjamie at en.wikipedia",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:MoonlightBeach_EncinitasCA.jpg"
+      }
     },
     {
       "city_id": "bend-or",
@@ -9313,7 +10173,17 @@
           "reason": "Bend integrates world-class mountain foothills, rivers, and trail networks directly into daily life far better than suburban Philadelphia.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/20210803_03_Bend%2C_Oregon.jpg/960px-20210803_03_Bend%2C_Oregon.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/20210803_03_Bend%2C_Oregon.jpg/330px-20210803_03_Bend%2C_Oregon.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3648,
+        "height": 2736,
+        "caption": "20210803 03 Bend, Oregon",
+        "attribution": "David Wilson",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:20210803_03_Bend,_Oregon.jpg"
+      }
     },
     {
       "city_id": "ann-arbor-mi",
@@ -9418,7 +10288,17 @@
           "reason": "Ann Arbor offers superior nature integration with its exceptional ParkScore and Huron River valley weaving directly into the urban fabric.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/University_of_Michigan_Law_School.jpg/960px-University_of_Michigan_Law_School.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/University_of_Michigan_Law_School.jpg/330px-University_of_Michigan_Law_School.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4032,
+        "height": 1960,
+        "caption": "law school",
+        "attribution": "Flavinista",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:University_of_Michigan_Law_School.jpg"
+      }
     },
     {
       "city_id": "burlington-vt",
@@ -9521,7 +10401,17 @@
           "reason": "Burlington weaves Lake Champlain and extensive regional trail networks directly into daily 10-minute neighborhood life effortlessly.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/View_of_the_Burlington_Marketplace_2017-10-01.jpg/960px-View_of_the_Burlington_Marketplace_2017-10-01.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/View_of_the_Burlington_Marketplace_2017-10-01.jpg/330px-View_of_the_Burlington_Marketplace_2017-10-01.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 8394,
+        "height": 5596,
+        "caption": "View of Church Street, a blocks-long pedestrians-only shopping and entertainment street in downtown Burlington, Vermont.",
+        "attribution": "Carol M. Highsmith",
+        "license": "Public domain",
+        "source_url": "https://commons.wikimedia.org/wiki/File:View_of_the_Burlington_Marketplace_2017-10-01.jpg"
+      }
     },
     {
       "city_id": "asheville-nc",
@@ -9624,7 +10514,17 @@
           "reason": "Boulder serves as the calibration anchor for high nature integration, featuring world-class mountain foothills and extensive trail systems woven directly into daily urban life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Asheville%2C_North_Carolina.jpg/960px-Asheville%2C_North_Carolina.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Asheville%2C_North_Carolina.jpg/330px-Asheville%2C_North_Carolina.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 7610,
+        "height": 4570,
+        "caption": "Aerial view of downtown Asheville, North Carolina, a city of 94,589 residents in the Blue Ridge Mountains of western North Carolina.",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Asheville,_North_Carolina.jpg"
+      }
     },
     {
       "city_id": "bozeman-mt",
@@ -9727,7 +10627,17 @@
           "reason": "Bozeman integrates mountain wilderness and extensive trails directly into daily life, vastly outscoring Ardmore in ParkScore and immediate outdoor access.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Main_St%2C_Bozeman%2C_Montana_%281%29.JPG/960px-Main_St%2C_Bozeman%2C_Montana_%281%29.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Main_St%2C_Bozeman%2C_Montana_%281%29.JPG/330px-Main_St%2C_Bozeman%2C_Montana_%281%29.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2048,
+        "height": 1536,
+        "caption": "Main Street Historic District (Springfield, Montana)",
+        "attribution": "Chris06",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Main_St,_Bozeman,_Montana_(1).JPG"
+      }
     },
     {
       "city_id": "santa-barbara-ca",
@@ -9830,7 +10740,17 @@
           "reason": "Santa Barbara seamlessly weaves dramatic coastal and mountain landscapes into daily neighborhood life compared to Baltimore's fragmented urban nature access.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Santa_Barbara_Harbor_2015.jpg/960px-Santa_Barbara_Harbor_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Santa_Barbara_Harbor_2015.jpg/330px-Santa_Barbara_Harbor_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1500,
+        "height": 1000,
+        "caption": "Boats in the Santa Barbara Harbor",
+        "attribution": "(User: Wgreaves )",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Santa_Barbara_Harbor_2015.jpg"
+      }
     },
     {
       "city_id": "portsmouth-nh",
@@ -9935,7 +10855,17 @@
           "reason": "Portsmouth offers superior coastal and tidal river integration directly tied into walkable daily neighborhood life compared to Chapel Hill.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Portsmouth%2C_NH.jpg/960px-Portsmouth%2C_NH.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Portsmouth%2C_NH.jpg/330px-Portsmouth%2C_NH.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 8064,
+        "height": 5241,
+        "caption": "Portsmouth, New Hampshire",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Portsmouth,_NH.jpg"
+      }
     },
     {
       "city_id": "saratoga-springs-ny",
@@ -10040,7 +10970,17 @@
           "reason": "Saratoga Springs features superior park access and integration with regional nature assets within daily 10-minute reach compared to Ardmore.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Broadway_in_downtown_Saratoga_Springs%2C_NY.jpg/960px-Broadway_in_downtown_Saratoga_Springs%2C_NY.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Broadway_in_downtown_Saratoga_Springs%2C_NY.jpg/330px-Broadway_in_downtown_Saratoga_Springs%2C_NY.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2146,
+        "height": 1778,
+        "caption": "City Hall and Ainsworth building on Broadway ( US 9 / NY 50 ) in Saratoga Springs , NY, USA",
+        "attribution": "Daniel Case",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Broadway_in_downtown_Saratoga_Springs,_NY.jpg"
+      }
     },
     {
       "city_id": "ithaca-ny",
@@ -10145,7 +11085,17 @@
           "reason": "Ithaca weaves dramatic gorges, waterfalls, and Cornell's natural areas directly into daily life far better than Buffalo's urban park network.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ithaca_Commons_%28New_York%29.jpg/960px-Ithaca_Commons_%28New_York%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ithaca_Commons_%28New_York%29.jpg/330px-Ithaca_Commons_%28New_York%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3000,
+        "height": 2000,
+        "caption": "Ithaca Commons, west entrance, at Cayuga Street (New York)",
+        "attribution": "Kenneth C. Zirkel",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ithaca_Commons_(New_York).jpg"
+      }
     },
     {
       "city_id": "northampton-ma",
@@ -10250,7 +11200,17 @@
           "reason": "Boise integrates the Foothills and the Boise River Greenbelt directly into daily urban life with exceptional accessibility.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Northampton%2C_Massachusetts_%28cropped%29.jpg/960px-Northampton%2C_Massachusetts_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Northampton%2C_Massachusetts_%28cropped%29.jpg/330px-Northampton%2C_Massachusetts_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6515,
+        "height": 3909,
+        "caption": "Aerial view of downtown Northampton, Massachusetts, a city of 29,571 people. Taken on November 1, 2025",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Northampton,_Massachusetts_(cropped).jpg"
+      }
     },
     {
       "city_id": "missoula-mt",
@@ -10353,7 +11313,17 @@
           "reason": "Missoula features exceptional mountain and river access integrated directly into daily urban life, surpassing Ann Arbor's standard park network.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Missoula%2C_Montana.jpg/960px-Missoula%2C_Montana.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Missoula%2C_Montana.jpg/330px-Missoula%2C_Montana.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2537,
+        "height": 1522,
+        "caption": "Skyline of Missoula, Montana in 2019",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Missoula,_Montana.jpg"
+      }
     },
     {
       "city_id": "santa-fe-nm",
@@ -10458,7 +11428,17 @@
           "reason": "Santa Fe integrates immediate foothill access and mountain trails directly into daily life far better than Cincinnati.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Palace_of_the_Governors.jpg/960px-Palace_of_the_Governors.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Palace_of_the_Governors.jpg/330px-Palace_of_the_Governors.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5050,
+        "height": 2318,
+        "caption": "The Palace of the Governors is an adobe structure located on Palace Avenue on the Plaza of Santa Fe.",
+        "attribution": "Tony Hisgett from Birmingham, UK",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Palace_of_the_Governors.jpg"
+      }
     },
     {
       "city_id": "san-luis-obispo-ca",
@@ -10561,7 +11541,17 @@
           "reason": "San Luis Obispo weaves iconic coastal hills and trails directly into daily urban life far more dramatically than Ann Arbor.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Mission_San_Luis_Obispo_%28cropped%29.jpg/960px-Mission_San_Luis_Obispo_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Mission_San_Luis_Obispo_%28cropped%29.jpg/330px-Mission_San_Luis_Obispo_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3888,
+        "height": 2047,
+        "caption": "Mission San Luis Obispo, taken June 12, 2011.",
+        "attribution": "Rennett Stowe",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mission_San_Luis_Obispo_(cropped).jpg"
+      }
     },
     {
       "city_id": "bellingham-wa",
@@ -10664,7 +11654,17 @@
           "reason": "Bellingham offers exceptional marine and forest integration with a high ParkScore of 90, weaving nature directly into daily urban life.",
           "source": "elo_gemini"
         }
-      ]
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Bellingham%2C_Washington_%28cropped%29.jpg/960px-Bellingham%2C_Washington_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Bellingham%2C_Washington_%28cropped%29.jpg/330px-Bellingham%2C_Washington_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 6475,
+        "height": 3887,
+        "caption": "The skyline of downtown Bellingham, Washington (pop. 91,482), the county seat of Whatcom County.",
+        "attribution": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bellingham,_Washington_(cropped).jpg"
+      }
     }
   ]
 }

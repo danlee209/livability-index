@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Columns3, Search } from 'lucide-react';
+import { CORE_CONCEPTS, PILLAR_DEFINITIONS } from '../lib/definitions';
 import {
   ALL_PILLARS,
   ARCHETYPE_META,
@@ -7,6 +8,7 @@ import {
   type PillarKey,
   type ScoredCity,
 } from '../lib/scoring';
+import { InfoTooltip } from './InfoTooltip';
 
 type SortKey = 'rank' | 'name' | 'quality' | 'cost' | 'valueAlpha' | 'hardScore' | 'vibeScore' | PillarKey;
 
@@ -99,10 +101,18 @@ export function CityTable({
     colKey,
     label,
     align = 'right',
+    tooltip,
   }: {
     colKey: SortKey;
     label: string;
     align?: 'left' | 'right';
+    tooltip?: {
+      title: string;
+      body: string;
+      meta?: string;
+      formula?: string;
+      anchors?: { high: string; mid: string; low: string };
+    };
   }) => {
     const active = sortKey === colKey;
     return (
@@ -113,8 +123,17 @@ export function CityTable({
           align === 'right' ? 'text-right' : 'text-left'
         } ${active ? 'text-[#141413] bg-[#EAE5DC]' : 'text-[#57534E] hover:text-[#141413]'}`}
       >
-        <span className={`inline-flex items-center gap-0.5 ${align === 'right' ? 'justify-end' : ''}`}>
-          {label}
+        <span className={`inline-flex items-center gap-1 ${align === 'right' ? 'justify-end' : ''}`}>
+          <span>{label}</span>
+          {tooltip && (
+            <InfoTooltip
+              title={tooltip.title}
+              meta={tooltip.meta}
+              body={tooltip.body}
+              formula={tooltip.formula}
+              anchors={tooltip.anchors}
+            />
+          )}
           {active &&
             (sortDir === 'asc' ? (
               <ArrowUp className="w-2.5 h-2.5" />
@@ -202,19 +221,69 @@ export function CityTable({
               </th>
               <SortHeader colKey="rank" label="Rk" align="right" />
               <SortHeader colKey="name" label="City / Suburb" align="left" />
-              <SortHeader colKey="quality" label="Quality Q" align="right" />
-              <SortHeader colKey="cost" label="Carry / mo" align="right" />
-              <SortHeader colKey="valueAlpha" label="Alpha" align="right" />
+              <SortHeader
+                colKey="quality"
+                label="Quality Q"
+                align="right"
+                tooltip={{
+                  title: CORE_CONCEPTS.quality.term,
+                  meta: '1–100',
+                  body: CORE_CONCEPTS.quality.short,
+                  formula: CORE_CONCEPTS.quality.formula,
+                }}
+              />
+              <SortHeader
+                colKey="cost"
+                label="Carry / mo"
+                align="right"
+                tooltip={{
+                  title: CORE_CONCEPTS.monthly_carry.term,
+                  meta: '$/mo',
+                  body: CORE_CONCEPTS.monthly_carry.short,
+                }}
+              />
+              <SortHeader
+                colKey="valueAlpha"
+                label="Alpha"
+                align="right"
+                tooltip={{
+                  title: CORE_CONCEPTS.value_alpha.term,
+                  meta: 'OLS Residual',
+                  body: CORE_CONCEPTS.value_alpha.detail,
+                  formula: CORE_CONCEPTS.value_alpha.formula,
+                }}
+              />
               <th
                 scope="col"
                 className="py-2 px-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-[#57534E] whitespace-nowrap"
               >
-                Hard vs. Vibe
+                <span className="inline-flex items-center gap-1">
+                  Hard vs. Vibe
+                  <InfoTooltip
+                    title={CORE_CONCEPTS.hard_vs_vibe.term}
+                    meta="Sub-Scores"
+                    body={CORE_CONCEPTS.hard_vs_vibe.short}
+                  />
+                </span>
               </th>
               {showAllPillars &&
-                ALL_PILLARS.map((pk) => (
-                  <SortHeader key={pk} colKey={pk} label={PILLAR_LABELS[pk].short} align="right" />
-                ))}
+                ALL_PILLARS.map((pk) => {
+                  const def = PILLAR_DEFINITIONS[pk];
+                  return (
+                    <SortHeader
+                      key={pk}
+                      colKey={pk}
+                      label={PILLAR_LABELS[pk].short}
+                      align="right"
+                      tooltip={{
+                        title: def.title,
+                        meta: `${def.group === 'hard' ? 'Hard' : 'Vibe'} · ${def.defaultWeightPct}%`,
+                        body: def.oneLiner,
+                        anchors: def.calibrationAnchors,
+                      }}
+                    />
+                  );
+                })}
             </tr>
           </thead>
           <tbody className="divide-y divide-[#EFECE5] num">
@@ -237,7 +306,7 @@ export function CityTable({
                   }`}
                 >
                   <td
-                    className="py-2 pl-3 pr-1 text-center"
+                    className="py-1.5 pl-3 pr-1 text-center"
                     onClick={(e) => {
                       e.stopPropagation();
                     }}
@@ -253,12 +322,22 @@ export function CityTable({
                     />
                   </td>
 
-                  <td className="py-2 px-2 text-right font-mono text-[11.5px] font-semibold text-[#57534E]">
+                  <td className="py-1.5 px-2 text-right font-mono text-[11.5px] font-semibold text-[#57534E]">
                     {city.rank}
                   </td>
 
-                  <td className="py-2 px-2 whitespace-nowrap">
-                    <div className="flex items-center gap-2">
+                  <td className="py-1.5 px-2 whitespace-nowrap">
+                    <div className="flex items-center gap-2.5">
+                      {city.photo?.thumb_url ? (
+                        <img
+                          src={city.photo.thumb_url}
+                          alt={`${city.name}, ${city.state}`}
+                          loading="lazy"
+                          className="w-10 h-[26px] object-cover rounded-[2px] border border-[#DDD8CE] bg-[#EAE5DC] shrink-0"
+                        />
+                      ) : (
+                        <div className="w-10 h-[26px] rounded-[2px] border border-[#DDD8CE] bg-[#EAE5DC] shrink-0" />
+                      )}
                       <span
                         className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: arch.color }}
@@ -275,16 +354,16 @@ export function CityTable({
                     </div>
                   </td>
 
-                  <td className="py-2 px-2 text-right font-mono font-bold text-[#141413]">
+                  <td className="py-1.5 px-2 text-right font-mono font-bold text-[#141413]">
                     {city.quality.toFixed(1)}
                   </td>
 
-                  <td className="py-2 px-2 text-right font-mono text-[#141413]">
+                  <td className="py-1.5 px-2 text-right font-mono text-[#141413]">
                     ${city.cost.monthlyTotal.toLocaleString('en-US')}
                   </td>
 
                   <td
-                    className={`py-2 px-2 text-right font-mono font-semibold ${
+                    className={`py-1.5 px-2 text-right font-mono font-semibold ${
                       city.valueAlpha >= 0 ? 'text-[#15803D]' : 'text-[#B91C1C]'
                     }`}
                   >
