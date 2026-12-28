@@ -1,0 +1,33 @@
+{
+  "city_id": "richmond-va",
+  "name": "Richmond",
+  "state": "VA",
+  "archetype": "mid_sized_city",
+  "anchor_metro": "Richmond",
+  "home_price_spread_ratio": 2.336,
+  "culinary_acclaim_per_100k": 10.6,
+  "median_home_value": 359990,
+  "daily_rail_departures": 28,
+  "park_access_score": 78,
+  "pleasant_days_per_year": 124.9,
+  "osm_independent_ratio": 0.951,
+  "poi_density_1mi": 152,
+  "osm_food_drink_1mi": 142,
+  "osm_bakeries_1mi": 3,
+  "osm_bookstores_1mi": 4,
+  "osm_gyms_1mi": 3,
+  "osm_parks_2km": 34,
+  "osm_pedestrian_segments_1mi": 258,
+  "intersection_density_sqmi": 340,
+  "sample_independent_venues": [
+    "Native Plate (restaurant)",
+    "JoJo's Pizza (restaurant)",
+    "Kin-D Thai Kitchen (restaurant)",
+    "Sam Miller's (restaurant)",
+    "The Tobacco Company Restaurant (restaurant)",
+    "Kobe Japanese Steak and Sushi (restaurant)",
+    "Urban Farmhouse Market & Cafe (cafe)",
+    "Shockoe Espresso & Roastery (cafe)"
+  ],
+  "vibe_source": "live_osm_overpass"
+}

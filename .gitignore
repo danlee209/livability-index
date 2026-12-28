@@ -1,0 +1,12 @@
+# Python
+pipeline/.venv/
+pipeline/__pycache__/
+pipeline/.pytest_cache/
+pipeline/.env
+pipeline/data/cache/
+*.pyc
+
+# Node / Web
+web/node_modules/
+web/dist/
+.DS_Store

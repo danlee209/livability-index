@@ -1,0 +1,101 @@
+city_id,name,state,archetype,fips_place,fips_county,lat,lon,nearest_hub_airport,anchor_metro
+montclair-nj,Montclair,NJ,rail_suburb,3447500,34013,40.8259,-74.2090,EWR,New York-Newark-Jersey City
+maplewood-nj,Maplewood,NJ,rail_suburb,3443800,34013,40.7312,-74.2735,EWR,New York-Newark-Jersey City
+brookline-ma,Brookline,MA,rail_suburb,2509210,25021,42.3318,-71.1212,BOS,Boston-Cambridge-Newton
+ardmore-pa,Ardmore,PA,rail_suburb,4202968,42091,40.0068,-75.2855,PHL,Philadelphia-Camden-Wilmington
+bethesda-md,Bethesda,MD,rail_suburb,2407125,24031,38.9847,-77.0947,DCA,Washington-Arlington-Alexandria
+hinsdale-il,Hinsdale,IL,rail_suburb,1735307,17043,41.8009,-87.9295,ORD,Chicago-Naperville-Elgin
+mill-valley-ca,Mill Valley,CA,rail_suburb,0647710,06041,37.9060,-122.5450,SFO,San Francisco-Oakland-Berkeley
+larchmont-ny,Larchmont,NY,rail_suburb,3641333,36119,40.9279,-73.7518,LGA,New York-Newark-Jersey City
+madison-nj,Madison,NJ,rail_suburb,3442510,34027,40.7598,-74.4171,EWR,New York-Newark-Jersey City
+metuchen-nj,Metuchen,NJ,rail_suburb,3445690,34023,40.5432,-74.3632,EWR,New York-Newark-Jersey City
+media-pa,Media,PA,rail_suburb,4248480,42045,39.9168,-75.3877,PHL,Philadelphia-Camden-Wilmington
+collingswood-nj,Collingswood,NJ,rail_suburb,3414260,34007,39.9182,-75.0710,PHL,Philadelphia-Camden-Wilmington
+evanston-il,Evanston,IL,rail_suburb,1724582,17031,42.0451,-87.6877,ORD,Chicago-Naperville-Elgin
+kirkwood-mo,Kirkwood,MO,rail_suburb,2939044,29189,38.5834,-90.4068,STL,St. Louis
+decatur-ga,Decatur,GA,rail_suburb,1322052,13089,33.7748,-84.2963,ATL,Atlanta-Sandy Springs-Alpharetta
+summit-nj,Summit,NJ,rail_suburb,3471430,34039,40.7155,-74.3646,EWR,New York-Newark-Jersey City
+ridgewood-nj,Ridgewood,NJ,rail_suburb,3463000,34003,40.9793,-74.1165,EWR,New York-Newark-Jersey City
+hoboken-nj,Hoboken,NJ,rail_suburb,3432250,34017,40.7440,-74.0324,EWR,New York-Newark-Jersey City
+bronxville-ny,Bronxville,NY,rail_suburb,3608532,36119,40.9382,-73.8321,LGA,New York-Newark-Jersey City
+tarrytown-ny,Tarrytown,NY,rail_suburb,3673176,36119,41.0762,-73.8587,LGA,New York-Newark-Jersey City
+rye-ny,Rye,NY,rail_suburb,3664309,36119,40.9807,-73.6837,LGA,New York-Newark-Jersey City
+westport-ct,Westport,CT,rail_suburb,0983570,09001,41.1415,-73.3579,LGA,Bridgeport-Stamford-Norwalk
+cambridge-ma,Cambridge,MA,rail_suburb,2511000,25017,42.3736,-71.1097,BOS,Boston-Cambridge-Newton
+somerville-ma,Somerville,MA,rail_suburb,2562535,25017,42.3876,-71.0995,BOS,Boston-Cambridge-Newton
+newton-ma,Newton,MA,rail_suburb,2545560,25017,42.3370,-71.2092,BOS,Boston-Cambridge-Newton
+narberth-pa,Narberth,PA,rail_suburb,4252664,42091,40.0084,-75.2602,PHL,Philadelphia-Camden-Wilmington
+swarthmore-pa,Swarthmore,PA,rail_suburb,4275648,42045,39.9021,-75.3499,PHL,Philadelphia-Camden-Wilmington
+takoma-park-md,Takoma Park,MD,rail_suburb,2476650,24031,38.9779,-77.0075,DCA,Washington-Arlington-Alexandria
+alexandria-va,Alexandria,VA,rail_suburb,5101000,51510,38.8048,-77.0469,DCA,Washington-Arlington-Alexandria
+arlington-va,Arlington,VA,rail_suburb,5103000,51013,38.8816,-77.0910,DCA,Washington-Arlington-Alexandria
+oak-park-il,Oak Park,IL,rail_suburb,1754885,17031,41.8850,-87.7845,ORD,Chicago-Naperville-Elgin
+la-grange-il,La Grange,IL,rail_suburb,1740767,17031,41.8050,-87.8692,ORD,Chicago-Naperville-Elgin
+naperville-il,Naperville,IL,rail_suburb,1751622,17043,41.7508,-88.1535,ORD,Chicago-Naperville-Elgin
+shaker-heights-oh,Shaker Heights,OH,rail_suburb,3971682,39035,41.4739,-81.5371,CLE,Cleveland-Elyria
+royal-oak-mi,Royal Oak,MI,rail_suburb,2670040,26125,42.4895,-83.1446,DTW,Detroit-Warren-Dearborn
+berkeley-ca,Berkeley,CA,rail_suburb,0606000,06001,37.8715,-122.2730,SFO,San Francisco-Oakland-Berkeley
+burlingame-ca,Burlingame,CA,rail_suburb,0609066,06081,37.5841,-122.3661,SFO,San Francisco-Oakland-Berkeley
+palo-alto-ca,Palo Alto,CA,rail_suburb,0655282,06085,37.4419,-122.1430,SFO,San Jose-Sunnyvale-Santa Clara
+pasadena-ca,Pasadena,CA,rail_suburb,0656000,06037,34.1478,-118.1445,LAX,Los Angeles-Long Beach-Anaheim
+edmonds-wa,Edmonds,WA,rail_suburb,5320750,53061,47.8107,-122.3774,SEA,Seattle-Tacoma-Bellevue
+raleigh-nc,Raleigh,NC,mid_sized_city,3755000,37183,35.7796,-78.6382,RDU,Raleigh-Cary
+minneapolis-mn,Minneapolis,MN,mid_sized_city,2743000,27053,44.9778,-93.2650,MSP,Minneapolis-St. Paul-Bloomington
+richmond-va,Richmond,VA,mid_sized_city,5167000,51760,37.5407,-77.4360,RIC,Richmond
+pittsburgh-pa,Pittsburgh,PA,mid_sized_city,4261000,42003,40.4406,-79.9959,PIT,Pittsburgh
+denver-co,Denver,CO,mid_sized_city,0820000,08031,39.7392,-104.9903,DEN,Denver-Aurora-Lakewood
+austin-tx,Austin,TX,mid_sized_city,4805000,48453,30.2672,-97.7431,AUS,Austin-Round Rock-Georgetown
+charlotte-nc,Charlotte,NC,mid_sized_city,3712000,37119,35.2271,-80.8431,CLT,Charlotte-Concord-Gastonia
+nashville-tn,Nashville,TN,mid_sized_city,4752006,47037,36.1627,-86.7816,BNA,Nashville-Davidson-Murfreesboro
+portland-me,Portland,ME,mid_sized_city,2360545,23005,43.6591,-70.2568,PWM,Portland-South Portland
+madison-wi,Madison,WI,mid_sized_city,5548000,55025,43.0731,-89.4012,MSN,Madison
+salt-lake-city-ut,Salt Lake City,UT,mid_sized_city,4967000,49035,40.7608,-111.8910,SLC,Salt Lake City
+columbus-oh,Columbus,OH,mid_sized_city,3918000,39049,39.9612,-82.9988,CMH,Columbus
+greensboro-nc,Greensboro,NC,mid_sized_city,3728000,37081,36.0726,-79.7920,GSO,Greensboro-High Point
+tampa-fl,Tampa,FL,mid_sized_city,1271000,12057,27.9506,-82.4572,TPA,Tampa-St. Petersburg-Clearwater
+indianapolis-in,Indianapolis,IN,mid_sized_city,1836003,18097,39.7684,-86.1581,IND,Indianapolis-Carmel-Anderson
+cincinnati-oh,Cincinnati,OH,mid_sized_city,3915000,39061,39.1031,-84.5120,CVG,Cincinnati
+portland-or,Portland,OR,mid_sized_city,4159000,41051,45.5152,-122.6784,PDX,Portland-Vancouver-Hillsboro
+sacramento-ca,Sacramento,CA,mid_sized_city,0664000,06067,38.5816,-121.4944,SMF,Sacramento-Roseville-Folsom
+boise-id,Boise,ID,mid_sized_city,1608830,16001,43.6150,-116.2023,BOI,Boise City
+spokane-wa,Spokane,WA,mid_sized_city,5367000,53063,47.6588,-117.4260,GEG,Spokane-Spokane Valley
+kansas-city-mo,Kansas City,MO,mid_sized_city,2938000,29095,39.0997,-94.5786,MCI,Kansas City
+st-louis-mo,St. Louis,MO,mid_sized_city,2965000,29510,38.6270,-90.1994,STL,St. Louis
+omaha-ne,Omaha,NE,mid_sized_city,3137000,31055,41.2565,-95.9345,OMA,Omaha-Council Bluffs
+des-moines-ia,Des Moines,IA,mid_sized_city,1921000,19153,41.5868,-93.6250,DSM,Des Moines-West Des Moines
+milwaukee-wi,Milwaukee,WI,mid_sized_city,5553000,55079,43.0389,-87.9065,MKE,Milwaukee-Waukesha
+grand-rapids-mi,Grand Rapids,MI,mid_sized_city,2634000,26081,42.9634,-85.6681,GRR,Grand Rapids-Kentwood
+cleveland-oh,Cleveland,OH,mid_sized_city,3916000,39035,41.4993,-81.6944,CLE,Cleveland-Elyria
+buffalo-ny,Buffalo,NY,mid_sized_city,3611000,36029,42.8864,-78.8784,BUF,Buffalo-Cheektowaga
+rochester-ny,Rochester,NY,mid_sized_city,3663000,36055,43.1566,-77.6088,ROC,Rochester
+providence-ri,Providence,RI,mid_sized_city,4459000,44007,41.8240,-71.4128,PVD,Providence-Warwick
+new-haven-ct,New Haven,CT,mid_sized_city,0952000,09009,41.3083,-72.9279,BDL,New Haven-Milford
+durham-nc,Durham,NC,mid_sized_city,3719000,37063,35.9940,-78.8986,RDU,Durham-Chapel Hill
+charleston-sc,Charleston,SC,mid_sized_city,4513330,45019,32.7765,-79.9311,CHS,Charleston-North Charleston
+greenville-sc,Greenville,SC,mid_sized_city,4530850,45045,34.8526,-82.3940,GSP,Greenville-Anderson
+savannah-ga,Savannah,GA,mid_sized_city,1369000,13051,32.0809,-81.0912,SAV,Savannah
+st-petersburg-fl,St. Petersburg,FL,mid_sized_city,1263000,12103,27.7676,-82.6403,TPA,Tampa-St. Petersburg-Clearwater
+louisville-ky,Louisville,KY,mid_sized_city,2148006,21111,38.2527,-85.7585,SDF,Louisville/Jefferson County
+chattanooga-tn,Chattanooga,TN,mid_sized_city,4714000,47065,35.0456,-85.3097,CHA,Chattanooga
+tucson-az,Tucson,AZ,mid_sized_city,0477000,04019,32.2226,-110.9747,TUS,Tucson
+colorado-springs-co,Colorado Springs,CO,mid_sized_city,0816000,08041,38.8339,-104.8214,COS,Colorado Springs
+boulder-co,Boulder,CO,lifestyle_uni,0807850,08013,40.0150,-105.2705,DEN,Boulder
+louisville-co,Louisville,CO,lifestyle_uni,0846355,08013,39.9778,-105.1319,DEN,Boulder
+chapel-hill-nc,Chapel Hill,NC,lifestyle_uni,3711800,37135,35.9132,-79.0558,RDU,Durham-Chapel Hill
+charlottesville-va,Charlottesville,VA,lifestyle_uni,5114968,51540,38.0293,-78.4767,CHO,Charlottesville
+park-city-ut,Park City,UT,lifestyle_uni,4958070,49043,40.6461,-111.4980,SLC,Summit Park
+encinitas-ca,Encinitas,CA,lifestyle_uni,0622678,06073,33.0370,-117.2920,SAN,San Diego-Chula Vista-Carlsbad
+bend-or,Bend,OR,lifestyle_uni,4105800,41017,44.0582,-121.3153,RDM,Bend
+ann-arbor-mi,Ann Arbor,MI,lifestyle_uni,2603000,26161,42.2808,-83.7430,DTW,Ann Arbor
+burlington-vt,Burlington,VT,lifestyle_uni,5010675,50007,44.4759,-73.2121,BTV,Burlington-South Burlington
+asheville-nc,Asheville,NC,lifestyle_uni,3702140,37021,35.5951,-82.5515,AVL,Asheville
+bozeman-mt,Bozeman,MT,lifestyle_uni,3008950,30031,45.6770,-111.0429,BZN,Bozeman
+santa-barbara-ca,Santa Barbara,CA,lifestyle_uni,0669070,06083,34.4208,-119.6982,SBA,Santa Maria-Santa Barbara
+portsmouth-nh,Portsmouth,NH,lifestyle_uni,3362900,33015,43.0718,-70.7626,BOS,Boston-Cambridge-Newton
+saratoga-springs-ny,Saratoga Springs,NY,lifestyle_uni,3665255,36091,43.0831,-73.7846,ALB,Albany-Schenectady-Troy
+ithaca-ny,Ithaca,NY,lifestyle_uni,3638077,36109,42.4440,-76.5019,SYR,Ithaca
+northampton-ma,Northampton,MA,lifestyle_uni,2546330,25015,42.3251,-72.6412,BDL,Springfield
+missoula-mt,Missoula,MT,lifestyle_uni,3050200,30063,46.8721,-113.9940,MSO,Missoula
+santa-fe-nm,Santa Fe,NM,lifestyle_uni,3570500,35049,35.6870,-105.9378,ABQ,Santa Fe
+san-luis-obispo-ca,San Luis Obispo,CA,lifestyle_uni,0668154,06079,35.2828,-120.6596,SBP,San Luis Obispo-Paso Robles
+bellingham-wa,Bellingham,WA,lifestyle_uni,5305280,53073,48.7519,-122.4787,BLI,Bellingham

@@ -1,0 +1,33 @@
+{
+  "city_id": "montclair-nj",
+  "name": "Montclair",
+  "state": "NJ",
+  "archetype": "rail_suburb",
+  "anchor_metro": "New York-Newark-Jersey City",
+  "home_price_spread_ratio": 2.856,
+  "culinary_acclaim_per_100k": 9.5,
+  "median_home_value": 1245028,
+  "daily_rail_departures": 68,
+  "park_access_score": 78,
+  "pleasant_days_per_year": 116.9,
+  "osm_independent_ratio": 0.919,
+  "poi_density_1mi": 125,
+  "osm_food_drink_1mi": 99,
+  "osm_bakeries_1mi": 7,
+  "osm_bookstores_1mi": 5,
+  "osm_gyms_1mi": 14,
+  "osm_parks_2km": 23,
+  "osm_pedestrian_segments_1mi": 297,
+  "intersection_density_sqmi": 340,
+  "sample_independent_venues": [
+    "Basil Indian & Thai Grill (restaurant)",
+    "La Couronne Restaurant (restaurant)",
+    "Meet Me at Madison's (restaurant)",
+    "Sapori Ristorante (restaurant)",
+    "Pharmacie Bar & Kitchen (bar)",
+    "Koreander Restaurant (restaurant)",
+    "Green Chop's (restaurant)",
+    "Maker Pizza (restaurant)"
+  ],
+  "vibe_source": "live_osm_overpass"
+}

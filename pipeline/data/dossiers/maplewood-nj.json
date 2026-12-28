@@ -1,0 +1,33 @@
+{
+  "city_id": "maplewood-nj",
+  "name": "Maplewood",
+  "state": "NJ",
+  "archetype": "rail_suburb",
+  "anchor_metro": "New York-Newark-Jersey City",
+  "home_price_spread_ratio": 2.408,
+  "culinary_acclaim_per_100k": 6.2,
+  "median_home_value": 992201,
+  "daily_rail_departures": 92,
+  "park_access_score": 76,
+  "pleasant_days_per_year": 110.4,
+  "osm_independent_ratio": 0.923,
+  "poi_density_1mi": 18,
+  "osm_food_drink_1mi": 13,
+  "osm_bakeries_1mi": 2,
+  "osm_bookstores_1mi": 1,
+  "osm_gyms_1mi": 2,
+  "osm_parks_2km": 7,
+  "osm_pedestrian_segments_1mi": 424,
+  "intersection_density_sqmi": 340,
+  "sample_independent_venues": [
+    "Maple Leaf Diner (restaurant)",
+    "Village Wine Shop (bar)",
+    "Lorena's (restaurant)",
+    "Mt. Fuji (restaurant)",
+    "Village Coffee (cafe)",
+    "St. James' Gate Publick House (pub)",
+    "Wild Ginger (restaurant)",
+    "[words] (bookstore)"
+  ],
+  "vibe_source": "live_osm_overpass"
+}

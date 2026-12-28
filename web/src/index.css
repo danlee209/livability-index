@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Source Serif 4", Georgia, Cambria, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #F9F7F2;
+  --color-paper-alt: #F2EFE8;
+  --color-ink: #141413;
+  --color-ink-muted: #57534E;
+  --color-rule: #DDD8CE;
+  --color-rule-strong: #C2BCB0;
+  --color-rail: #1E40AF;
+  --color-mid: #0F766E;
+  --color-life: #C2410C;
+  --color-frontier: #991B1B;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+/* Precision range slider styling (editorial quantitative desk) */
+input[type="range"].desk-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #D6D1C7;
+  border-radius: 1px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].desk-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #141413;
+  border: 1.5px solid #F9F7F2;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+input[type="range"].desk-slider::-webkit-slider-thumb:hover {
+  background: #1E40AF;
+  transform: scale(1.12);
+}
+
+input[type="range"].desk-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #141413;
+  border: 1.5px solid #F9F7F2;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* Subtle custom scrollbars for dense data rails */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F2EFE8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7C1B5;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9E988C;
+}
