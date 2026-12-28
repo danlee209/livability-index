@@ -59,3 +59,8 @@ def test_exported_cities_json_schema():
         and c["photo"].get("thumb_url", "").startswith("https://")
         for c in doc["cities"]
     )
+    galleries_path = ROOT.parent / "web" / "public" / "data" / "city_galleries.json"
+    if galleries_path.exists():
+        galleries = json.loads(galleries_path.read_text())
+        assert len(galleries) == len(doc["cities"])
+        assert all(isinstance(v, list) and len(v) >= 5 for v in galleries.values())

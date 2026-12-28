@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { CORE_CONCEPTS, PILLAR_DEFINITIONS, TELEMETRY_DEFINITIONS } from '../lib/definitions';
 import {
   ARCHETYPE_META,
@@ -10,6 +9,7 @@ import {
   type PillarKey,
   type ScoredCity,
 } from '../lib/scoring';
+import { CityPhotoGallery } from './CityPhotoGallery';
 import { InfoTooltip } from './InfoTooltip';
 
 interface CityDrawerProps {
@@ -32,8 +32,6 @@ export function CityDrawer({
   mortgageRate,
   onClose,
 }: CityDrawerProps) {
-  const [failedPhotoUrl, setFailedPhotoUrl] = useState<string | null>(null);
-
   if (!city) return null;
 
   const arch = ARCHETYPE_META[city.archetype];
@@ -41,8 +39,6 @@ export function CityDrawer({
   const mortPct = (monthlyMortgage / Math.max(monthlyTotal, 1)) * 100;
   const propPct = (monthlyPropertyTax / Math.max(monthlyTotal, 1)) * 100;
   const incPct = (monthlyIncomeTax / Math.max(monthlyTotal, 1)) * 100;
-  const photo = city.photo;
-  const showPhoto = Boolean(photo?.url && failedPhotoUrl !== photo.url);
 
   const renderPillarSection = (title: string, pillars: PillarKey[], barColor: string) => (
     <div>
@@ -225,41 +221,13 @@ export function CityDrawer({
 
         {/* Scrollable Dossier Content */}
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
-          {/* City Editorial Photograph */}
-          {showPhoto && photo && (
-            <figure className="bg-white border border-[#DDD8CE] rounded-[2px] overflow-hidden">
-              <div className="relative w-full h-48 bg-[#EAE5DC] overflow-hidden">
-                <img
-                  src={photo.url}
-                  alt={photo.caption || `${city.name}, ${city.state}`}
-                  onError={() => setFailedPhotoUrl(photo.url)}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#141413]/75 to-transparent pointer-events-none" />
-                <div className="absolute bottom-2 left-3 right-3 flex items-end justify-between gap-2 text-white">
-                  <span className="text-[11px] leading-tight line-clamp-1 drop-shadow-sm">
-                    {photo.caption}
-                  </span>
-                </div>
-              </div>
-              <figcaption className="px-3 py-1.5 bg-[#FCFBF8] border-t border-[#EAE5DC] flex items-center justify-between gap-2 text-[10px] text-[#78716C]">
-                <span className="truncate">
-                  Photo: {photo.attribution} ({photo.license})
-                </span>
-                {photo.source_url && (
-                  <a
-                    href={photo.source_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[#57534E] hover:text-[#141413] shrink-0 font-mono"
-                  >
-                    Wikimedia
-                    <ExternalLink className="w-2.5 h-2.5" />
-                  </a>
-                )}
-              </figcaption>
-            </figure>
-          )}
+          {/* City Editorial Photo Gallery (10 photos + full-screen lightbox) */}
+          <CityPhotoGallery
+            cityId={city.city_id}
+            cityName={city.name}
+            state={city.state}
+            heroPhoto={city.photo}
+          />
 
           {/* 1. 9-Pillar Breakdown */}
           <div className="bg-white border border-[#DDD8CE] rounded-[2px] p-4 space-y-4">

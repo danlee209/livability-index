@@ -26,7 +26,9 @@ MANIFEST_IN = DATA_DIR / "data_sources.json"
 ELO_FULL_IN = DATA_DIR / "elo_results.json"
 ELO_DRY_IN = DATA_DIR / "elo_results_dry_run.json"
 PHOTOS_IN = DATA_DIR / "city_photos.json"
+GALLERIES_IN = DATA_DIR / "city_galleries.json"
 WEB_OUT = BASE_DIR.parent / "web" / "public" / "data" / "cities.json"
+WEB_GALLERIES_OUT = BASE_DIR.parent / "web" / "public" / "data" / "city_galleries.json"
 
 PILLAR_META = [
     {"key": "economic_gravity", "label": "Economic Gravity", "shortLabel": "Economic", "group": "hard", "defaultWeight": 13, "defaultSlider": 9},
@@ -441,6 +443,29 @@ def main() -> None:
     WEB_OUT.parent.mkdir(parents=True, exist_ok=True)
     WEB_OUT.write_text(json.dumps(export_doc, indent=2))
     print(f"Exported {len(cities_out)} cities to {WEB_OUT} (vibe_mode={vibe_mode}).")
+
+    if GALLERIES_IN.exists():
+        raw_galleries: dict[str, list[dict[str, Any]]] = json.loads(GALLERIES_IN.read_text())
+        web_galleries = {
+            cid: [
+                {
+                    "url": p["url"],
+                    "thumb_url": p.get("thumb_url", p["url"]),
+                    "width": p.get("width"),
+                    "height": p.get("height"),
+                    "caption": p.get("caption", ""),
+                    "attribution": p.get("attribution", "Wikimedia Commons"),
+                    "license": p.get("license", "Wikimedia Commons"),
+                    "source_url": p.get("source_url", ""),
+                }
+                for p in raw_galleries.get(cid, [])
+                if p.get("url")
+            ]
+            for cid in city_ids
+        }
+        WEB_GALLERIES_OUT.write_text(json.dumps(web_galleries, separators=(",", ":"), ensure_ascii=False))
+        total_photos = sum(len(v) for v in web_galleries.values())
+        print(f"Exported {total_photos} gallery photos across {len(web_galleries)} cities to {WEB_GALLERIES_OUT}.")
 
 
 if __name__ == "__main__":
