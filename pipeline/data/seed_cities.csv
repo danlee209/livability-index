@@ -99,3 +99,103 @@ missoula-mt,Missoula,MT,lifestyle_uni,3050200,30063,46.8721,-113.9940,MSO,Missou
 santa-fe-nm,Santa Fe,NM,lifestyle_uni,3570500,35049,35.6870,-105.9378,ABQ,Santa Fe
 san-luis-obispo-ca,San Luis Obispo,CA,lifestyle_uni,0668154,06079,35.2828,-120.6596,SBP,San Luis Obispo-Paso Robles
 bellingham-wa,Bellingham,WA,lifestyle_uni,5305280,53073,48.7519,-122.4787,BLI,Bellingham
+manhattan-ny,Manhattan (NYC),NY,major_metro_core,3651000,36061,40.7831,-73.9712,LGA,New York-Newark-Jersey City
+brooklyn-ny,Brooklyn (NYC),NY,major_metro_core,3651000,36047,40.6782,-73.9442,JFK,New York-Newark-Jersey City
+queens-ny,Queens (NYC),NY,major_metro_core,3651000,36081,40.7282,-73.7949,LGA,New York-Newark-Jersey City
+san-francisco-ca,San Francisco,CA,major_metro_core,0667000,06075,37.7749,-122.4194,SFO,San Francisco-Oakland-Berkeley
+boston-ma,Boston,MA,major_metro_core,2507000,25025,42.3601,-71.0589,BOS,Boston-Cambridge-Newton
+chicago-il,Chicago,IL,major_metro_core,1714000,17031,41.8781,-87.6298,ORD,Chicago-Naperville-Elgin
+washington-dc,Washington,DC,major_metro_core,1150000,11001,38.9072,-77.0369,DCA,Washington-Arlington-Alexandria
+seattle-wa,Seattle,WA,major_metro_core,5363000,53033,47.6062,-122.3321,SEA,Seattle-Tacoma-Bellevue
+philadelphia-pa,Philadelphia,PA,major_metro_core,4260000,42101,39.9526,-75.1652,PHL,Philadelphia-Camden-Wilmington
+los-angeles-ca,Los Angeles,CA,major_metro_core,0644000,06037,34.0522,-118.2437,LAX,Los Angeles-Long Beach-Anaheim
+san-diego-ca,San Diego,CA,major_metro_core,0666000,06073,32.7157,-117.1611,SAN,San Diego-Chula Vista-Carlsbad
+miami-fl,Miami,FL,major_metro_core,1245000,12086,25.7617,-80.1918,MIA,Miami-Fort Lauderdale-Pompano Beach
+atlanta-ga,Atlanta,GA,major_metro_core,1304000,13121,33.749,-84.388,ATL,Atlanta-Sandy Springs-Alpharetta
+oakland-ca,Oakland,CA,major_metro_core,0653000,06001,37.8044,-122.2712,OAK,San Francisco-Oakland-Berkeley
+san-jose-ca,San Jose,CA,major_metro_core,0668000,06085,37.3382,-121.8863,SJC,San Jose-Sunnyvale-Santa Clara
+dallas-tx,Dallas,TX,major_metro_core,4819000,48113,32.7767,-96.797,DFW,Dallas-Fort Worth-Arlington
+houston-tx,Houston,TX,major_metro_core,4835000,48201,29.7604,-95.3698,IAH,Houston-The Woodlands-Sugar Land
+phoenix-az,Phoenix,AZ,major_metro_core,0455000,04013,33.4484,-112.074,PHX,Phoenix-Mesa-Chandler
+detroit-mi,Detroit,MI,major_metro_core,2622000,26163,42.3314,-83.0458,DTW,Detroit-Warren-Dearborn
+new-orleans-la,New Orleans,LA,major_metro_core,2255000,22071,29.9511,-90.0715,MSY,New Orleans-Metairie
+honolulu-hi,Honolulu,HI,major_metro_core,1517000,15003,21.3069,-157.8583,HNL,Urban Honolulu
+jersey-city-nj,Jersey City,NJ,major_metro_core,3436000,34017,40.7178,-74.0431,EWR,New York-Newark-Jersey City
+princeton-nj,Princeton,NJ,rail_suburb,3460900,34021,40.3573,-74.6672,EWR,Trenton-Princeton
+westfield-nj,Westfield,NJ,rail_suburb,3479040,34039,40.659,-74.3474,EWR,New York-Newark-Jersey City
+morristown-nj,Morristown,NJ,rail_suburb,3448300,34027,40.7968,-74.4815,EWR,New York-Newark-Jersey City
+south-orange-nj,South Orange,NJ,rail_suburb,3469274,34013,40.749,-74.2613,EWR,New York-Newark-Jersey City
+millburn-nj,Millburn,NJ,rail_suburb,3446380,34013,40.7259,-74.3038,EWR,New York-Newark-Jersey City
+scarsdale-ny,Scarsdale,NY,rail_suburb,3665431,36119,41.0051,-73.7846,LGA,New York-Newark-Jersey City
+pelham-ny,Pelham,NY,rail_suburb,3657001,36119,40.9098,-73.8079,LGA,New York-Newark-Jersey City
+stamford-ct,Stamford,CT,rail_suburb,0973000,09001,41.0534,-73.5387,LGA,Bridgeport-Stamford-Norwalk
+greenwich-ct,Greenwich,CT,rail_suburb,0933620,09001,41.0262,-73.6282,LGA,Bridgeport-Stamford-Norwalk
+fairfield-ct,Fairfield,CT,rail_suburb,0926620,09001,41.1408,-73.2613,LGA,Bridgeport-Stamford-Norwalk
+lexington-ma,Lexington,MA,rail_suburb,2535215,25017,42.4473,-71.2245,BOS,Boston-Cambridge-Newton
+wellesley-ma,Wellesley,MA,rail_suburb,2574175,25021,42.2968,-71.2924,BOS,Boston-Cambridge-Newton
+arlington-ma,Arlington,MA,rail_suburb,2501605,25017,42.4154,-71.1564,BOS,Boston-Cambridge-Newton
+salem-ma,Salem,MA,rail_suburb,2559105,25009,42.5195,-70.8967,BOS,Boston-Cambridge-Newton
+concord-ma,Concord,MA,rail_suburb,2515060,25017,42.4604,-71.3489,BOS,Boston-Cambridge-Newton
+bryn-mawr-pa,Bryn Mawr,PA,rail_suburb,4209728,42091,40.0209,-75.3135,PHL,Philadelphia-Camden-Wilmington
+wayne-pa,Wayne,PA,rail_suburb,4281832,42045,40.044,-75.3877,PHL,Philadelphia-Camden-Wilmington
+haddonfield-nj,Haddonfield,NJ,rail_suburb,3428770,34007,39.8915,-75.0377,PHL,Philadelphia-Camden-Wilmington
+falls-church-va,Falls Church,VA,rail_suburb,5127200,51610,38.8823,-77.1711,DCA,Washington-Arlington-Alexandria
+silver-spring-md,Silver Spring,MD,rail_suburb,2472450,24031,38.9907,-77.0261,DCA,Washington-Arlington-Alexandria
+annapolis-md,Annapolis,MD,rail_suburb,2401600,24003,38.9784,-76.4922,BWI,Baltimore-Columbia-Towson
+winnetka-il,Winnetka,IL,rail_suburb,1782530,17031,42.1081,-87.7359,ORD,Chicago-Naperville-Elgin
+wilmette-il,Wilmette,IL,rail_suburb,1782075,17031,42.0723,-87.7228,ORD,Chicago-Naperville-Elgin
+highland-park-il,Highland Park,IL,rail_suburb,1734722,17097,42.1817,-87.8003,ORD,Chicago-Naperville-Elgin
+lakewood-oh,Lakewood,OH,rail_suburb,3941664,39035,41.482,-81.7982,CLE,Cleveland-Elyria
+st-louis-park-mn,St. Louis Park,MN,rail_suburb,2757220,27053,44.9483,-93.348,MSP,Minneapolis-St. Paul-Bloomington
+ferndale-mi,Ferndale,MI,rail_suburb,2627880,26125,42.4606,-83.1346,DTW,Detroit-Warren-Dearborn
+santa-monica-ca,Santa Monica,CA,rail_suburb,0670000,06037,34.0195,-118.4912,LAX,Los Angeles-Long Beach-Anaheim
+culver-city-ca,Culver City,CA,rail_suburb,0617568,06037,34.0211,-118.3965,LAX,Los Angeles-Long Beach-Anaheim
+menlo-park-ca,Menlo Park,CA,rail_suburb,0646870,06081,37.453,-122.1817,SFO,San Francisco-Oakland-Berkeley
+san-mateo-ca,San Mateo,CA,rail_suburb,0668252,06081,37.563,-122.3255,SFO,San Francisco-Oakland-Berkeley
+bellevue-wa,Bellevue,WA,rail_suburb,5305210,53033,47.6101,-122.2015,SEA,Seattle-Tacoma-Bellevue
+st-paul-mn,St. Paul,MN,mid_sized_city,2758000,27123,44.9537,-93.09,MSP,Minneapolis-St. Paul-Bloomington
+tacoma-wa,Tacoma,WA,mid_sized_city,5370000,53053,47.2529,-122.4443,SEA,Seattle-Tacoma-Bellevue
+spokane-wa,Spokane,WA,mid_sized_city,5367000,53063,47.6588,-117.426,GEG,Spokane-Spokane Valley
+eugene-or,Eugene,OR,mid_sized_city,4123850,41039,44.0521,-123.0868,EUG,Eugene-Springfield
+reno-nv,Reno,NV,mid_sized_city,3260600,32031,39.5296,-119.8138,RNO,Reno
+las-vegas-nv,Las Vegas,NV,mid_sized_city,3240000,32003,36.1699,-115.1398,LAS,Las Vegas-Henderson-Paradise
+albuquerque-nm,Albuquerque,NM,mid_sized_city,3502000,35001,35.0844,-106.6504,ABQ,Albuquerque
+san-antonio-tx,San Antonio,TX,mid_sized_city,4865000,48029,29.4241,-98.4936,SAT,San Antonio-New Braunfels
+fort-worth-tx,Fort Worth,TX,mid_sized_city,4827000,48439,32.7555,-97.3308,DFW,Dallas-Fort Worth-Arlington
+oklahoma-city-ok,Oklahoma City,OK,mid_sized_city,4055000,40109,35.4676,-97.5164,OKC,Oklahoma City
+tulsa-ok,Tulsa,OK,mid_sized_city,4075000,40143,36.154,-95.9928,TUL,Tulsa
+memphis-tn,Memphis,TN,mid_sized_city,4748000,47157,35.1495,-90.049,MEM,Memphis
+knoxville-tn,Knoxville,TN,mid_sized_city,4740000,47093,35.9606,-83.9207,TYS,Knoxville
+lexington-ky,Lexington,KY,mid_sized_city,2146027,21067,38.0406,-84.5037,LEX,Lexington-Fayette
+birmingham-al,Birmingham,AL,mid_sized_city,0107000,01073,33.5186,-86.8104,BHM,Birmingham-Hoover
+orlando-fl,Orlando,FL,mid_sized_city,1253000,12095,28.5383,-81.3792,MCO,Orlando-Kissimmee-Sanford
+jacksonville-fl,Jacksonville,FL,mid_sized_city,1235000,12031,30.3322,-81.6557,JAX,Jacksonville
+sarasota-fl,Sarasota,FL,mid_sized_city,1264175,12115,27.3364,-82.5307,SRQ,North Port-Sarasota-Bradenton
+fort-lauderdale-fl,Fort Lauderdale,FL,mid_sized_city,1224000,12011,26.1224,-80.1373,FLL,Miami-Fort Lauderdale-Pompano Beach
+norfolk-va,Norfolk,VA,mid_sized_city,5157000,51710,36.8508,-76.2859,ORF,Virginia Beach-Norfolk-Newport News
+hartford-ct,Hartford,CT,mid_sized_city,0937000,09003,41.7658,-72.6734,BDL,Hartford-East Hartford-Middletown
+worcester-ma,Worcester,MA,mid_sized_city,2582000,25027,42.2626,-71.8023,BOS,Worcester
+albany-ny,Albany,NY,mid_sized_city,3601000,36001,42.6526,-73.7562,ALB,Albany-Schenectady-Troy
+syracuse-ny,Syracuse,NY,mid_sized_city,3673000,36067,43.0481,-76.1474,SYR,Syracuse
+sioux-falls-sd,Sioux Falls,SD,mid_sized_city,4659020,46099,43.5446,-96.7311,FSD,Sioux Falls
+anchorage-ak,Anchorage,AK,mid_sized_city,0203000,02020,61.2181,-149.9003,ANC,Anchorage
+fort-collins-co,Fort Collins,CO,lifestyle_uni,0827425,08069,40.5853,-105.0844,DEN,Fort Collins
+durango-co,Durango,CO,lifestyle_uni,0822035,08067,37.2753,-107.8801,DRO,Durango
+steamboat-springs-co,Steamboat Springs,CO,lifestyle_uni,0873825,08107,40.485,-106.8317,HDN,Steamboat Springs
+flagstaff-az,Flagstaff,AZ,lifestyle_uni,0423620,04005,35.1983,-111.6513,FLG,Flagstaff
+jackson-wy,Jackson,WY,lifestyle_uni,5640120,56039,43.4799,-110.7624,JAC,Jackson
+whitefish-mt,Whitefish,MT,lifestyle_uni,3079900,30029,48.4111,-114.3376,FCA,Kalispell
+ashland-or,Ashland,OR,lifestyle_uni,4103050,41029,42.1946,-122.7095,MFR,Medford
+olympia-wa,Olympia,WA,lifestyle_uni,5351300,53067,47.0379,-122.9007,SEA,Olympia-Lacey-Tumwater
+santa-cruz-ca,Santa Cruz,CA,lifestyle_uni,0669112,06087,36.9741,-122.0308,SJC,Santa Cruz-Watsonville
+monterey-ca,Monterey,CA,lifestyle_uni,0648872,06053,36.6002,-121.8947,MRY,Salinas
+davis-ca,Davis,CA,lifestyle_uni,0618100,06113,38.5449,-121.7405,SMF,Sacramento-Roseville-Folsom
+laguna-beach-ca,Laguna Beach,CA,lifestyle_uni,0639178,06059,33.5427,-117.7854,SNA,Los Angeles-Long Beach-Anaheim
+athens-ga,Athens,GA,lifestyle_uni,1303440,13059,33.9519,-83.3576,ATL,Athens-Clarke County
+gainesville-fl,Gainesville,FL,lifestyle_uni,1225175,12001,29.6516,-82.3248,GNV,Gainesville
+bloomington-in,Bloomington,IN,lifestyle_uni,1805860,18105,39.1653,-86.5264,IND,Bloomington
+iowa-city-ia,Iowa City,IA,lifestyle_uni,1938595,19103,41.6611,-91.5302,CID,Iowa City
+lawrence-ks,Lawrence,KS,lifestyle_uni,2038900,20045,38.9717,-95.2353,MCI,Lawrence
+state-college-pa,State College,PA,lifestyle_uni,4273808,42027,40.7934,-77.86,SCE,State College
+newport-ri,Newport,RI,lifestyle_uni,4449960,44005,41.4901,-71.3128,PVD,Providence-Warwick
+traverse-city-mi,Traverse City,MI,lifestyle_uni,2680340,26055,44.7631,-85.6206,TVC,Traverse City

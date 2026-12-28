@@ -52,6 +52,9 @@ MANIFEST_OUT = DATA_DIR / "data_sources.json"
 ZILLOW_SFR_URL = "https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month.csv"
 ZILLOW_TOP_URL = "https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfrcondo_tier_0.67_1.0_sm_sa_month.csv"
 ZILLOW_BOT_URL = "https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfrcondo_tier_0.0_0.33_sm_sa_month.csv"
+ZILLOW_COUNTY_MID_URL = "https://files.zillowstatic.com/research/public_csvs/zhvi/County_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv"
+ZILLOW_COUNTY_TOP_URL = "https://files.zillowstatic.com/research/public_csvs/zhvi/County_zhvi_uc_sfrcondo_tier_0.67_1.0_sm_sa_month.csv"
+ZILLOW_COUNTY_BOT_URL = "https://files.zillowstatic.com/research/public_csvs/zhvi/County_zhvi_uc_sfrcondo_tier_0.0_0.33_sm_sa_month.csv"
 OPENFLIGHTS_AIRPORTS_URL = "https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat"
 OPENFLIGHTS_ROUTES_URL = "https://raw.githubusercontent.com/jpatokal/openflights/master/data/routes.dat"
 FEMA_ARCGIS_URL = "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Counties/FeatureServer/0/query"
@@ -86,18 +89,18 @@ def download_cached(url: str, cache_path: Path, timeout: float = 45.0) -> Path:
 # 1. Zillow ZHVI (Home Value + Interquartile Spread)
 # ---------------------------------------------------------------------------
 def load_zillow_data(seed_df: pd.DataFrame) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
-    print("[1/5] Loading Zillow ZHVI home values (median SFR + top/bottom tier spread)...")
+    print("[1/5] Loading Zillow ZHVI home values (City SFR + County SFR/Condo fallback)...")
     sfr_path = download_cached(ZILLOW_SFR_URL, CACHE_DIR / "zillow_sfr.csv")
     top_path = download_cached(ZILLOW_TOP_URL, CACHE_DIR / "zillow_top.csv")
     bot_path = download_cached(ZILLOW_BOT_URL, CACHE_DIR / "zillow_bot.csv")
+    cmid_path = download_cached(ZILLOW_COUNTY_MID_URL, CACHE_DIR / "zillow_county_mid.csv")
+    ctop_path = download_cached(ZILLOW_COUNTY_TOP_URL, CACHE_DIR / "zillow_county_top.csv")
+    cbot_path = download_cached(ZILLOW_COUNTY_BOT_URL, CACHE_DIR / "zillow_county_bot.csv")
 
-    def latest_map(path: Path) -> dict[tuple[str, str], float]:
+    def latest_city_map(path: Path) -> dict[tuple[str, str], float]:
         df = pd.read_csv(path, low_memory=False)
         date_cols = [c for c in df.columns if len(c) == 10 and c[4] == "-" and c[7] == "-"]
         recent_cols = date_cols[-6:]
-        # Take the most recent non-null value across the last 6 months
-        vals = df[recent_cols].bfill(axis=1).iloc[:, -1]
-        # Actually ffill across columns so last column has latest available
         vals = df[recent_cols].ffill(axis=1).iloc[:, -1]
         out: dict[tuple[str, str], float] = {}
         for name, state, val in zip(df["RegionName"], df["State"], vals):
@@ -107,17 +110,34 @@ def load_zillow_data(seed_df: pd.DataFrame) -> tuple[dict[str, dict[str, Any]], 
                     out[key] = float(val)
         return out
 
-    sfr_map = latest_map(sfr_path)
-    top_map = latest_map(top_path)
-    bot_map = latest_map(bot_path)
+    def latest_county_map(path: Path) -> dict[str, float]:
+        df = pd.read_csv(path, low_memory=False)
+        date_cols = [c for c in df.columns if len(c) == 10 and c[4] == "-" and c[7] == "-"]
+        recent_cols = date_cols[-6:]
+        vals = df[recent_cols].ffill(axis=1).iloc[:, -1]
+        out: dict[str, float] = {}
+        for sf, cf, val in zip(df["StateCodeFIPS"], df["MunicipalCodeFIPS"], vals):
+            if pd.notna(val) and pd.notna(sf) and pd.notna(cf):
+                fips = f"{int(sf):02d}{int(cf):03d}"
+                out[fips] = float(val)
+        return out
+
+    sfr_map = latest_city_map(sfr_path)
+    top_map = latest_city_map(top_path)
+    bot_map = latest_city_map(bot_path)
+    cmid_map = latest_county_map(cmid_path)
+    ctop_map = latest_county_map(ctop_path)
+    cbot_map = latest_county_map(cbot_path)
 
     # Known naming aliases between seed CSV and Zillow RegionName
     aliases = {
         ("st. louis", "MO"): ("saint louis", "MO"),
         ("st. petersburg", "FL"): ("saint petersburg", "FL"),
-        ("louisville", "KY"): ("louisville", "KY"),
-        ("montclair", "NJ"): ("montclair", "NJ"),
+        ("st. paul", "MN"): ("saint paul", "MN"),
+        ("st. louis park", "MN"): ("saint louis park", "MN"),
     }
+    # Boroughs whose real-world market is represented by Zillow County SFR+Condo ZHVI
+    county_preferred_ids = {"manhattan-ny", "brooklyn-ny", "queens-ny"}
 
     results: dict[str, dict[str, Any]] = {}
     live_count = 0
@@ -126,20 +146,35 @@ def load_zillow_data(seed_df: pd.DataFrame) -> tuple[dict[str, dict[str, Any]], 
     for row in seed_df.itertuples():
         key = (row.name.strip().lower(), row.state.strip().upper())
         alt = aliases.get(key)
-        val = sfr_map.get(key) or (sfr_map.get(alt) if alt else None)
-        top_v = top_map.get(key) or (top_map.get(alt) if alt else None)
-        bot_v = bot_map.get(key) or (bot_map.get(alt) if alt else None)
+        cfips = str(row.fips_county).zfill(5)
 
-        if val is not None:
+        if row.city_id in county_preferred_ids:
+            val = cmid_map.get(cfips)
+            top_v = ctop_map.get(cfips)
+            bot_v = cbot_map.get(cfips)
+            src = "live_zillow_county_sfrcondo" if val is not None else "curated_fallback_home_value"
+        else:
+            val = sfr_map.get(key) or (sfr_map.get(alt) if alt else None)
+            top_v = top_map.get(key) or (top_map.get(alt) if alt else None)
+            bot_v = bot_map.get(key) or (bot_map.get(alt) if alt else None)
+            if val is not None:
+                src = "live_zillow_zhvi_sfr"
+            elif top_v is not None and bot_v is not None:
+                val = 0.5 * (top_v + bot_v)
+                src = "live_zillow_zhvi_tier_midpoint"
+            elif cfips in cmid_map:
+                val = cmid_map[cfips]
+                top_v = top_v or ctop_map.get(cfips)
+                bot_v = bot_v or cbot_map.get(cfips)
+                src = "live_zillow_county_fallback"
+            else:
+                val = float(FALLBACK_HOME_VALUE.get(row.city_id, 520000))
+                src = "curated_fallback_home_value"
+
+        if src != "curated_fallback_home_value":
             live_count += 1
-            src = "live_zillow_zhvi_sfr"
-        elif top_v is not None and bot_v is not None:
-            val = 0.5 * (top_v + bot_v)
-            live_count += 1
-            src = "live_zillow_zhvi_tier_midpoint"
         else:
             val = float(FALLBACK_HOME_VALUE.get(row.city_id, 520000))
-            src = "curated_fallback_home_value"
 
         if top_v is not None and bot_v is not None and bot_v > 0:
             spread_ratio = round(top_v / bot_v, 3)
@@ -156,14 +191,14 @@ def load_zillow_data(seed_df: pd.DataFrame) -> tuple[dict[str, dict[str, Any]], 
         }
 
     meta = {
-        "source": "Zillow Research Public ZHVI CSVs",
-        "urls": [ZILLOW_SFR_URL, ZILLOW_TOP_URL, ZILLOW_BOT_URL],
+        "source": "Zillow Research Public ZHVI CSVs (City SFR + County SFR/Condo for NYC boroughs)",
+        "urls": [ZILLOW_SFR_URL, ZILLOW_TOP_URL, ZILLOW_BOT_URL, ZILLOW_COUNTY_MID_URL],
         "status": "live_api",
         "live_matched_cities": live_count,
         "spread_matched_cities": spread_live_count,
         "fallback_cities": len(seed_df) - live_count,
     }
-    print(f"    Matched {live_count}/100 cities from live Zillow ZHVI ({spread_live_count}/100 with top/bottom spread).")
+    print(f"    Matched {live_count}/{len(seed_df)} cities from live Zillow ZHVI ({spread_live_count}/{len(seed_df)} with top/bottom spread).")
     return results, meta
 
 
@@ -418,25 +453,30 @@ def load_fema_nri(seed_df: pd.DataFrame) -> tuple[dict[str, dict[str, Any]], dic
     cache_path = CACHE_DIR / "fema_nri_counties.json"
     unique_fips = sorted(set(seed_df["fips_county"].astype(str).tolist()))
 
-    if cache_path.exists() and cache_path.stat().st_size > 100:
-        fema_by_fips = json.loads(cache_path.read_text())
-    else:
-        fema_by_fips = {}
-        in_clause = ",".join(f"'{f}'" for f in unique_fips)
-        params = {
-            "where": f"STCOFIPS IN ({in_clause})",
-            "outFields": "STCOFIPS,RISK_SCORE,RISK_RATNG,IFLD_RISKS,CFLD_RISKS,WFIR_RISKS,HRCN_RISKS,HWAV_RISKS",
-            "returnGeometry": "false",
-            "f": "json",
-        }
+    fema_by_fips: dict[str, Any] = (
+        json.loads(cache_path.read_text())
+        if cache_path.exists() and cache_path.stat().st_size > 10
+        else {}
+    )
+    missing_fips = [f for f in unique_fips if f not in fema_by_fips]
+    if missing_fips:
         with httpx.Client(timeout=30.0, follow_redirects=True, headers=HEADERS) as client:
-            resp = client.get(FEMA_ARCGIS_URL, params=params)
-            resp.raise_for_status()
-            data = resp.json()
-            for feat in data.get("features", []):
-                attrs = feat.get("attributes", {})
-                fips = str(attrs.get("STCOFIPS", "")).zfill(5)
-                fema_by_fips[fips] = attrs
+            for i in range(0, len(missing_fips), 60):
+                chunk = missing_fips[i : i + 60]
+                in_clause = ",".join(f"'{f}'" for f in chunk)
+                params = {
+                    "where": f"STCOFIPS IN ({in_clause})",
+                    "outFields": "STCOFIPS,RISK_SCORE,RISK_RATNG,IFLD_RISKS,CFLD_RISKS,WFIR_RISKS,HRCN_RISKS,HWAV_RISKS",
+                    "returnGeometry": "false",
+                    "f": "json",
+                }
+                resp = client.get(FEMA_ARCGIS_URL, params=params)
+                resp.raise_for_status()
+                data = resp.json()
+                for feat in data.get("features", []):
+                    attrs = feat.get("attributes", {})
+                    fips = str(attrs.get("STCOFIPS", "")).zfill(5)
+                    fema_by_fips[fips] = attrs
         if fema_by_fips:
             cache_path.write_text(json.dumps(fema_by_fips, indent=2))
 
@@ -645,7 +685,7 @@ def load_climate_and_aqi(seed_df: pd.DataFrame) -> tuple[dict[str, dict[str, Any
 async def main() -> None:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     seed_df = pd.read_csv(SEED_CSV, dtype={"fips_place": str, "fips_county": str})
-    assert len(seed_df) == 100, f"Expected 100 cities, found {len(seed_df)}"
+    assert len(seed_df) >= 100, f"Expected >= 100 cities, found {len(seed_df)}"
 
     zillow_data, zillow_meta = load_zillow_data(seed_df)
     bls_data, bls_meta = await load_bls_qcew_data(seed_df)

@@ -121,6 +121,10 @@ VIBE_PRIORS: dict[str, tuple[float, float, float, float, float, float]] = {
     "bellingham-wa":      (77, 78, 76, 72, 95,  8.2),
 }
 
+from expansion_200 import EXTRA_VIBE_PRIORS  # noqa: E402
+
+VIBE_PRIORS.update(EXTRA_VIBE_PRIORS)
+
 # Representative calibration matchup reasons for immediate UI inspection before live Elo run
 BENCHMARK_MATCHUP_TEMPLATES = {
     "streetscape": {

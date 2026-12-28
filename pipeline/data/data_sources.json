@@ -1,25 +1,26 @@
 {
-  "generated_at_utc": "2026-12-28T01:26:58.774442+00:00",
-  "universe_size": 100,
+  "generated_at_utc": "2026-12-28T19:19:02.135666+00:00",
+  "universe_size": 200,
   "datasets": {
     "housing_zhvi": {
-      "source": "Zillow Research Public ZHVI CSVs",
+      "source": "Zillow Research Public ZHVI CSVs (City SFR + County SFR/Condo for NYC boroughs)",
       "urls": [
         "https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfr_tier_0.33_0.67_sm_sa_month.csv",
         "https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfrcondo_tier_0.67_1.0_sm_sa_month.csv",
-        "https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfrcondo_tier_0.0_0.33_sm_sa_month.csv"
+        "https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfrcondo_tier_0.0_0.33_sm_sa_month.csv",
+        "https://files.zillowstatic.com/research/public_csvs/zhvi/County_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv"
       ],
       "status": "live_api",
-      "live_matched_cities": 100,
-      "spread_matched_cities": 100,
+      "live_matched_cities": 200,
+      "spread_matched_cities": 200,
       "fallback_cities": 0
     },
     "economic_bls_qcew": {
       "source": "Bureau of Labor Statistics QCEW Annual County CSV API (2019 & 2023)",
       "url_template": "https://data.bls.gov/cew/data/api/{year}/a/area/{fips}.csv",
       "status": "live_api",
-      "counties_fetched": 116,
-      "live_matched_cities": 100,
+      "counties_fetched": 183,
+      "live_matched_cities": 200,
       "fallback_cities": 0
     },
     "connectivity_flights_rail": {
@@ -29,14 +30,14 @@
         "https://raw.githubusercontent.com/jpatokal/openflights/master/data/routes.dat"
       ],
       "status": "live_api_plus_curated_rail",
-      "live_matched_cities": 100
+      "live_matched_cities": 200
     },
     "physical_risk_fema_nri": {
       "source": "FEMA National Risk Index (Official ArcGIS FeatureServer)",
       "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Counties/FeatureServer/0/query",
       "status": "live_api",
-      "live_matched_cities": 98,
-      "fallback_cities": 2
+      "live_matched_cities": 194,
+      "fallback_cities": 6
     },
     "climate_aqi_open_meteo": {
       "source": "Open-Meteo ERA5 Historical Weather (2023-2024) & CAMS Air Quality API",
@@ -45,19 +46,19 @@
         "https://air-quality-api.open-meteo.com/v1/air-quality"
       ],
       "status": "live_api",
-      "climate_live_cities": 100,
-      "aqi_live_cities": 100
+      "climate_live_cities": 200,
+      "aqi_live_cities": 200
     },
     "civic_floor_reference": {
       "source": "Curated Reference Table (Stanford SEDA, FBI UCR/NIBRS, Trust for Public Land ParkScore)",
       "status": "curated_reference",
-      "cities": 100,
+      "cities": 200,
       "note": "Flagged fallback/reference proxy until bulk SEDA/FBI/TPL parquet extracts are wired."
     },
     "tax_schedules_reference": {
       "source": "Curated 2025/2026 State+Local Effective Income Tax & Municipal Property Tax Tables",
       "status": "curated_reference",
-      "cities": 100,
+      "cities": 200,
       "note": "Effective MFJ income tax rates at $150k/$300k/$500k plus municipal EIT/county property tax rates."
     }
   }

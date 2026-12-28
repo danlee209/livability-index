@@ -8,15 +8,16 @@ from run_elo import fit_bradley_terry
 ROOT = Path(__file__).resolve().parent
 
 
-def test_seed_universe_balance():
+def test_seed_universe_integrity():
     df = pd.read_csv(ROOT / "data" / "seed_cities.csv", dtype={"fips_place": str, "fips_county": str})
-    assert len(df) == 100
-    assert df["city_id"].nunique() == 100
-    assert df["archetype"].value_counts().to_dict() == {
-        "rail_suburb": 40,
-        "mid_sized_city": 40,
-        "lifestyle_uni": 20,
-    }
+    assert len(df) == 200
+    assert df["city_id"].nunique() == 200
+    counts = df["archetype"].value_counts().to_dict()
+    assert set(counts.keys()) == {"major_metro_core", "rail_suburb", "mid_sized_city", "lifestyle_uni"}
+    assert sum(counts.values()) == 200
+    assert "manhattan-ny" in set(df["city_id"])
+    assert "brooklyn-ny" in set(df["city_id"])
+    assert "baltimore-md" in set(df["city_id"])
 
 
 def test_normalize_series_bounds_and_direction():
@@ -45,8 +46,8 @@ def test_bradley_terry_ordering():
 
 def test_exported_cities_json_schema():
     doc = json.loads((ROOT.parent / "web" / "public" / "data" / "cities.json").read_text())
-    assert doc["metadata"]["universe_size"] == 100
-    assert len(doc["cities"]) == 100
+    assert doc["metadata"]["universe_size"] == 200
+    assert len(doc["cities"]) == 200
     sample = doc["cities"][0]
     assert len(sample["scores"]) == 9
     assert all(1.0 <= v <= 100.0 for v in sample["scores"].values())

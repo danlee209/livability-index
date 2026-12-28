@@ -11,6 +11,7 @@ import {
   ZAxis,
 } from 'recharts';
 import {
+  ALL_ARCHETYPES,
   ARCHETYPE_META,
   PILLAR_LABELS,
   type Archetype,
@@ -91,6 +92,7 @@ export function FrontierChart({
       }));
 
       const groups: Record<Archetype, ScatterPoint[]> = {
+        major_metro_core: [],
         rail_suburb: [],
         mid_sized_city: [],
         lifestyle_uni: [],
@@ -255,7 +257,7 @@ export function FrontierChart({
 
       {/* Legend Strip */}
       <div className="px-4 py-1.5 border-b border-[#F0ECE3] bg-[#FCFBF8] flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-[#57534E]">
-        {(['rail_suburb', 'mid_sized_city', 'lifestyle_uni'] as Archetype[]).map((arch) => (
+        {ALL_ARCHETYPES.map((arch) => (
           <span key={arch} className="inline-flex items-center gap-1.5">
             <span
               className="w-2.5 h-2.5 rounded-full inline-block"
@@ -407,27 +409,16 @@ export function FrontierChart({
               }}
             />
 
-            <Scatter
-              name="Rail Suburbs"
-              data={byArchetype.rail_suburb}
-              fill={ARCHETYPE_META.rail_suburb.color}
-              shape={renderDot('rail_suburb')}
-              isAnimationActive={false}
-            />
-            <Scatter
-              name="Mid-Sized Cities"
-              data={byArchetype.mid_sized_city}
-              fill={ARCHETYPE_META.mid_sized_city.color}
-              shape={renderDot('mid_sized_city')}
-              isAnimationActive={false}
-            />
-            <Scatter
-              name="Lifestyle / Uni"
-              data={byArchetype.lifestyle_uni}
-              fill={ARCHETYPE_META.lifestyle_uni.color}
-              shape={renderDot('lifestyle_uni')}
-              isAnimationActive={false}
-            />
+            {ALL_ARCHETYPES.map((arch) => (
+              <Scatter
+                key={arch}
+                name={ARCHETYPE_META[arch].label}
+                data={byArchetype[arch]}
+                fill={ARCHETYPE_META[arch].color}
+                shape={renderDot(arch)}
+                isAnimationActive={false}
+              />
+            ))}
           </ComposedChart>
         </ResponsiveContainer>
       </div>
