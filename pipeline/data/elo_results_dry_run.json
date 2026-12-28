@@ -1,101 +1,101 @@
 {
-  "generated_at_utc": "2026-12-28T01:10:46.512371+00:00",
+  "generated_at_utc": "2026-12-28T18:41:37.134038+00:00",
   "mode": "dry_run",
-  "provider": "simulate",
-  "model": "simulated-rubric",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
   "cities_count": 10,
   "matchups_per_pillar": 20,
   "position_swapped": true,
   "stats": {
-    "api_calls": 0,
-    "cache_hits": 200,
-    "prompt_tokens": 0,
-    "completion_tokens": 0,
-    "estimated_cost_usd": 0.0
+    "api_calls": 200,
+    "cache_hits": 0,
+    "prompt_tokens": 106618,
+    "completion_tokens": 7224,
+    "estimated_cost_usd": 0.0136
   },
   "diagnostics": {
     "streetscape": {
       "pairs_evaluated": 20,
       "judge_calls": 40,
-      "position_swap_consistency_pct": 100.0,
+      "position_swap_consistency_pct": 85.0,
       "top_3": [
         [
           "montclair-nj",
-          82.3
+          85.5
         ],
         [
           "brookline-ma",
-          73.3
+          75.4
         ],
         [
-          "maplewood-nj",
-          69.5
+          "portland-me",
+          72.3
         ]
       ],
       "bottom_3": [
         [
           "austin-tx",
-          18.9
+          21.9
         ],
         [
           "greensboro-nc",
-          24.7
+          21.9
         ],
         [
-          "minneapolis-mn",
-          34.0
+          "richmond-va",
+          42.3
         ]
       ]
     },
     "culinary_craft": {
       "pairs_evaluated": 20,
       "judge_calls": 40,
-      "position_swap_consistency_pct": 100.0,
+      "position_swap_consistency_pct": 80.0,
       "top_3": [
         [
           "portland-me",
-          81.7
+          86.8
         ],
         [
-          "austin-tx",
-          75.2
+          "minneapolis-mn",
+          73.2
         ],
         [
-          "montclair-nj",
-          66.2
+          "boulder-co",
+          60.2
         ]
       ],
       "bottom_3": [
         [
           "maplewood-nj",
-          17.8
+          17.5
         ],
         [
           "greensboro-nc",
-          19.2
+          22.2
         ],
         [
-          "ann-arbor-mi",
-          41.1
+          "montclair-nj",
+          43.8
         ]
       ]
     },
     "ambient_energy": {
       "pairs_evaluated": 20,
       "judge_calls": 40,
-      "position_swap_consistency_pct": 100.0,
+      "position_swap_consistency_pct": 90.0,
       "top_3": [
         [
-          "austin-tx",
-          82.2
-        ],
-        [
-          "portland-me",
-          75.7
-        ],
-        [
           "brookline-ma",
-          68.5
+          81.9
+        ],
+        [
+          "ann-arbor-mi",
+          70.3
+        ],
+        [
+          "austin-tx",
+          70.1
         ]
       ],
       "bottom_3": [
@@ -105,151 +105,151 @@
         ],
         [
           "greensboro-nc",
-          20.3
+          19.5
         ],
         [
           "richmond-va",
-          33.8
+          32.2
         ]
       ]
     },
     "groundedness": {
       "pairs_evaluated": 20,
       "judge_calls": 40,
-      "position_swap_consistency_pct": 100.0,
+      "position_swap_consistency_pct": 85.0,
       "top_3": [
         [
-          "richmond-va",
-          84.1
-        ],
-        [
           "minneapolis-mn",
-          75.4
+          76.7
         ],
         [
-          "portland-me",
-          64.3
+          "greensboro-nc",
+          75.5
+        ],
+        [
+          "richmond-va",
+          75.2
         ]
       ],
       "bottom_3": [
         [
           "boulder-co",
-          17.2
+          15.2
         ],
         [
-          "brookline-ma",
-          25.6
+          "portland-me",
+          30.1
         ],
         [
-          "montclair-nj",
-          34.2
+          "austin-tx",
+          31.1
         ]
       ]
     },
     "nature_integration": {
       "pairs_evaluated": 20,
       "judge_calls": 40,
-      "position_swap_consistency_pct": 100.0,
+      "position_swap_consistency_pct": 90.0,
       "top_3": [
         [
           "boulder-co",
-          84.4
-        ],
-        [
-          "minneapolis-mn",
-          74.0
+          83.4
         ],
         [
           "portland-me",
-          68.3
+          74.3
+        ],
+        [
+          "minneapolis-mn",
+          69.7
         ]
       ],
       "bottom_3": [
         [
           "greensboro-nc",
-          17.0
+          16.4
+        ],
+        [
+          "montclair-nj",
+          31.2
         ],
         [
           "maplewood-nj",
-          30.2
-        ],
-        [
-          "richmond-va",
-          34.3
+          31.5
         ]
       ]
     }
   },
   "ratings": {
     "ann-arbor-mi": {
-      "streetscape": 50.9,
-      "culinary_craft": 41.1,
-      "ambient_energy": 58.4,
-      "groundedness": 54.6,
-      "nature_integration": 61.4
+      "streetscape": 44.6,
+      "culinary_craft": 48.4,
+      "ambient_energy": 70.3,
+      "groundedness": 45.7,
+      "nature_integration": 54.3
     },
     "austin-tx": {
-      "streetscape": 18.9,
-      "culinary_craft": 75.2,
-      "ambient_energy": 82.2,
-      "groundedness": 44.3,
-      "nature_integration": 53.9
+      "streetscape": 21.9,
+      "culinary_craft": 54.9,
+      "ambient_energy": 70.1,
+      "groundedness": 31.1,
+      "nature_integration": 35.0
     },
     "boulder-co": {
-      "streetscape": 47.0,
-      "culinary_craft": 42.8,
-      "ambient_energy": 46.2,
-      "groundedness": 17.2,
-      "nature_integration": 84.4
+      "streetscape": 48.9,
+      "culinary_craft": 60.2,
+      "ambient_energy": 46.8,
+      "groundedness": 15.2,
+      "nature_integration": 83.4
     },
     "brookline-ma": {
-      "streetscape": 73.3,
-      "culinary_craft": 49.2,
-      "ambient_energy": 68.5,
-      "groundedness": 25.6,
-      "nature_integration": 44.5
+      "streetscape": 75.4,
+      "culinary_craft": 49.1,
+      "ambient_energy": 81.9,
+      "groundedness": 48.1,
+      "nature_integration": 53.9
     },
     "greensboro-nc": {
-      "streetscape": 24.7,
-      "culinary_craft": 19.2,
-      "ambient_energy": 20.3,
-      "groundedness": 61.8,
-      "nature_integration": 17.0
+      "streetscape": 21.9,
+      "culinary_craft": 22.2,
+      "ambient_energy": 19.5,
+      "groundedness": 75.5,
+      "nature_integration": 16.4
     },
     "maplewood-nj": {
-      "streetscape": 69.5,
-      "culinary_craft": 17.8,
+      "streetscape": 43.2,
+      "culinary_craft": 17.5,
       "ambient_energy": 19.4,
-      "groundedness": 43.4,
-      "nature_integration": 30.2
+      "groundedness": 44.1,
+      "nature_integration": 31.5
     },
     "minneapolis-mn": {
-      "streetscape": 34.0,
-      "culinary_craft": 60.9,
-      "ambient_energy": 47.3,
-      "groundedness": 75.4,
-      "nature_integration": 74.0
+      "streetscape": 44.6,
+      "culinary_craft": 73.2,
+      "ambient_energy": 58.3,
+      "groundedness": 76.7,
+      "nature_integration": 69.7
     },
     "montclair-nj": {
-      "streetscape": 82.3,
-      "culinary_craft": 66.2,
-      "ambient_energy": 54.8,
-      "groundedness": 34.2,
-      "nature_integration": 36.0
+      "streetscape": 85.5,
+      "culinary_craft": 43.8,
+      "ambient_energy": 46.7,
+      "groundedness": 66.3,
+      "nature_integration": 31.2
     },
     "portland-me": {
-      "streetscape": 68.3,
-      "culinary_craft": 81.7,
-      "ambient_energy": 75.7,
-      "groundedness": 64.3,
-      "nature_integration": 68.3
+      "streetscape": 72.3,
+      "culinary_craft": 86.8,
+      "ambient_energy": 63.1,
+      "groundedness": 30.1,
+      "nature_integration": 74.3
     },
     "richmond-va": {
-      "streetscape": 35.9,
-      "culinary_craft": 54.6,
-      "ambient_energy": 33.8,
-      "groundedness": 84.1,
-      "nature_integration": 34.3
+      "streetscape": 42.3,
+      "culinary_craft": 47.8,
+      "ambient_energy": 32.2,
+      "groundedness": 75.2,
+      "nature_integration": 55.7
     }
   },
   "city_matchups": {
@@ -259,40 +259,40 @@
         "opponent_id": "brookline-ma",
         "opponent_name": "Brookline, MA",
         "outcome": "LOSS",
-        "reason": "Brookline shows stronger walkable block fabric (proxy 340) and cohesive streetscape than Ann Arbor.",
-        "source": "elo_simulate"
+        "reason": "Brookline offers an exceptional historic urban fabric, mature tree canopies, and human-scale sidewalks that define the high calibration anchor for this pillar.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "culinary_craft",
         "opponent_id": "greensboro-nc",
         "opponent_name": "Greensboro, NC",
         "outcome": "WIN",
-        "reason": "Ann Arbor leads on independent venue craft (92% indie, 11.2/100k acclaim) over Greensboro.",
-        "source": "elo_simulate"
+        "reason": "Ann Arbor offers significantly higher POI density, superior culinary acclaim per capita, and a vibrant university-driven independent third-place culture.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "ambient_energy",
-        "opponent_id": "austin-tx",
-        "opponent_name": "Austin, TX",
-        "outcome": "LOSS",
-        "reason": "Austin generates denser 1-mi core foot traffic (285 POIs) and weekend street life than Ann Arbor.",
-        "source": "elo_simulate"
+        "opponent_id": "boulder-co",
+        "opponent_name": "Boulder, CO",
+        "outcome": "WIN",
+        "reason": "Ann Arbor exhibits a higher pedestrian streetscape density and core POI count, creating superior Saturday morning foot traffic and vibrant street life.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "groundedness",
-        "opponent_id": "maplewood-nj",
-        "opponent_name": "Maplewood, NJ",
-        "outcome": "WIN",
-        "reason": "Ann Arbor maintains broader civic groundedness (2.344x home-price spread) vs. Maplewood.",
-        "source": "elo_simulate"
+        "opponent_id": "montclair-nj",
+        "opponent_name": "Montclair, NJ",
+        "outcome": "LOSS",
+        "reason": "Montclair exhibits a wider home-price spread and deep multi-generational roots in the NYC metro, balancing grounded suburban diversity.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "nature_integration",
-        "opponent_id": "brookline-ma",
-        "opponent_name": "Brookline, MA",
+        "opponent_id": "maplewood-nj",
+        "opponent_name": "Maplewood, NJ",
         "outcome": "WIN",
-        "reason": "Ann Arbor integrates daily trail/park access (ParkScore 90) more directly into neighborhood life than Brookline.",
-        "source": "elo_simulate"
+        "reason": "Ann Arbor integrates parks and natural features deeply into its urban fabric with a ParkScore of 90, outperforming Maplewood.",
+        "source": "elo_gemini"
       }
     ],
     "austin-tx": [
@@ -301,40 +301,40 @@
         "opponent_id": "boulder-co",
         "opponent_name": "Boulder, CO",
         "outcome": "LOSS",
-        "reason": "Boulder shows stronger walkable block fabric (proxy 192) and cohesive streetscape than Austin.",
-        "source": "elo_simulate"
+        "reason": "Boulder features superior human-scale sidewalks, an exceptional park score, and a coherent historic downtown fabric completely free of major stroad sprawl.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "culinary_craft",
-        "opponent_id": "boulder-co",
-        "opponent_name": "Boulder, CO",
+        "opponent_id": "greensboro-nc",
+        "opponent_name": "Greensboro, NC",
         "outcome": "WIN",
-        "reason": "Austin leads on independent venue craft (91% indie, 13.8/100k acclaim) over Boulder.",
-        "source": "elo_simulate"
+        "reason": "Austin features significantly higher culinary acclaim and a much greater density and variety of chef-driven dining and third-place venues.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "ambient_energy",
-        "opponent_id": "ann-arbor-mi",
-        "opponent_name": "Ann Arbor, MI",
-        "outcome": "WIN",
-        "reason": "Austin generates denser 1-mi core foot traffic (285 POIs) and weekend street life than Ann Arbor.",
-        "source": "elo_simulate"
+        "opponent_id": "brookline-ma",
+        "opponent_name": "Brookline, MA",
+        "outcome": "LOSS",
+        "reason": "Brookline offers exceptional pedestrian-scaled street life and vibrant commercial nodes with continuous foot traffic compared to Austin's auto-oriented sprawl.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "groundedness",
         "opponent_id": "boulder-co",
         "opponent_name": "Boulder, CO",
         "outcome": "WIN",
-        "reason": "Austin maintains broader civic groundedness (2.846x home-price spread) vs. Boulder.",
-        "source": "elo_simulate"
+        "reason": "Austin has a more diverse socioeconomic mix and less extreme wealth monoculture than Boulder, avoiding the ultra-wealthy resort enclave dynamic.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "nature_integration",
         "opponent_id": "boulder-co",
         "opponent_name": "Boulder, CO",
         "outcome": "LOSS",
-        "reason": "Boulder integrates daily trail/park access (ParkScore 96) more directly into neighborhood life than Austin.",
-        "source": "elo_simulate"
+        "reason": "Boulder serves as the calibration anchor for high nature integration, featuring exceptional park scores and foothills woven directly into daily life.",
+        "source": "elo_gemini"
       }
     ],
     "boulder-co": [
@@ -343,40 +343,40 @@
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
         "outcome": "WIN",
-        "reason": "Boulder shows stronger walkable block fabric (proxy 192) and cohesive streetscape than Austin.",
-        "source": "elo_simulate"
+        "reason": "Boulder features superior human-scale sidewalks, an exceptional park score, and a coherent historic downtown fabric completely free of major stroad sprawl.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "culinary_craft",
-        "opponent_id": "austin-tx",
-        "opponent_name": "Austin, TX",
-        "outcome": "LOSS",
-        "reason": "Austin leads on independent venue craft (91% indie, 13.8/100k acclaim) over Boulder.",
-        "source": "elo_simulate"
+        "opponent_id": "greensboro-nc",
+        "opponent_name": "Greensboro, NC",
+        "outcome": "WIN",
+        "reason": "Boulder boasts a much higher culinary acclaim per capita and independent venue density compared to Greensboro.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "ambient_energy",
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
         "outcome": "LOSS",
-        "reason": "Ann Arbor generates denser 1-mi core foot traffic (202 POIs) and weekend street life than Boulder.",
-        "source": "elo_simulate"
+        "reason": "Ann Arbor exhibits a higher pedestrian streetscape density and core POI count, creating superior Saturday morning foot traffic and vibrant street life.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "groundedness",
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
         "outcome": "LOSS",
-        "reason": "Austin maintains broader civic groundedness (2.846x home-price spread) vs. Boulder.",
-        "source": "elo_simulate"
+        "reason": "Austin has a more diverse socioeconomic mix and less extreme wealth monoculture than Boulder, avoiding the ultra-wealthy resort enclave dynamic.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "nature_integration",
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
         "outcome": "WIN",
-        "reason": "Boulder integrates daily trail/park access (ParkScore 96) more directly into neighborhood life than Austin.",
-        "source": "elo_simulate"
+        "reason": "Boulder serves as the calibration anchor for high nature integration, featuring exceptional park scores and foothills woven directly into daily life.",
+        "source": "elo_gemini"
       }
     ],
     "brookline-ma": [
@@ -385,40 +385,40 @@
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
         "outcome": "WIN",
-        "reason": "Brookline shows stronger walkable block fabric (proxy 340) and cohesive streetscape than Ann Arbor.",
-        "source": "elo_simulate"
+        "reason": "Brookline offers an exceptional historic urban fabric, mature tree canopies, and human-scale sidewalks that define the high calibration anchor for this pillar.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "culinary_craft",
-        "opponent_id": "austin-tx",
-        "opponent_name": "Austin, TX",
-        "outcome": "LOSS",
-        "reason": "Austin leads on independent venue craft (91% indie, 13.8/100k acclaim) over Brookline.",
-        "source": "elo_simulate"
+        "opponent_id": "maplewood-nj",
+        "opponent_name": "Maplewood, NJ",
+        "outcome": "WIN",
+        "reason": "Brookline offers significantly higher POI density, superior culinary acclaim, and multiple independent bookstores and bakeries within a walkable urban fabric.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "ambient_energy",
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
-        "outcome": "LOSS",
-        "reason": "Austin generates denser 1-mi core foot traffic (285 POIs) and weekend street life than Brookline.",
-        "source": "elo_simulate"
+        "outcome": "WIN",
+        "reason": "Brookline offers exceptional pedestrian-scaled street life and vibrant commercial nodes with continuous foot traffic compared to Austin's auto-oriented sprawl.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "groundedness",
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
-        "outcome": "LOSS",
-        "reason": "Austin maintains broader civic groundedness (2.846x home-price spread) vs. Brookline.",
-        "source": "elo_simulate"
+        "outcome": "WIN",
+        "reason": "Brookline features deeper multi-generational community roots, superior neighborhood walkability, and a denser concentration of independent cultural venues like local bookstores.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "nature_integration",
-        "opponent_id": "ann-arbor-mi",
-        "opponent_name": "Ann Arbor, MI",
-        "outcome": "LOSS",
-        "reason": "Ann Arbor integrates daily trail/park access (ParkScore 90) more directly into neighborhood life than Brookline.",
-        "source": "elo_simulate"
+        "opponent_id": "maplewood-nj",
+        "opponent_name": "Maplewood, NJ",
+        "outcome": "WIN",
+        "reason": "Brookline features extensive park integration with 60 parks within 2km and an exceptional ParkScore of 88, weaving nature directly into daily urban life.",
+        "source": "elo_gemini"
       }
     ],
     "greensboro-nc": [
@@ -427,124 +427,124 @@
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
         "outcome": "LOSS",
-        "reason": "Ann Arbor shows stronger walkable block fabric (proxy 340) and cohesive streetscape than Greensboro.",
-        "source": "elo_simulate"
+        "reason": "Ann Arbor offers a superior human-scale urban fabric, significantly higher ParkScore, and a denser concentration of pedestrian-oriented streetscapes.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "culinary_craft",
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
         "outcome": "LOSS",
-        "reason": "Ann Arbor leads on independent venue craft (92% indie, 11.2/100k acclaim) over Greensboro.",
-        "source": "elo_simulate"
+        "reason": "Ann Arbor offers significantly higher POI density, superior culinary acclaim per capita, and a vibrant university-driven independent third-place culture.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "ambient_energy",
         "opponent_id": "brookline-ma",
         "opponent_name": "Brookline, MA",
         "outcome": "LOSS",
-        "reason": "Brookline generates denser 1-mi core foot traffic (116 POIs) and weekend street life than Greensboro.",
-        "source": "elo_simulate"
+        "reason": "Brookline features significantly denser transit-oriented pedestrian activity, vibrant neighborhood nodes, and higher park accessibility compared to Greensboro.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "groundedness",
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
         "outcome": "WIN",
-        "reason": "Greensboro maintains broader civic groundedness (2.618x home-price spread) vs. Austin.",
-        "source": "elo_simulate"
+        "reason": "Greensboro exhibits a more grounded civic identity and lower economic distortion compared to Austin's tech-boom wealth bubble.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "nature_integration",
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
         "outcome": "LOSS",
-        "reason": "Austin integrates daily trail/park access (ParkScore 78) more directly into neighborhood life than Greensboro.",
-        "source": "elo_simulate"
+        "reason": "Austin integrates natural amenities like Lady Bird Lake and urban trail systems directly into daily neighborhood life much better than Greensboro.",
+        "source": "elo_gemini"
       }
     ],
     "maplewood-nj": [
       {
         "pillar": "streetscape",
-        "opponent_id": "ann-arbor-mi",
-        "opponent_name": "Ann Arbor, MI",
-        "outcome": "WIN",
-        "reason": "Maplewood shows stronger walkable block fabric (proxy 340) and cohesive streetscape than Ann Arbor.",
-        "source": "elo_simulate"
+        "opponent_id": "portland-me",
+        "opponent_name": "Portland, ME",
+        "outcome": "LOSS",
+        "reason": "Portland offers superior historic urban fabric, exceptional walkability, and extensive pedestrian infrastructure compared to Maplewood's suburban scale.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "culinary_craft",
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
         "outcome": "LOSS",
-        "reason": "Ann Arbor leads on independent venue craft (92% indie, 11.2/100k acclaim) over Maplewood.",
-        "source": "elo_simulate"
+        "reason": "Ann Arbor offers significantly higher density and variety of independent dining, bakeries, bookstores, and third-place venues than Maplewood.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "ambient_energy",
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
         "outcome": "LOSS",
-        "reason": "Austin generates denser 1-mi core foot traffic (285 POIs) and weekend street life than Maplewood.",
-        "source": "elo_simulate"
+        "reason": "Austin features significantly higher core POI density and robust pedestrian activity around its urban nodes, generating superior ambient street life.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "groundedness",
-        "opponent_id": "ann-arbor-mi",
-        "opponent_name": "Ann Arbor, MI",
+        "opponent_id": "greensboro-nc",
+        "opponent_name": "Greensboro, NC",
         "outcome": "LOSS",
-        "reason": "Ann Arbor maintains broader civic groundedness (2.344x home-price spread) vs. Maplewood.",
-        "source": "elo_simulate"
+        "reason": "Greensboro offers greater socioeconomic mix with a wider home-price spread, robust multi-generational roots, and a much denser independent urban core.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "nature_integration",
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
         "outcome": "LOSS",
-        "reason": "Ann Arbor integrates daily trail/park access (ParkScore 90) more directly into neighborhood life than Maplewood.",
-        "source": "elo_simulate"
+        "reason": "Ann Arbor integrates parks and natural features deeply into its urban fabric with a ParkScore of 90, outperforming Maplewood.",
+        "source": "elo_gemini"
       }
     ],
     "minneapolis-mn": [
       {
         "pillar": "streetscape",
-        "opponent_id": "ann-arbor-mi",
-        "opponent_name": "Ann Arbor, MI",
-        "outcome": "LOSS",
-        "reason": "Ann Arbor shows stronger walkable block fabric (proxy 340) and cohesive streetscape than Minneapolis.",
-        "source": "elo_simulate"
+        "opponent_id": "austin-tx",
+        "opponent_name": "Austin, TX",
+        "outcome": "WIN",
+        "reason": "Minneapolis features superior park access, robust historic urban fabric, and better pedestrian connectivity than auto-oriented Austin.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "culinary_craft",
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
         "outcome": "WIN",
-        "reason": "Minneapolis leads on independent venue craft (90% indie, 11.4/100k acclaim) over Ann Arbor.",
-        "source": "elo_simulate"
+        "reason": "Minneapolis offers a larger and more diverse culinary, coffee, and independent venue scene scaled for a major metro area.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "ambient_energy",
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
         "outcome": "LOSS",
-        "reason": "Austin generates denser 1-mi core foot traffic (285 POIs) and weekend street life than Minneapolis.",
-        "source": "elo_simulate"
+        "reason": "Austin exhibits higher ambient energy and spontaneous pedestrian activity around its lively core nightlife and commercial nodes compared to Minneapolis.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "groundedness",
         "opponent_id": "boulder-co",
         "opponent_name": "Boulder, CO",
         "outcome": "WIN",
-        "reason": "Minneapolis maintains broader civic groundedness (2.389x home-price spread) vs. Boulder.",
-        "source": "elo_simulate"
+        "reason": "Minneapolis provides a more grounded, economically diverse multi-generational community compared to Boulder's high-wealth resort/tech enclave dynamic.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "nature_integration",
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
         "outcome": "WIN",
-        "reason": "Minneapolis integrates daily trail/park access (ParkScore 96) more directly into neighborhood life than Ann Arbor.",
-        "source": "elo_simulate"
+        "reason": "Minneapolis features an exceptional park system and extensive lake/creek trail network woven directly into urban neighborhood life.",
+        "source": "elo_gemini"
       }
     ],
     "montclair-nj": [
@@ -553,40 +553,40 @@
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
         "outcome": "WIN",
-        "reason": "Montclair shows stronger walkable block fabric (proxy 340) and cohesive streetscape than Austin.",
-        "source": "elo_simulate"
+        "reason": "Montclair offers a far more coherent, historic human-scale pedestrian fabric with dense independent amenities compared to Austin's sprawling car-centric infrastructure.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "culinary_craft",
         "opponent_id": "boulder-co",
         "opponent_name": "Boulder, CO",
-        "outcome": "WIN",
-        "reason": "Montclair leads on independent venue craft (91% indie, 9.5/100k acclaim) over Boulder.",
-        "source": "elo_simulate"
+        "outcome": "LOSS",
+        "reason": "Boulder boasts a higher overall density of independent third-place POIs and greater culinary acclaim per capita.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "ambient_energy",
-        "opponent_id": "brookline-ma",
-        "opponent_name": "Brookline, MA",
+        "opponent_id": "ann-arbor-mi",
+        "opponent_name": "Ann Arbor, MI",
         "outcome": "LOSS",
-        "reason": "Brookline generates denser 1-mi core foot traffic (116 POIs) and weekend street life than Montclair.",
-        "source": "elo_simulate"
+        "reason": "Ann Arbor combines high student-driven pedestrian density, vibrant independent retail, and an exceptional urban core that generates superior Saturday morning foot traffic.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "groundedness",
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
-        "outcome": "LOSS",
-        "reason": "Ann Arbor maintains broader civic groundedness (2.344x home-price spread) vs. Montclair.",
-        "source": "elo_simulate"
+        "outcome": "WIN",
+        "reason": "Montclair exhibits a wider home-price spread and deep multi-generational roots in the NYC metro, balancing grounded suburban diversity.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "nature_integration",
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
         "outcome": "LOSS",
-        "reason": "Ann Arbor integrates daily trail/park access (ParkScore 90) more directly into neighborhood life than Montclair.",
-        "source": "elo_simulate"
+        "reason": "Ann Arbor offers superior direct nature integration into daily neighborhood life with its exceptional ParkScore and extensive urban canopy woven seamlessly into the university town fabric.",
+        "source": "elo_gemini"
       }
     ],
     "portland-me": [
@@ -595,40 +595,40 @@
         "opponent_id": "boulder-co",
         "opponent_name": "Boulder, CO",
         "outcome": "WIN",
-        "reason": "Portland shows stronger walkable block fabric (proxy 216) and cohesive streetscape than Boulder.",
-        "source": "elo_simulate"
+        "reason": "Portland offers superior historic urban fabric, highly walkable human-scale sidewalks, and dense architectural variety without the suburban-leaning strip sprawl of Boulder.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "culinary_craft",
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
         "outcome": "WIN",
-        "reason": "Portland leads on independent venue craft (91% indie, 19.2/100k acclaim) over Ann Arbor.",
-        "source": "elo_simulate"
+        "reason": "Portland, ME has significantly higher culinary acclaim per capita and serves as a premier national calibration anchor for dining and third-place craft.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "ambient_energy",
         "opponent_id": "boulder-co",
         "opponent_name": "Boulder, CO",
         "outcome": "WIN",
-        "reason": "Portland generates denser 1-mi core foot traffic (204 POIs) and weekend street life than Boulder.",
-        "source": "elo_simulate"
+        "reason": "Portland has higher pedestrian connectivity, a denser concentration of independent POIs, and vibrant street life.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "groundedness",
         "opponent_id": "ann-arbor-mi",
         "opponent_name": "Ann Arbor, MI",
-        "outcome": "WIN",
-        "reason": "Portland maintains broader civic groundedness (1.95x home-price spread) vs. Ann Arbor.",
-        "source": "elo_simulate"
+        "outcome": "LOSS",
+        "reason": "Ann Arbor exhibits a slightly broader socio-economic spread and deeply rooted civic identity anchored by a long-standing university community.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "nature_integration",
         "opponent_id": "brookline-ma",
         "opponent_name": "Brookline, MA",
         "outcome": "WIN",
-        "reason": "Portland integrates daily trail/park access (ParkScore 86) more directly into neighborhood life than Brookline.",
-        "source": "elo_simulate"
+        "reason": "Portland integrates coastal waters, rocky shores, and urban trails directly into daily neighborhood life much more seamlessly than Brookline.",
+        "source": "elo_gemini"
       }
     ],
     "richmond-va": [
@@ -637,40 +637,40 @@
         "opponent_id": "brookline-ma",
         "opponent_name": "Brookline, MA",
         "outcome": "LOSS",
-        "reason": "Brookline shows stronger walkable block fabric (proxy 340) and cohesive streetscape than Richmond.",
-        "source": "elo_simulate"
+        "reason": "Brookline features an exceptionally coherent historic urban fabric, mature tree canopies, and dense pedestrian infrastructure that outclasses Richmond.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "culinary_craft",
         "opponent_id": "maplewood-nj",
         "opponent_name": "Maplewood, NJ",
         "outcome": "WIN",
-        "reason": "Richmond leads on independent venue craft (95% indie, 10.6/100k acclaim) over Maplewood.",
-        "source": "elo_simulate"
+        "reason": "Richmond offers significantly greater absolute density and variety of chef-driven dining, independent cafes, and cultural third places.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "ambient_energy",
         "opponent_id": "boulder-co",
         "opponent_name": "Boulder, CO",
         "outcome": "LOSS",
-        "reason": "Boulder generates denser 1-mi core foot traffic (188 POIs) and weekend street life than Richmond.",
-        "source": "elo_simulate"
+        "reason": "Boulder exhibits exceptionally high pedestrian activity and vibrant street life anchored by Pearl Street Mall and abundant trail networks.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "groundedness",
         "opponent_id": "austin-tx",
         "opponent_name": "Austin, TX",
         "outcome": "WIN",
-        "reason": "Richmond maintains broader civic groundedness (2.336x home-price spread) vs. Austin.",
-        "source": "elo_simulate"
+        "reason": "Richmond is the calibration anchor for this pillar, exhibiting deep-rooted civic identity and a less transient, more grounded socio-economic fabric than Austin.",
+        "source": "elo_gemini"
       },
       {
         "pillar": "nature_integration",
-        "opponent_id": "ann-arbor-mi",
-        "opponent_name": "Ann Arbor, MI",
-        "outcome": "LOSS",
-        "reason": "Ann Arbor integrates daily trail/park access (ParkScore 90) more directly into neighborhood life than Richmond.",
-        "source": "elo_simulate"
+        "opponent_id": "austin-tx",
+        "opponent_name": "Austin, TX",
+        "outcome": "WIN",
+        "reason": "Richmond features 34 parks within 2km compared to Austin's 5, integrating the James River and trail networks seamlessly into daily life.",
+        "source": "elo_gemini"
       }
     ]
   }

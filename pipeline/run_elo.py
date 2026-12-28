@@ -119,6 +119,7 @@ MODEL_PRICING_PER_1M = {
     "gpt-4o-mini": (0.15, 0.60),
     "gpt-4.1-mini": (0.40, 1.60),
     "claude-3-5-haiku-latest": (0.80, 4.00),
+    "gemini-3.5-flash-lite": (0.10, 0.40),
     "gemini-2.5-flash": (0.15, 0.60),
     "gemini-2.0-flash": (0.10, 0.40),
     "simulated-rubric": (0.0, 0.0),
@@ -324,27 +325,30 @@ async def call_llm_judge(
 
     if provider == "gemini":
         api_key = os.environ["GEMINI_API_KEY"]
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        gen_cfg: dict[str, Any] = {
-            "temperature": 0.1,
-            "responseMimeType": "application/json",
-        }
-        if "2.5" in model:
-            gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+        url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 
         last_err: Exception | None = None
-        for attempt in range(5):
-            resp = await client.post(
-                url,
-                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-                json={
-                    "systemInstruction": {"parts": [{"text": sys_prompt}]},
-                    "contents": [{"parts": [{"text": usr_prompt}]}],
-                    "generationConfig": gen_cfg,
-                },
-            )
-            if resp.status_code in (429, 500, 503):
-                wait = min(30.0, (2.0**attempt) + random.uniform(0.2, 1.0))
+        for attempt in range(6):
+            try:
+                resp = await client.post(
+                    url,
+                    headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                    json={
+                        "model": model,
+                        "temperature": 0.1,
+                        "response_format": {"type": "json_object"},
+                        "messages": [
+                            {"role": "system", "content": sys_prompt},
+                            {"role": "user", "content": usr_prompt},
+                        ],
+                    },
+                )
+            except (httpx.TimeoutException, httpx.TransportError) as exc:
+                last_err = exc
+                await asyncio.sleep(min(30.0, (2.0**attempt) + random.uniform(0.3, 1.2)))
+                continue
+            if resp.status_code in (429, 500, 502, 503):
+                wait = min(35.0, (2.0**attempt) + random.uniform(0.3, 1.2))
                 await asyncio.sleep(wait)
                 last_err = httpx.HTTPStatusError(
                     f"HTTP {resp.status_code}", request=resp.request, response=resp
@@ -352,14 +356,14 @@ async def call_llm_judge(
                 continue
             resp.raise_for_status()
             data = resp.json()
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
-            usage = data.get("usageMetadata", {})
+            text = data["choices"][0]["message"]["content"]
+            usage = data.get("usage", {})
             w, r = parse_judge_json(text)
             return (
                 w,
                 r,
-                int(usage.get("promptTokenCount", 0)),
-                int(usage.get("candidatesTokenCount", 0)),
+                int(usage.get("prompt_tokens", 0)),
+                int(usage.get("completion_tokens", 0)),
             )
         raise last_err or RuntimeError("Gemini judge call failed after retries")
 
@@ -487,7 +491,7 @@ def detect_provider_and_model(requested_provider: str | None, requested_model: s
     default_models = {
         "openai": "gpt-4o-mini",
         "anthropic": "claude-3-5-haiku-latest",
-        "gemini": "gemini-2.5-flash",
+        "gemini": "gemini-3.5-flash-lite",
         "simulate": "simulated-rubric",
     }
     return prov, requested_model or default_models[prov]
@@ -618,6 +622,11 @@ async def run_tournament(args: argparse.Namespace) -> None:
                 "top_3": sorted(bt_scores.items(), key=lambda kv: -kv[1])[:3],
                 "bottom_3": sorted(bt_scores.items(), key=lambda kv: kv[1])[:3],
             }
+            print(
+                f"  ✓ [{p_idx + 1}/5] {pillar}: {len(pairs)} pairs "
+                f"(swap_consistency={consistency_pct:.1f}%, api={api_calls}, cache={cache_hits})",
+                flush=True,
+            )
 
     # Trim matchup list per city to top informative wins/losses across pillars
     trimmed_matchups: dict[str, list[dict[str, Any]]] = {}
