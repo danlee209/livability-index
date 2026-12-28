@@ -112,6 +112,17 @@ VIBE_PILLARS: dict[str, dict[str, str]] = {
         ),
         "anchors": "High = Boulder, CO | Mid = Richmond, VA | Low = Greensboro, NC",
     },
+    "family_raising": {
+        "name": "Good Place to Raise Kids",
+        "rubric": (
+            "Evaluate how strong a place is for raising kids from infancy through high school: "
+            "public school quality & enrichment, everyday physical safety and kid autonomy "
+            "(can kids walk or bike to parks, libraries, and friends?), family-sized housing practicality "
+            "(3-4BR homes/yards vs. cramped studio apartments), parks/playgrounds/youth sports, "
+            "and strong family-oriented neighborhood community."
+        ),
+        "anchors": "High = Brookline, MA / Lexington, MA / Montclair, NJ / Hinsdale, IL | Mid = Minneapolis, MN / Brooklyn, NY / Portland, OR | Low = Las Vegas, NV / Memphis, TN / Manhattan, NY",
+    },
 }
 
 # Approximate per-1M token pricing (USD) for dry-run cost reporting
@@ -514,13 +525,27 @@ async def run_tournament(args: argparse.Namespace) -> None:
     cache_hits = 0
     api_calls = 0
 
-    ratings_by_city: dict[str, dict[str, float]] = {cid: {} for cid in city_ids}
+    out_path = ELO_DRY_OUT if args.dry_run else ELO_FULL_OUT
+    existing_doc: dict[str, Any] = (
+        json.loads(out_path.read_text()) if args.pillars and out_path.exists() else {}
+    )
+
+    ratings_by_city: dict[str, dict[str, float]] = {
+        cid: dict(existing_doc.get("ratings", {}).get(cid, {})) for cid in city_ids
+    }
     city_matchups: dict[str, list[dict[str, Any]]] = {cid: [] for cid in city_ids}
-    pillar_diagnostics: dict[str, dict[str, Any]] = {}
+    pillar_diagnostics: dict[str, dict[str, Any]] = dict(existing_doc.get("diagnostics", {}))
+
+    selected_pillars = (
+        [p.strip() for p in args.pillars.split(",") if p.strip() in VIBE_PILLARS]
+        if args.pillars
+        else list(VIBE_PILLARS.keys())
+    )
 
     async with httpx.AsyncClient(timeout=45.0) as client:
-        for p_idx, pillar in enumerate(VIBE_PILLARS.keys()):
-            pairs = generate_balanced_pairs(city_ids, matchups_per_pillar, seed=100 + p_idx)
+        for p_idx, pillar in enumerate(selected_pillars):
+            all_pillar_idx = list(VIBE_PILLARS.keys()).index(pillar)
+            pairs = generate_balanced_pairs(city_ids, matchups_per_pillar, seed=100 + all_pillar_idx)
 
             async def eval_ordered(cid_a: str, cid_b: str) -> tuple[str, str, bool, int, int]:
                 nonlocal cache_hits, api_calls
@@ -630,10 +655,12 @@ async def run_tournament(args: argparse.Namespace) -> None:
 
     # Trim matchup list per city to top informative wins/losses across pillars
     trimmed_matchups: dict[str, list[dict[str, Any]]] = {}
+    existing_matchups: dict[str, list[dict[str, Any]]] = existing_doc.get("city_matchups", {})
     for cid, mlist in city_matchups.items():
-        # Pick 1 win or loss per pillar where available
-        selected: list[dict[str, Any]] = []
-        for p in VIBE_PILLARS:
+        # Start with existing matchups for untouched pillars when merging
+        prior = [m for m in existing_matchups.get(cid, []) if m.get("pillar") not in selected_pillars]
+        selected: list[dict[str, Any]] = list(prior)
+        for p in selected_pillars:
             pm = [m for m in mlist if m["pillar"] == p]
             decisive = [m for m in pm if m["outcome"] in ("WIN", "LOSS")]
             if decisive:
@@ -665,14 +692,14 @@ async def run_tournament(args: argparse.Namespace) -> None:
         "city_matchups": trimmed_matchups,
     }
 
-    out_path = ELO_DRY_OUT if args.dry_run else ELO_FULL_OUT
     out_path.write_text(json.dumps(output_doc, indent=2))
 
     print(f"\n=== Pairwise Elo Tournament Complete ({output_doc['mode']} | {provider}:{model}) ===")
     print(f"Cities: {len(city_ids)} | Pairs/pillar: {matchups_per_pillar} | API calls: {api_calls} | Cache hits: {cache_hits}")
     print(f"Tokens: {total_prompt_tokens:,} in / {total_completion_tokens:,} out | Est. Cost: ${est_cost_usd:.4f}")
     print(f"Saved: {out_path}\n")
-    for pillar, diag in pillar_diagnostics.items():
+    for pillar in selected_pillars:
+        diag = pillar_diagnostics[pillar]
         top_str = ", ".join(f"{c} ({s})" for c, s in diag["top_3"])
         bot_str = ", ".join(f"{c} ({s})" for c, s in diag["bottom_3"])
         print(f"  [{pillar:18s}] swap_consistency={diag['position_swap_consistency_pct']:5.1f}% | Top: {top_str} | Low: {bot_str}")
@@ -684,6 +711,7 @@ def main() -> None:
     parser.add_argument("--simulate", action="store_true", help="Use offline dossier rubric judge ($0 spend).")
     parser.add_argument("--provider", choices=["openai", "anthropic", "gemini", "simulate"], default=None)
     parser.add_argument("--model", type=str, default=None)
+    parser.add_argument("--pillars", type=str, default=None, help="Comma-separated subset of pillars to run and merge.")
     parser.add_argument("--matchups-per-pillar", type=int, default=None)
     parser.add_argument("--concurrency", type=int, default=12)
     args = parser.parse_args()

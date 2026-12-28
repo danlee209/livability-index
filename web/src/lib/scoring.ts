@@ -10,6 +10,7 @@ export const ALL_ARCHETYPES: Archetype[] = [
 export type PillarKey =
   | 'economic_gravity'
   | 'connectivity'
+  | 'family_raising'
   | 'civic_floor'
   | 'climate_risk'
   | 'streetscape'
@@ -156,6 +157,7 @@ export interface EvaluationResult {
 export const HARD_PILLARS: PillarKey[] = [
   'economic_gravity',
   'connectivity',
+  'family_raising',
   'civic_floor',
   'climate_risk',
 ];
@@ -173,6 +175,7 @@ export const ALL_PILLARS: PillarKey[] = [...HARD_PILLARS, ...VIBE_PILLARS];
 export const PILLAR_LABELS: Record<PillarKey, { label: string; short: string; group: 'hard' | 'vibe' }> = {
   economic_gravity: { label: 'Economic Gravity', short: 'Econ', group: 'hard' },
   connectivity: { label: 'Connectivity', short: 'Conn', group: 'hard' },
+  family_raising: { label: 'Raising Kids', short: 'Kids', group: 'hard' },
   civic_floor: { label: 'Civic Floor', short: 'Civic', group: 'hard' },
   climate_risk: { label: 'Climate & Risk', short: 'Clim', group: 'hard' },
   streetscape: { label: 'Streetscape & Cohesion', short: 'Street', group: 'vibe' },
@@ -221,31 +224,50 @@ export interface WeightPreset {
 
 export const DEFAULT_SLIDERS: WeightSliders = {
   economic_gravity: 9,
-  connectivity: 9,
-  civic_floor: 6,
-  climate_risk: 6,
-  streetscape: 7,
-  culinary_craft: 7,
-  ambient_energy: 6,
-  groundedness: 5,
-  nature_integration: 5,
+  connectivity: 8,
+  family_raising: 9,
+  civic_floor: 5,
+  climate_risk: 5,
+  streetscape: 8,
+  culinary_craft: 8,
+  ambient_energy: 7,
+  groundedness: 7,
+  nature_integration: 6,
 };
 
 export const WEIGHT_PRESETS: WeightPreset[] = [
   {
     id: 'balanced',
     label: 'Balanced (50/50)',
-    description: 'Exact 50% Hard Data / 50% Structured Vibes per SPEC defaults',
+    description: 'Exact 50% Hard Data / 50% Structured Vibes with heavy Raising Kids & Career Gravity',
     sliders: { ...DEFAULT_SLIDERS },
+  },
+  {
+    id: 'family',
+    label: 'Raising Kids',
+    description: 'Maximizes schools, safety, kid-friendly neighborhoods, parks, and family housing practicality',
+    sliders: {
+      economic_gravity: 7,
+      connectivity: 6,
+      family_raising: 10,
+      civic_floor: 10,
+      climate_risk: 6,
+      streetscape: 8,
+      culinary_craft: 5,
+      ambient_energy: 4,
+      groundedness: 6,
+      nature_integration: 8,
+    },
   },
   {
     id: 'commuter',
     label: 'Tethered Commuter',
-    description: 'Prioritizes regional job depth, rail/flight reach, and school value-add',
+    description: 'Prioritizes regional job depth, rail/flight reach, and family/school quality',
     sliders: {
       economic_gravity: 10,
       connectivity: 10,
-      civic_floor: 8,
+      family_raising: 8,
+      civic_floor: 7,
       climate_risk: 5,
       streetscape: 7,
       culinary_craft: 6,
@@ -257,10 +279,11 @@ export const WEIGHT_PRESETS: WeightPreset[] = [
   {
     id: 'remote',
     label: 'Full Remote',
-    description: 'Down-weights local job gravity; elevates nature, climate, and craft',
+    description: 'Down-weights local job gravity; elevates nature, climate, family, and craft',
     sliders: {
       economic_gravity: 2,
       connectivity: 5,
+      family_raising: 8,
       civic_floor: 7,
       climate_risk: 9,
       streetscape: 9,
@@ -277,6 +300,7 @@ export const WEIGHT_PRESETS: WeightPreset[] = [
     sliders: {
       economic_gravity: 2,
       connectivity: 2,
+      family_raising: 3,
       civic_floor: 3,
       climate_risk: 3,
       streetscape: 10,
@@ -289,12 +313,13 @@ export const WEIGHT_PRESETS: WeightPreset[] = [
   {
     id: 'hard_data',
     label: 'Pure Hard Data',
-    description: 'Maximizes objective economic, transit, civic, and climate indicators',
+    description: 'Maximizes objective economic, transit, raising-kids, civic, and climate indicators',
     sliders: {
       economic_gravity: 10,
       connectivity: 10,
-      civic_floor: 9,
-      climate_risk: 9,
+      family_raising: 9,
+      civic_floor: 8,
+      climate_risk: 8,
       streetscape: 1,
       culinary_craft: 1,
       ambient_energy: 1,

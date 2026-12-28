@@ -84,7 +84,8 @@ describe('scoring engine', () => {
     const w = normalizeWeights(DEFAULT_SLIDERS);
     const total = ALL_PILLARS.reduce((acc, k) => acc + w[k], 0);
     expect(total).toBeCloseTo(1.0, 10);
-    const hardSum = w.economic_gravity + w.connectivity + w.civic_floor + w.climate_risk;
+    const hardSum =
+      w.economic_gravity + w.connectivity + w.family_raising + w.civic_floor + w.climate_risk;
     const vibeSum =
       w.streetscape + w.culinary_craft + w.ambient_energy + w.groundedness + w.nature_integration;
     expect(hardSum).toBeCloseTo(0.5, 10);
@@ -95,6 +96,7 @@ describe('scoring engine', () => {
     const equalWeights = normalizeWeights({
       economic_gravity: 5,
       connectivity: 5,
+      family_raising: 5,
       civic_floor: 5,
       climate_risk: 5,
       streetscape: 5,
@@ -107,6 +109,7 @@ describe('scoring engine', () => {
     const balanced = makeMockCity('balanced', {
       economic_gravity: 70,
       connectivity: 70,
+      family_raising: 70,
       civic_floor: 70,
       climate_risk: 70,
       streetscape: 70,
@@ -120,6 +123,7 @@ describe('scoring engine', () => {
     const lopsided = makeMockCity('lopsided', {
       economic_gravity: 95,
       connectivity: 95,
+      family_raising: 95,
       civic_floor: 95,
       climate_risk: 95,
       streetscape: 95,

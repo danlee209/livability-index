@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at_utc": "2026-12-28T19:42:54.284571+00:00",
+    "generated_at_utc": "2026-12-28T19:47:32.215859+00:00",
     "universe_size": 200,
     "vibe_mode": "elo_full_tournament",
     "default_mortgage_rate": 0.065,
@@ -11,7 +11,7 @@
         "label": "Economic Gravity",
         "shortLabel": "Economic",
         "group": "hard",
-        "defaultWeight": 15,
+        "defaultWeight": 13,
         "defaultSlider": 9
       },
       {
@@ -19,7 +19,15 @@
         "label": "Connectivity",
         "shortLabel": "Connect",
         "group": "hard",
-        "defaultWeight": 15,
+        "defaultWeight": 11,
+        "defaultSlider": 8
+      },
+      {
+        "key": "family_raising",
+        "label": "Raising Kids",
+        "shortLabel": "Kids",
+        "group": "hard",
+        "defaultWeight": 13,
         "defaultSlider": 9
       },
       {
@@ -27,32 +35,32 @@
         "label": "Civic Floor",
         "shortLabel": "Civic",
         "group": "hard",
-        "defaultWeight": 10,
-        "defaultSlider": 6
+        "defaultWeight": 7,
+        "defaultSlider": 5
       },
       {
         "key": "climate_risk",
         "label": "Climate & Physical Risk",
         "shortLabel": "Climate",
         "group": "hard",
-        "defaultWeight": 10,
-        "defaultSlider": 6
+        "defaultWeight": 7,
+        "defaultSlider": 5
       },
       {
         "key": "streetscape",
         "label": "Streetscape & Cohesion",
         "shortLabel": "Street",
         "group": "vibe",
-        "defaultWeight": 12,
-        "defaultSlider": 7
+        "defaultWeight": 11,
+        "defaultSlider": 8
       },
       {
         "key": "culinary_craft",
         "label": "Culinary & Third-Place",
         "shortLabel": "Culinary",
         "group": "vibe",
-        "defaultWeight": 12,
-        "defaultSlider": 7
+        "defaultWeight": 11,
+        "defaultSlider": 8
       },
       {
         "key": "ambient_energy",
@@ -60,15 +68,15 @@
         "shortLabel": "Energy",
         "group": "vibe",
         "defaultWeight": 10,
-        "defaultSlider": 6
+        "defaultSlider": 7
       },
       {
         "key": "groundedness",
         "label": "Groundedness / Anti-Bubble",
         "shortLabel": "Grounded",
         "group": "vibe",
-        "defaultWeight": 8,
-        "defaultSlider": 5
+        "defaultWeight": 10,
+        "defaultSlider": 7
       },
       {
         "key": "nature_integration",
@@ -76,7 +84,7 @@
         "shortLabel": "Nature",
         "group": "vibe",
         "defaultWeight": 8,
-        "defaultSlider": 5
+        "defaultSlider": 6
       }
     ],
     "data_sources": {
@@ -156,6 +164,7 @@
       "scores": {
         "economic_gravity": 98.1,
         "connectivity": 85.5,
+        "family_raising": 71.6,
         "civic_floor": 54.8,
         "climate_risk": 31.1,
         "streetscape": 84.7,
@@ -247,6 +256,14 @@
           "outcome": "LOSS",
           "reason": "Bend integrates world-class mountain foothills, the Deschutes River, and extensive trail networks directly into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "annapolis-md",
+          "opponent_name": "Annapolis, MD",
+          "outcome": "WIN",
+          "reason": "Montclair is a premier calibration anchor for raising kids, offering exceptional pedestrian infrastructure, top schools, and strong community enrichment.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -274,6 +291,7 @@
       "scores": {
         "economic_gravity": 97.6,
         "connectivity": 87.2,
+        "family_raising": 62.8,
         "civic_floor": 53.6,
         "climate_risk": 27.0,
         "streetscape": 62.8,
@@ -365,6 +383,14 @@
           "outcome": "LOSS",
           "reason": "Boulder serves as the high anchor for nature integration, featuring foothills and extensive trail systems woven directly into daily urban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-ma",
+          "opponent_name": "Arlington, MA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers exceptional public schools, high pedestrian connectivity, dense park access, and a safe community well-suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -392,6 +418,7 @@
       "scores": {
         "economic_gravity": 86.0,
         "connectivity": 82.7,
+        "family_raising": 86.4,
         "civic_floor": 83.3,
         "climate_risk": 31.8,
         "streetscape": 76.6,
@@ -480,6 +507,14 @@
           "outcome": "WIN",
           "reason": "Brookline offers exceptional park access and pedestrian integration with 60 parks within 2km, vastly outperforming Birmingham on nature accessibility.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albany-ny",
+          "opponent_name": "Albany, NY",
+          "outcome": "WIN",
+          "reason": "Brookline is an explicit calibration anchor for this pillar, offering exceptional public schools, high pedestrian safety, and vast park access.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -507,6 +542,7 @@
       "scores": {
         "economic_gravity": 73.9,
         "connectivity": 78.4,
+        "family_raising": 71.1,
         "civic_floor": 66.6,
         "climate_risk": 21.3,
         "streetscape": 60.4,
@@ -595,6 +631,14 @@
           "outcome": "LOSS",
           "reason": "Albuquerque weaves the Sandia foothills and Rio Grande valley directly into daily urban life far better than suburban Ardmore.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "columbus-oh",
+          "opponent_name": "Columbus, OH",
+          "outcome": "WIN",
+          "reason": "Ardmore offers exceptional suburban school quality, high pedestrian safety, and numerous family-friendly parks well-suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -622,6 +666,7 @@
       "scores": {
         "economic_gravity": 80.8,
         "connectivity": 89.2,
+        "family_raising": 81.7,
         "civic_floor": 70.9,
         "climate_risk": 25.8,
         "streetscape": 52.8,
@@ -712,6 +757,14 @@
           "outcome": "LOSS",
           "reason": "Alexandria offers superior integration of waterfront parks along the Potomac and a denser trail network directly woven into daily urban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-va",
+          "opponent_name": "Arlington, VA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers exceptional school quality, slightly superior park access, and extensive kid-friendly urban autonomy within a robust family-oriented community.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -739,6 +792,7 @@
       "scores": {
         "economic_gravity": 85.4,
         "connectivity": 85.8,
+        "family_raising": 84.2,
         "civic_floor": 83.5,
         "climate_risk": 23.4,
         "streetscape": 58.8,
@@ -828,6 +882,14 @@
           "outcome": "LOSS",
           "reason": "Alexandria offers superior integration with the Potomac River waterfront and extensive regional trail networks embedded directly into daily urban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "buffalo-ny",
+          "opponent_name": "Buffalo, NY",
+          "outcome": "WIN",
+          "reason": "Hinsdale is an elite calibration anchor suburb offering exceptional safety, top-tier schools, and ideal family housing for raising kids.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -855,6 +917,7 @@
       "scores": {
         "economic_gravity": 98.0,
         "connectivity": 67.7,
+        "family_raising": 89.3,
         "civic_floor": 78.7,
         "climate_risk": 48.1,
         "streetscape": 84.9,
@@ -944,6 +1007,14 @@
           "outcome": "WIN",
           "reason": "Mill Valley integrates dramatic foothill and redwood mountain environments directly into daily life with superior park scores and trail access.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "birmingham-al",
+          "opponent_name": "Birmingham, AL",
+          "outcome": "WIN",
+          "reason": "Mill Valley offers exceptional safety, outstanding schools, high pedestrian connectivity, and abundant parks, heavily outperforming Birmingham for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -971,6 +1042,7 @@
       "scores": {
         "economic_gravity": 97.2,
         "connectivity": 88.8,
+        "family_raising": 83.0,
         "civic_floor": 75.4,
         "climate_risk": 30.7,
         "streetscape": 73.2,
@@ -1062,6 +1134,14 @@
           "outcome": "LOSS",
           "reason": "Bethesda integrates major regional nature amenities like Rock Creek Park and the Capital Crescent Trail directly into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albuquerque-nm",
+          "opponent_name": "Albuquerque, NM",
+          "outcome": "WIN",
+          "reason": "Larchmont offers exceptional public schools, high pedestrian safety, and strong kid autonomy within the affluent New York metro area.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -1089,6 +1169,7 @@
       "scores": {
         "economic_gravity": 95.9,
         "connectivity": 85.5,
+        "family_raising": 82.7,
         "civic_floor": 75.1,
         "climate_risk": 29.2,
         "streetscape": 66.8,
@@ -1179,6 +1260,14 @@
           "outcome": "LOSS",
           "reason": "Eugene integrates expansive riverfront trails and nearby foothills directly into daily urban life far better than Madison, NJ.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "boston-ma",
+          "opponent_name": "Boston, MA",
+          "outcome": "WIN",
+          "reason": "Madison offers a classic NYC-commuter rail suburb environment with exceptional safety, community feel, and high-performing schools tailored for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -1206,6 +1295,7 @@
       "scores": {
         "economic_gravity": 95.5,
         "connectivity": 88.0,
+        "family_raising": 67.6,
         "civic_floor": 63.4,
         "climate_risk": 24.9,
         "streetscape": 45.3,
@@ -1296,6 +1386,14 @@
           "outcome": "LOSS",
           "reason": "Alexandria has superior park access and higher ParkScore, integrating waterfront and trail amenities directly into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albany-ny",
+          "opponent_name": "Albany, NY",
+          "outcome": "WIN",
+          "reason": "Metuchen offers a classic, highly walkable transit-suburb environment with exceptional regional schooling access and strong family community infrastructure.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -1323,6 +1421,7 @@
       "scores": {
         "economic_gravity": 73.0,
         "connectivity": 76.5,
+        "family_raising": 65.9,
         "civic_floor": 58.9,
         "climate_risk": 22.5,
         "streetscape": 65.2,
@@ -1411,6 +1510,14 @@
           "outcome": "LOSS",
           "reason": "Anchorage excels with vast wilderness, foothills, and extensive trail networks woven directly into daily urban life, far surpassing Media's suburban parks.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "brooklyn-ny",
+          "opponent_name": "Brooklyn (NYC), NY",
+          "outcome": "WIN",
+          "reason": "Media offers superior family-sized housing affordability, safer pedestrian autonomy, and a classic suburban community well-suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -1418,7 +1525,7 @@
         "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/State_Street_EB_past_Olive_Street_Media_PA.jpeg/330px-State_Street_EB_past_Olive_Street_Media_PA.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 4032,
         "height": 3024,
-        "caption": "Eastbound State Street, which also carries SEPTA’s Route 101 (D1) trolley line, past the intersection with Olive Street in Media, Pennsyl...",
+        "caption": "Eastbound State Street, which also carries SEPTA\u2019s Route 101 (D1) trolley line, past the intersection with Olive Street in Media, Pennsyl...",
         "attribution": "Dough4872",
         "license": "CC BY-SA 4.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:State_Street_EB_past_Olive_Street_Media_PA.jpeg"
@@ -1438,6 +1545,7 @@
       "scores": {
         "economic_gravity": 74.2,
         "connectivity": 81.9,
+        "family_raising": 55.9,
         "civic_floor": 43.9,
         "climate_risk": 21.8,
         "streetscape": 59.5,
@@ -1526,6 +1634,14 @@
           "outcome": "LOSS",
           "reason": "Ann Arbor offers superior nature integration with a high ParkScore of 90 and extensive urban forestry woven directly into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bloomington-in",
+          "opponent_name": "Bloomington, IN",
+          "outcome": "WIN",
+          "reason": "Collingswood offers exceptional pedestrian safety, high walkability, and proximity to regional amenities like Philadelphia within a tight-knit family suburb.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -1553,6 +1669,7 @@
       "scores": {
         "economic_gravity": 86.5,
         "connectivity": 92.2,
+        "family_raising": 65.9,
         "civic_floor": 54.2,
         "climate_risk": 24.4,
         "streetscape": 75.6,
@@ -1642,6 +1759,14 @@
           "outcome": "LOSS",
           "reason": "Bend weaves foothills, the Deschutes River, and extensive trail networks directly into daily neighborhood life far more than Evanston's lakefront.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albany-ny",
+          "opponent_name": "Albany, NY",
+          "outcome": "WIN",
+          "reason": "Evanston offers exceptional public schools, highly walkable neighborhoods, and extensive park access, making it an ideal environment for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -1669,6 +1794,7 @@
       "scores": {
         "economic_gravity": 63.9,
         "connectivity": 56.5,
+        "family_raising": 59.0,
         "civic_floor": 57.9,
         "climate_risk": 28.7,
         "streetscape": 49.0,
@@ -1757,6 +1883,14 @@
           "outcome": "LOSS",
           "reason": "Arlington boasts superior ParkScore (82 vs 74) and dense integration with the Minuteman Bikeway woven directly into daily suburban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bronxville-ny",
+          "opponent_name": "Bronxville, NY",
+          "outcome": "LOSS",
+          "reason": "Bronxville offers exceptional public schools, high pedestrian safety, and a compact, walkable village center ideal for raising kids.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -1784,6 +1918,7 @@
       "scores": {
         "economic_gravity": 81.2,
         "connectivity": 91.5,
+        "family_raising": 62.6,
         "civic_floor": 57.3,
         "climate_risk": 28.5,
         "streetscape": 59.9,
@@ -1872,6 +2007,14 @@
           "outcome": "LOSS",
           "reason": "Berkeley integrates immediate foothill access and exceptional regional trail systems directly into daily urban life far better than Decatur.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "brooklyn-ny",
+          "opponent_name": "Brooklyn (NYC), NY",
+          "outcome": "WIN",
+          "reason": "Decatur offers superior family housing practicality, better yard space, and excellent local schools compared to dense urban Brooklyn.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -1899,6 +2042,7 @@
       "scores": {
         "economic_gravity": 96.5,
         "connectivity": 88.3,
+        "family_raising": 84.9,
         "civic_floor": 77.7,
         "climate_risk": 28.4,
         "streetscape": 65.5,
@@ -1989,6 +2133,14 @@
           "outcome": "WIN",
           "reason": "Summit integrates parks and green spaces into a dense, walkable suburban fabric better than Birmingham's auto-centric geography.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-ma",
+          "opponent_name": "Arlington, MA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers exceptional child-friendly infrastructure, high-performing Boston-area schools, and dense walkable amenities slightly more accessible than Summit.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -2016,6 +2168,7 @@
       "scores": {
         "economic_gravity": 97.3,
         "connectivity": 87.5,
+        "family_raising": 89.9,
         "civic_floor": 79.5,
         "climate_risk": 21.9,
         "streetscape": 68.3,
@@ -2107,6 +2260,14 @@
           "outcome": "LOSS",
           "reason": "Evanston features superior park accessibility with a higher ParkScore of 86 and direct integration along Lake Michigan's coastlines.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ardmore-pa",
+          "opponent_name": "Ardmore, PA",
+          "outcome": "WIN",
+          "reason": "Ridgewood offers exceptional public schools, high pedestrian connectivity, and family-oriented amenities that rival top-tier northeastern childhood-raising suburbs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -2134,6 +2295,7 @@
       "scores": {
         "economic_gravity": 99.9,
         "connectivity": 96.2,
+        "family_raising": 53.9,
         "civic_floor": 50.4,
         "climate_risk": 21.9,
         "streetscape": 80.9,
@@ -2225,6 +2387,14 @@
           "outcome": "LOSS",
           "reason": "Bellevue seamlessly integrates world-class mountain views, extensive trail networks, and waterfront parks directly into everyday urban life compared to Hoboken.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "berkeley-ca",
+          "opponent_name": "Berkeley, CA",
+          "outcome": "LOSS",
+          "reason": "Berkeley offers superior spatial layout with more extensive parks, higher ParkScore, and excellent educational and cultural enrichment for children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -2252,6 +2422,7 @@
       "scores": {
         "economic_gravity": 97.7,
         "connectivity": 88.6,
+        "family_raising": 89.4,
         "civic_floor": 82.1,
         "climate_risk": 27.0,
         "streetscape": 78.4,
@@ -2343,6 +2514,14 @@
           "outcome": "LOSS",
           "reason": "Annapolis integrates coastal access and creeks directly into daily life with a higher ParkScore than Bronxville.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "berkeley-ca",
+          "opponent_name": "Berkeley, CA",
+          "outcome": "WIN",
+          "reason": "Bronxville offers exceptional public schools, high safety, and a walkable village environment ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -2370,6 +2549,7 @@
       "scores": {
         "economic_gravity": 95.9,
         "connectivity": 87.9,
+        "family_raising": 67.6,
         "civic_floor": 61.0,
         "climate_risk": 30.5,
         "streetscape": 61.9,
@@ -2461,6 +2641,14 @@
           "outcome": "WIN",
           "reason": "Tarrytown integrates the Hudson River waterfront and extensive regional trail networks directly into daily suburban life better than Buffalo.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-va",
+          "opponent_name": "Arlington, VA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers exceptional ParkScore, top-tier schools, high walkability, and strong family community infrastructure in the Washington metro area.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -2488,6 +2676,7 @@
       "scores": {
         "economic_gravity": 96.1,
         "connectivity": 87.9,
+        "family_raising": 85.7,
         "civic_floor": 83.7,
         "climate_risk": 29.6,
         "streetscape": 69.0,
@@ -2579,6 +2768,14 @@
           "outcome": "WIN",
           "reason": "Rye offers superior nature integration with 17 parks within 2km and coastal access to Long Island Sound woven into daily life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "anchorage-ak",
+          "opponent_name": "Anchorage, AK",
+          "outcome": "WIN",
+          "reason": "Rye offers exceptional public schools, high pedestrian connectivity, and a safe, affluent suburban environment ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -2606,6 +2803,7 @@
       "scores": {
         "economic_gravity": 91.6,
         "connectivity": 71.4,
+        "family_raising": 90.2,
         "civic_floor": 84.0,
         "climate_risk": 52.5,
         "streetscape": 53.6,
@@ -2695,6 +2893,14 @@
           "outcome": "WIN",
           "reason": "Westport offers exceptional coastal access and higher park density woven directly into daily suburban life compared to Atlanta.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albany-ny",
+          "opponent_name": "Albany, NY",
+          "outcome": "WIN",
+          "reason": "Westport offers elite public schools, exceptional safety, and abundant family-oriented parks, significantly outperforming Albany in child-rearing infrastructure.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -2722,6 +2928,7 @@
       "scores": {
         "economic_gravity": 86.1,
         "connectivity": 84.0,
+        "family_raising": 76.0,
         "civic_floor": 60.9,
         "climate_risk": 29.8,
         "streetscape": 87.9,
@@ -2810,6 +3017,14 @@
           "outcome": "LOSS",
           "reason": "Encinitas seamlessly integrates stunning Pacific coastlines, beaches, and coastal trails directly into daily 10-minute neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "atlanta-ga",
+          "opponent_name": "Atlanta, GA",
+          "outcome": "WIN",
+          "reason": "Cambridge offers superior public education, higher pedestrian safety, and exceptional child autonomy compared to Atlanta.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -2837,6 +3052,7 @@
       "scores": {
         "economic_gravity": 86.1,
         "connectivity": 83.0,
+        "family_raising": 57.7,
         "civic_floor": 50.8,
         "climate_risk": 31.6,
         "streetscape": 79.1,
@@ -2925,6 +3141,14 @@
           "outcome": "LOSS",
           "reason": "Arlington offers superior park access with a ParkScore of 92 and more parks within 2km, seamlessly weaving nature into daily life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ann-arbor-mi",
+          "opponent_name": "Ann Arbor, MI",
+          "outcome": "LOSS",
+          "reason": "Ann Arbor offers superior family-sized housing practicality, a high ParkScore of 90, and exceptional kid autonomy compared to denser Somerville.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -2952,6 +3176,7 @@
       "scores": {
         "economic_gravity": 85.3,
         "connectivity": 80.1,
+        "family_raising": 90.6,
         "civic_floor": 82.7,
         "climate_risk": 29.0,
         "streetscape": 74.0,
@@ -3040,6 +3265,14 @@
           "outcome": "LOSS",
           "reason": "Bellingham integrates extensive marine waterfronts, wooded trails, and mountain foothills directly into daily urban life much more naturally than Newton.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bethesda-md",
+          "opponent_name": "Bethesda, MD",
+          "outcome": "WIN",
+          "reason": "Newton offers exceptional public schools, high pedestrian connectivity, and a quintessential New England family-oriented community environment.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -3067,6 +3300,7 @@
       "scores": {
         "economic_gravity": 74.0,
         "connectivity": 77.5,
+        "family_raising": 80.5,
         "civic_floor": 71.7,
         "climate_risk": 21.4,
         "streetscape": 63.7,
@@ -3155,6 +3389,14 @@
           "outcome": "LOSS",
           "reason": "Iowa City features a significantly higher ParkScore of 86 and extensive local green space integration compared to Narberth's smaller suburban footprint.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "boston-ma",
+          "opponent_name": "Boston, MA",
+          "outcome": "WIN",
+          "reason": "Narberth offers an exceptionally safe, walkable suburban environment with top-tier schools and family housing, perfectly tailored for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -3182,6 +3424,7 @@
       "scores": {
         "economic_gravity": 73.3,
         "connectivity": 75.0,
+        "family_raising": 81.2,
         "civic_floor": 77.9,
         "climate_risk": 22.0,
         "streetscape": 67.5,
@@ -3270,6 +3513,14 @@
           "outcome": "LOSS",
           "reason": "Burlington integrates Lake Champlain and extensive regional trail networks directly into daily urban life far better than Swarthmore.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ardmore-pa",
+          "opponent_name": "Ardmore, PA",
+          "outcome": "WIN",
+          "reason": "Swarthmore offers exceptional kid autonomy with higher pedestrian connectivity, a higher ParkScore, and a tight-knit college-town community ideal for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -3297,6 +3548,7 @@
       "scores": {
         "economic_gravity": 81.0,
         "connectivity": 88.6,
+        "family_raising": 63.8,
         "civic_floor": 53.5,
         "climate_risk": 25.5,
         "streetscape": 67.7,
@@ -3387,6 +3639,14 @@
           "outcome": "WIN",
           "reason": "Takoma Park integrates mature urban forest canopy and creek trails directly into daily residential life better than Baltimore.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-va",
+          "opponent_name": "Arlington, VA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers superior public school quality, exceptional park access with a top-tier ParkScore, and a highly walkable, safe environment for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -3414,6 +3674,7 @@
       "scores": {
         "economic_gravity": 80.7,
         "connectivity": 89.5,
+        "family_raising": 60.7,
         "civic_floor": 52.9,
         "climate_risk": 31.2,
         "streetscape": 73.8,
@@ -3504,6 +3765,14 @@
           "outcome": "LOSS",
           "reason": "Bellingham integrates coastal waters, mountain foothills, and extensive trail networks directly into daily urban life far better than Alexandria.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "athens-ga",
+          "opponent_name": "Athens, GA",
+          "outcome": "WIN",
+          "reason": "Alexandria offers exceptional public schools, high pedestrian connectivity, dense parks, and a safer, highly family-oriented suburban-urban environment near DC.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -3531,6 +3800,7 @@
       "scores": {
         "economic_gravity": 81.3,
         "connectivity": 91.3,
+        "family_raising": 81.3,
         "civic_floor": 70.6,
         "climate_risk": 34.6,
         "streetscape": 60.5,
@@ -3621,6 +3891,14 @@
           "outcome": "LOSS",
           "reason": "Ashland integrates foothills, trails, and creek paths directly into daily neighborhood life right at the base of the Cascades.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "baltimore-md",
+          "opponent_name": "Baltimore, MD",
+          "outcome": "WIN",
+          "reason": "Arlington offers vastly superior public schools, exceptional pedestrian safety, high park scores, and a secure family-oriented suburban environment compared to Baltimore.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -3648,6 +3926,7 @@
       "scores": {
         "economic_gravity": 87.2,
         "connectivity": 92.8,
+        "family_raising": 64.7,
         "civic_floor": 50.9,
         "climate_risk": 22.0,
         "streetscape": 77.4,
@@ -3737,6 +4016,14 @@
           "outcome": "LOSS",
           "reason": "Laguna Beach integrates dramatic coastlines and canyon trails directly into daily life, outperforming Oak Park's standard urban park network.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-ma",
+          "opponent_name": "Arlington, MA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers exceptional Massachusetts public schools, high pedestrian safety, and numerous parks, making it an ideal environment for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -3764,6 +4051,7 @@
       "scores": {
         "economic_gravity": 86.1,
         "connectivity": 85.8,
+        "family_raising": 74.0,
         "civic_floor": 68.3,
         "climate_risk": 22.3,
         "streetscape": 55.8,
@@ -3853,6 +4141,14 @@
           "outcome": "LOSS",
           "reason": "Berkeley integrates dramatic hill-and-bay geography and extensive park networks directly into daily urban life far better than La Grange.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bellingham-wa",
+          "opponent_name": "Bellingham, WA",
+          "outcome": "WIN",
+          "reason": "La Grange offers exceptional public schools, highly walkable family neighborhoods, and direct commuter rail access to Chicago's enrichment opportunities.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -3880,6 +4176,7 @@
       "scores": {
         "economic_gravity": 82.7,
         "connectivity": 86.2,
+        "family_raising": 83.6,
         "civic_floor": 77.4,
         "climate_risk": 23.9,
         "streetscape": 42.1,
@@ -3969,6 +4266,14 @@
           "outcome": "LOSS",
           "reason": "Bethesda integrates the Capital Crescent Trail directly into daily urban life, offering exceptional, seamless non-motorized access superior to Naperville.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bellingham-wa",
+          "opponent_name": "Bellingham, WA",
+          "outcome": "WIN",
+          "reason": "Naperville offers exceptional public schools, highly family-oriented neighborhoods, excellent parks, and high safety, making it an ideal environment for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -3996,6 +4301,7 @@
       "scores": {
         "economic_gravity": 61.0,
         "connectivity": 68.8,
+        "family_raising": 60.2,
         "civic_floor": 51.4,
         "climate_risk": 40.7,
         "streetscape": 56.9,
@@ -4084,6 +4390,14 @@
           "outcome": "LOSS",
           "reason": "Asheville's mountain topography and high ParkScore integrate nature directly into daily life far better than suburban Shaker Heights.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "boston-ma",
+          "opponent_name": "Boston, MA",
+          "outcome": "WIN",
+          "reason": "Shaker Heights offers exceptional family-sized housing, outstanding public schools, and a tight-knit family-oriented community ideally suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -4111,6 +4425,7 @@
       "scores": {
         "economic_gravity": 75.7,
         "connectivity": 64.5,
+        "family_raising": 46.1,
         "civic_floor": 51.8,
         "climate_risk": 23.7,
         "streetscape": 28.0,
@@ -4199,6 +4514,14 @@
           "outcome": "LOSS",
           "reason": "Albuquerque weaves the Sandia Foothills and the Rio Grande valley directly into daily urban life compared to Royal Oak's flat suburban park network.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "brookline-ma",
+          "opponent_name": "Brookline, MA",
+          "outcome": "LOSS",
+          "reason": "Brookline offers exceptional public schools, highly walkable neighborhoods with high kid autonomy, and a dense network of parks.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -4226,6 +4549,7 @@
       "scores": {
         "economic_gravity": 98.4,
         "connectivity": 85.4,
+        "family_raising": 62.3,
         "civic_floor": 49.8,
         "climate_risk": 45.8,
         "streetscape": 79.7,
@@ -4316,6 +4640,14 @@
           "outcome": "WIN",
           "reason": "Berkeley offers exceptional immediate access to both the San Francisco Bay shoreline and the dramatic hiking trails of the East Bay hills directly from daily urban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-ma",
+          "opponent_name": "Arlington, MA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers exceptional New England public schools, high kid autonomy, and slightly more attainable family housing than Berkeley.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -4343,6 +4675,7 @@
       "scores": {
         "economic_gravity": 97.4,
         "connectivity": 77.9,
+        "family_raising": 70.1,
         "civic_floor": 61.1,
         "climate_risk": 57.9,
         "streetscape": 56.6,
@@ -4433,6 +4766,14 @@
           "outcome": "LOSS",
           "reason": "Bend seamlessly integrates world-class outdoor access and extensive trail networks directly into daily life, outscoring Burlingame on nature integration.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "cincinnati-oh",
+          "opponent_name": "Cincinnati, OH",
+          "outcome": "WIN",
+          "reason": "Burlingame offers exceptional public schools, high safety, walkable neighborhoods, and strong family-oriented infrastructure in the Bay Area.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -4460,6 +4801,7 @@
       "scores": {
         "economic_gravity": 95.1,
         "connectivity": 78.6,
+        "family_raising": 89.5,
         "civic_floor": 74.3,
         "climate_risk": 41.8,
         "streetscape": 50.2,
@@ -4550,6 +4892,14 @@
           "outcome": "WIN",
           "reason": "Palo Alto seamlessly integrates foothill open spaces and Baylands trails directly into daily suburban life, unlike Baltimore's more fragmented urban nature access.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "collingswood-nj",
+          "opponent_name": "Collingswood, NJ",
+          "outcome": "WIN",
+          "reason": "Palo Alto offers exceptional public schools, high safety, incredible kid autonomy, and extensive park access, surpassing Collingswood despite the high cost.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -4577,6 +4927,7 @@
       "scores": {
         "economic_gravity": 91.3,
         "connectivity": 87.2,
+        "family_raising": 41.3,
         "civic_floor": 36.7,
         "climate_risk": 40.2,
         "streetscape": 66.7,
@@ -4666,6 +5017,14 @@
           "outcome": "LOSS",
           "reason": "Bozeman integrates mountain foothills, trails, and natural amenities directly into daily neighborhood life much closer to home than Pasadena.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bryn-mawr-pa",
+          "opponent_name": "Bryn Mawr, PA",
+          "outcome": "LOSS",
+          "reason": "Bryn Mawr offers exceptional public school systems, high walkability, and a tight-knit family-oriented community ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -4693,6 +5052,7 @@
       "scores": {
         "economic_gravity": 86.1,
         "connectivity": 66.1,
+        "family_raising": 72.3,
         "civic_floor": 60.4,
         "climate_risk": 39.2,
         "streetscape": 55.4,
@@ -4781,6 +5141,14 @@
           "outcome": "WIN",
           "reason": "Edmonds integrates Puget Sound coastlines, waterfront parks, and wooded ravines directly into daily neighborhood life better than urban Arlington.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ardmore-pa",
+          "opponent_name": "Ardmore, PA",
+          "outcome": "WIN",
+          "reason": "Edmonds offers superior park access, a higher ParkScore, and an exceptional family-friendly Pacific Northwest environment for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -4808,6 +5176,7 @@
       "scores": {
         "economic_gravity": 69.5,
         "connectivity": 53.1,
+        "family_raising": 35.6,
         "civic_floor": 37.1,
         "climate_risk": 30.4,
         "streetscape": 22.7,
@@ -4896,6 +5265,14 @@
           "outcome": "LOSS",
           "reason": "Alexandria offers superior integration with the Potomac River waterfront and an exceptional ParkScore of 84, weaving nature seamlessly into daily life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "flagstaff-az",
+          "opponent_name": "Flagstaff, AZ",
+          "outcome": "LOSS",
+          "reason": "Flagstaff offers superior park access, a higher ParkScore, and greater kid autonomy in a scenic mountain setting.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -4923,6 +5300,7 @@
       "scores": {
         "economic_gravity": 74.3,
         "connectivity": 82.6,
+        "family_raising": 48.3,
         "civic_floor": 39.5,
         "climate_risk": 22.2,
         "streetscape": 70.5,
@@ -5011,6 +5389,14 @@
           "outcome": "WIN",
           "reason": "Minneapolis features an exceptional ParkScore of 96 and world-class lake and river systems woven directly into daily urban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "alexandria-va",
+          "opponent_name": "Alexandria, VA",
+          "outcome": "LOSS",
+          "reason": "Alexandria offers exceptional school quality, historic safety, high pedestrian connectivity, and a family-oriented suburban-urban balance just outside the capital.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -5038,6 +5424,7 @@
       "scores": {
         "economic_gravity": 40.5,
         "connectivity": 47.4,
+        "family_raising": 35.0,
         "civic_floor": 29.3,
         "climate_risk": 38.1,
         "streetscape": 62.5,
@@ -5126,6 +5513,14 @@
           "outcome": "LOSS",
           "reason": "Boulder serves as the high anchor for this pillar, seamlessly integrating foothills and extensive trail systems directly into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bryn-mawr-pa",
+          "opponent_name": "Bryn Mawr, PA",
+          "outcome": "LOSS",
+          "reason": "Bryn Mawr offers exceptional suburban schools, high safety, excellent walkability, and family-oriented housing well-suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -5153,6 +5548,7 @@
       "scores": {
         "economic_gravity": 59.3,
         "connectivity": 65.1,
+        "family_raising": 43.0,
         "civic_floor": 35.9,
         "climate_risk": 26.5,
         "streetscape": 52.2,
@@ -5241,6 +5637,14 @@
           "outcome": "LOSS",
           "reason": "Bellingham offers exceptional, immediate integration of marine waterfront, forests, and mountain foothills directly into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "birmingham-al",
+          "opponent_name": "Birmingham, AL",
+          "outcome": "WIN",
+          "reason": "Pittsburgh offers superior pedestrian infrastructure, higher ParkScore, and better family-oriented neighborhood amenities than Birmingham.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -5268,6 +5672,7 @@
       "scores": {
         "economic_gravity": 78.4,
         "connectivity": 87.8,
+        "family_raising": 32.9,
         "civic_floor": 30.0,
         "climate_risk": 13.4,
         "streetscape": 31.7,
@@ -5356,6 +5761,14 @@
           "outcome": "WIN",
           "reason": "Denver integrates vast foothills, mountain access, and an extensive urban trail network directly into daily metropolitan life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-ma",
+          "opponent_name": "Arlington, MA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers exceptional suburban safety, high school quality, and pedestrian-friendly kid autonomy near Boston compared to Denver.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -5383,6 +5796,7 @@
       "scores": {
         "economic_gravity": 78.7,
         "connectivity": 59.8,
+        "family_raising": 36.3,
         "civic_floor": 36.9,
         "climate_risk": 24.6,
         "streetscape": 35.2,
@@ -5471,6 +5885,14 @@
           "outcome": "LOSS",
           "reason": "Burlington integrates Lake Champlain and extensive trail networks directly into daily life far better than Austin's car-dependent sprawl.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "cambridge-ma",
+          "opponent_name": "Cambridge, MA",
+          "outcome": "LOSS",
+          "reason": "Cambridge offers superior walkability, kid autonomy, dense park access, and exceptional educational enrichment opportunities compared to Austin.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -5498,6 +5920,7 @@
       "scores": {
         "economic_gravity": 71.8,
         "connectivity": 81.9,
+        "family_raising": 18.5,
         "civic_floor": 20.4,
         "climate_risk": 26.0,
         "streetscape": 14.1,
@@ -5586,6 +6009,14 @@
           "outcome": "LOSS",
           "reason": "Brookline features exceptional park density and pedestrian access, weaving nature deeply into daily life compared to Charlotte's auto-centric layout.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "annapolis-md",
+          "opponent_name": "Annapolis, MD",
+          "outcome": "LOSS",
+          "reason": "Annapolis offers exceptional pedestrian infrastructure, superior park access, and a strong family-oriented historic community well-suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -5613,6 +6044,7 @@
       "scores": {
         "economic_gravity": 66.0,
         "connectivity": 53.8,
+        "family_raising": 12.6,
         "civic_floor": 12.0,
         "climate_risk": 28.4,
         "streetscape": 27.3,
@@ -5701,6 +6133,14 @@
           "outcome": "LOSS",
           "reason": "Davis features exceptional bicycle and trail networks seamlessly integrated into daily life, backed by a high ParkScore of 90.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bronxville-ny",
+          "opponent_name": "Bronxville, NY",
+          "outcome": "LOSS",
+          "reason": "Bronxville offers exceptional public schools, high pedestrian safety, and a family-oriented suburban community ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -5728,6 +6168,7 @@
       "scores": {
         "economic_gravity": 41.9,
         "connectivity": 15.3,
+        "family_raising": 53.3,
         "civic_floor": 52.1,
         "climate_risk": 44.4,
         "streetscape": 71.2,
@@ -5814,6 +6255,14 @@
           "outcome": "WIN",
           "reason": "Portland integrates coastal waters, peninsular trails, and urban green spaces directly into daily neighborhood life better than Bloomington.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "asheville-nc",
+          "opponent_name": "Asheville, NC",
+          "outcome": "WIN",
+          "reason": "Portland offers superior pedestrian infrastructure, higher independent business density, and a safer, highly walkable urban environment well-suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -5841,6 +6290,7 @@
       "scores": {
         "economic_gravity": 50.0,
         "connectivity": 19.9,
+        "family_raising": 63.3,
         "civic_floor": 51.3,
         "climate_risk": 37.1,
         "streetscape": 64.6,
@@ -5927,6 +6377,14 @@
           "outcome": "WIN",
           "reason": "Madison integrates extensive lakes, shorelines, and a vast bike trail network directly into daily urban life much better than Burlingame.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "brooklyn-ny",
+          "opponent_name": "Brooklyn (NYC), NY",
+          "outcome": "WIN",
+          "reason": "Madison offers significantly better family housing affordability, abundant parks, high-performing schools, and greater kid autonomy in a safer suburban-urban environment.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -5954,6 +6412,7 @@
       "scores": {
         "economic_gravity": 67.2,
         "connectivity": 77.2,
+        "family_raising": 38.3,
         "civic_floor": 27.7,
         "climate_risk": 9.4,
         "streetscape": 37.3,
@@ -6042,6 +6501,14 @@
           "outcome": "WIN",
           "reason": "Salt Lake City integrates majestic mountain ranges and foothills directly into daily urban life within minutes, far outperforming Athens in dramatic natural access.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "athens-ga",
+          "opponent_name": "Athens, GA",
+          "outcome": "WIN",
+          "reason": "Salt Lake City offers superior park access, higher ParkScore, and greater metropolitan resources for family-oriented living and education compared to Athens.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -6069,6 +6536,7 @@
       "scores": {
         "economic_gravity": 60.3,
         "connectivity": 34.2,
+        "family_raising": 19.4,
         "civic_floor": 19.9,
         "climate_risk": 31.1,
         "streetscape": 22.9,
@@ -6157,6 +6625,14 @@
           "outcome": "LOSS",
           "reason": "Arlington features exceptional integration with the Minuteman Bikeway and Spy Pond, outperforming Columbus in dense urban nature access and ParkScore.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ardmore-pa",
+          "opponent_name": "Ardmore, PA",
+          "outcome": "LOSS",
+          "reason": "Ardmore offers exceptional suburban school quality, high pedestrian safety, and numerous family-friendly parks well-suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -6184,6 +6660,7 @@
       "scores": {
         "economic_gravity": 43.7,
         "connectivity": 38.6,
+        "family_raising": 15.3,
         "civic_floor": 11.7,
         "climate_risk": 37.3,
         "streetscape": 29.2,
@@ -6270,6 +6747,14 @@
           "outcome": "LOSS",
           "reason": "Bethesda integrates major trails like the Capital Crescent and Rock Creek Park directly into daily urban life with high density and excellent park scores.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "falls-church-va",
+          "opponent_name": "Falls Church, VA",
+          "outcome": "LOSS",
+          "reason": "Falls Church offers exceptional public schools, high pedestrian safety, and strong family-oriented community infrastructure matching top-tier calibration anchors.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -6297,6 +6782,7 @@
       "scores": {
         "economic_gravity": 70.3,
         "connectivity": 66.9,
+        "family_raising": 16.2,
         "civic_floor": 28.2,
         "climate_risk": 25.7,
         "streetscape": 20.3,
@@ -6386,6 +6872,14 @@
           "outcome": "LOSS",
           "reason": "Boise integrates the foothills and the extensive Boise River Greenbelt directly into daily urban life far better than Tampa.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "asheville-nc",
+          "opponent_name": "Asheville, NC",
+          "outcome": "LOSS",
+          "reason": "Asheville offers significantly better pedestrian infrastructure, higher ParkScore, and greater neighborhood safety and community enrichment for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -6394,7 +6888,7 @@
         "width": 4810,
         "height": 2762,
         "caption": "Downtown Tampa, Florida",
-        "attribution": "Clément Bardot",
+        "attribution": "Cl\u00e9ment Bardot",
         "license": "CC BY-SA 4.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Tampa,_Florida.jpg"
       }
@@ -6413,6 +6907,7 @@
       "scores": {
         "economic_gravity": 59.9,
         "connectivity": 41.2,
+        "family_raising": 8.0,
         "civic_floor": 11.6,
         "climate_risk": 32.6,
         "streetscape": 20.8,
@@ -6501,6 +6996,14 @@
           "outcome": "LOSS",
           "reason": "Bryn Mawr integrates mature parks and walkable Main Line green spaces much closer to daily life than Indianapolis's lower-density network.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bellingham-wa",
+          "opponent_name": "Bellingham, WA",
+          "outcome": "LOSS",
+          "reason": "Bellingham offers superior family safety, exceptional park access with a ParkScore of 90, and a walkable pedestrian-friendly environment ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -6528,6 +7031,7 @@
       "scores": {
         "economic_gravity": 56.4,
         "connectivity": 58.5,
+        "family_raising": 30.7,
         "civic_floor": 31.5,
         "climate_risk": 29.5,
         "streetscape": 47.9,
@@ -6616,6 +7120,14 @@
           "outcome": "LOSS",
           "reason": "Anchorage features extraordinary integration of wilderness, coastal trails, and mountain backdrops directly into daily life, supported by an exceptional ParkScore of 92.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bloomington-in",
+          "opponent_name": "Bloomington, IN",
+          "outcome": "LOSS",
+          "reason": "Bloomington offers a safer, more walkable college-town environment with excellent family housing options and strong park access tailored for raising kids.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -6643,6 +7155,7 @@
       "scores": {
         "economic_gravity": 68.4,
         "connectivity": 74.7,
+        "family_raising": 43.1,
         "civic_floor": 35.1,
         "climate_risk": 19.6,
         "streetscape": 76.0,
@@ -6731,6 +7244,14 @@
           "outcome": "WIN",
           "reason": "Portland integrates nature and parks directly into daily urban life with superior park scores and walkability compared to Athens.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "asheville-nc",
+          "opponent_name": "Asheville, NC",
+          "outcome": "WIN",
+          "reason": "Portland offers superior transit, pedestrian infrastructure, and park access, creating an exceptional environment for raising kids and fostering youth autonomy.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -6758,6 +7279,7 @@
       "scores": {
         "economic_gravity": 60.4,
         "connectivity": 62.5,
+        "family_raising": 23.7,
         "civic_floor": 24.8,
         "climate_risk": 17.6,
         "streetscape": 40.3,
@@ -6846,6 +7368,14 @@
           "outcome": "WIN",
           "reason": "Sacramento features the extensive American River Parkway integrated into daily urban life, whereas Athens has more limited neighborhood nature access.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-ma",
+          "opponent_name": "Arlington, MA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers exceptional school quality, superior pedestrian safety, and high park accessibility, making it an ideal environment for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -6873,6 +7403,7 @@
       "scores": {
         "economic_gravity": 47.7,
         "connectivity": 23.6,
+        "family_raising": 50.4,
         "civic_floor": 52.3,
         "climate_risk": 25.2,
         "streetscape": 22.8,
@@ -6961,6 +7492,14 @@
           "outcome": "WIN",
           "reason": "Boise integrates foothills and the Boise River greenbelt directly into daily urban life far better than Annapolis.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "baltimore-md",
+          "opponent_name": "Baltimore, MD",
+          "outcome": "WIN",
+          "reason": "Boise offers a much safer environment with high kid autonomy, strong park access, and family-oriented neighborhoods compared to Baltimore.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -6988,6 +7527,7 @@
       "scores": {
         "economic_gravity": 66.1,
         "connectivity": 82.5,
+        "family_raising": 9.9,
         "civic_floor": 13.9,
         "climate_risk": 24.8,
         "streetscape": 63.8,
@@ -7077,6 +7617,14 @@
           "outcome": "WIN",
           "reason": "Baltimore integrates significant urban parks, waterfront access, and the Gwynns Falls trail system directly into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "anchorage-ak",
+          "opponent_name": "Anchorage, AK",
+          "outcome": "LOSS",
+          "reason": "Anchorage offers superior family-oriented safety, higher ParkScores, and a more manageable housing spread well-suited for raising children compared to Baltimore.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -7104,6 +7652,7 @@
       "scores": {
         "economic_gravity": 49.6,
         "connectivity": 62.2,
+        "family_raising": 18.1,
         "civic_floor": 14.9,
         "climate_risk": 25.5,
         "streetscape": 27.9,
@@ -7192,6 +7741,14 @@
           "outcome": "LOSS",
           "reason": "Albuquerque weaves the dramatic Sandia foothills and the Rio Grande valley directly into daily urban life much more than Kansas City.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "buffalo-ny",
+          "opponent_name": "Buffalo, NY",
+          "outcome": "LOSS",
+          "reason": "Buffalo offers better park accessibility, higher ParkScore, and slightly denser pedestrian infrastructure, which supports better kid autonomy and family-friendly outdoor activities.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -7219,6 +7776,7 @@
       "scores": {
         "economic_gravity": 63.9,
         "connectivity": 72.1,
+        "family_raising": 13.1,
         "civic_floor": 17.6,
         "climate_risk": 26.1,
         "streetscape": 39.9,
@@ -7307,6 +7865,14 @@
           "outcome": "WIN",
           "reason": "St. Louis edges out Kansas City with a higher ParkScore of 80 and better pedestrian connectivity to green spaces.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "asheville-nc",
+          "opponent_name": "Asheville, NC",
+          "outcome": "LOSS",
+          "reason": "Asheville offers significantly better park access, higher pedestrian infrastructure, and a much safer, more cohesive family-oriented community environment than St. Louis.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -7334,6 +7900,7 @@
       "scores": {
         "economic_gravity": 48.4,
         "connectivity": 33.5,
+        "family_raising": 26.1,
         "civic_floor": 28.9,
         "climate_risk": 29.5,
         "streetscape": 21.5,
@@ -7422,6 +7989,14 @@
           "outcome": "LOSS",
           "reason": "Bellevue seamlessly integrates world-class mountain views, waterfront parks, and extensive trail networks directly into daily urban life with a superior ParkScore.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bethesda-md",
+          "opponent_name": "Bethesda, MD",
+          "outcome": "LOSS",
+          "reason": "Bethesda offers superior public schools, high pedestrian safety, numerous parks, and exceptional enrichment opportunities tailored for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -7429,7 +8004,7 @@
         "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Omaha%2C_Nebraska.jpg/330px-Omaha%2C_Nebraska.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 7049,
         "height": 4406,
-        "caption": "Aerial view of downtown Omaha, Nebraska, the state’s largest city, with a population of 486,051 on the Missouri River.",
+        "caption": "Aerial view of downtown Omaha, Nebraska, the state\u2019s largest city, with a population of 486,051 on the Missouri River.",
         "attribution": "Quintin Soloviev",
         "license": "CC BY 4.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Omaha,_Nebraska.jpg"
@@ -7449,6 +8024,7 @@
       "scores": {
         "economic_gravity": 50.3,
         "connectivity": 25.4,
+        "family_raising": 35.7,
         "civic_floor": 27.4,
         "climate_risk": 32.2,
         "streetscape": 23.0,
@@ -7537,6 +8113,14 @@
           "outcome": "LOSS",
           "reason": "Asheville's mountain topography and high ParkScore seamlessly integrate nature into daily life far better than Des Moines.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bend-or",
+          "opponent_name": "Bend, OR",
+          "outcome": "LOSS",
+          "reason": "Bend offers exceptional park access with a ParkScore of 94, strong outdoor recreation, and a family-friendly community environment.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -7564,6 +8148,7 @@
       "scores": {
         "economic_gravity": 51.3,
         "connectivity": 57.4,
+        "family_raising": 18.5,
         "civic_floor": 17.8,
         "climate_risk": 37.0,
         "streetscape": 37.8,
@@ -7652,6 +8237,14 @@
           "outcome": "LOSS",
           "reason": "Durango seamlessly integrates world-class mountain foothills, river trails, and parks directly into daily neighborhood life compared to Milwaukee.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-va",
+          "opponent_name": "Arlington, VA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers superior school quality, exceptional park accessibility, and a highly walkable, safe environment ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -7679,6 +8272,7 @@
       "scores": {
         "economic_gravity": 49.7,
         "connectivity": 33.0,
+        "family_raising": 30.7,
         "civic_floor": 26.5,
         "climate_risk": 36.6,
         "streetscape": 27.5,
@@ -7767,6 +8361,14 @@
           "outcome": "WIN",
           "reason": "Grand Rapids weaves the Grand River and local trails directly into urban life, whereas Atlanta's nature integration is more fragmented.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "hartford-ct",
+          "opponent_name": "Hartford, CT",
+          "outcome": "WIN",
+          "reason": "Grand Rapids offers better family housing affordability, higher park scores, and a safer, more vibrant environment for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -7794,6 +8396,7 @@
       "scores": {
         "economic_gravity": 61.0,
         "connectivity": 70.3,
+        "family_raising": 15.4,
         "civic_floor": 16.0,
         "climate_risk": 43.7,
         "streetscape": 31.7,
@@ -7882,6 +8485,14 @@
           "outcome": "LOSS",
           "reason": "Ann Arbor features exceptional nature integration with a top-tier ParkScore of 90 and extensive greenways woven directly into daily urban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "concord-ma",
+          "opponent_name": "Concord, MA",
+          "outcome": "LOSS",
+          "reason": "Concord offers top-tier public schools, exceptional safety, high kid autonomy, and extensive parks matching elite family-raising calibration anchors.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -7909,6 +8520,7 @@
       "scores": {
         "economic_gravity": 49.7,
         "connectivity": 58.0,
+        "family_raising": 27.9,
         "civic_floor": 25.5,
         "climate_risk": 40.9,
         "streetscape": 37.7,
@@ -7997,6 +8609,14 @@
           "outcome": "LOSS",
           "reason": "Bethesda integrates major regional multi-use trails like the Capital Crescent Trail directly into daily urban life with exceptional pedestrian connectivity.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albuquerque-nm",
+          "opponent_name": "Albuquerque, NM",
+          "outcome": "WIN",
+          "reason": "Buffalo offers better pedestrian infrastructure, highly walkable neighborhoods, and affordable family housing compared to Albuquerque.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -8024,6 +8644,7 @@
       "scores": {
         "economic_gravity": 46.0,
         "connectivity": 39.1,
+        "family_raising": 19.8,
         "civic_floor": 20.7,
         "climate_risk": 43.5,
         "streetscape": 28.7,
@@ -8112,6 +8733,14 @@
           "outcome": "LOSS",
           "reason": "Concord offers exceptional integration with nature and parks, reflected in its very high ParkScore of 92 and numerous accessible green spaces.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "edmonds-wa",
+          "opponent_name": "Edmonds, WA",
+          "outcome": "LOSS",
+          "reason": "Edmonds offers superior safety, higher park scores, and excellent suburban schools in the Seattle metro area, making it ideal for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -8139,6 +8768,7 @@
       "scores": {
         "economic_gravity": 74.1,
         "connectivity": 54.3,
+        "family_raising": 27.7,
         "civic_floor": 28.2,
         "climate_risk": 39.4,
         "streetscape": 70.4,
@@ -8227,6 +8857,14 @@
           "outcome": "WIN",
           "reason": "Providence offers superior urban nature integration with accessible parks, rivers, and coastal access woven directly into daily neighborhood life compared to Hinsdale.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bellingham-wa",
+          "opponent_name": "Bellingham, WA",
+          "outcome": "LOSS",
+          "reason": "Bellingham offers exceptional parks, high pedestrian walkability, and a family-friendly coastal environment superior to Providence for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -8254,6 +8892,7 @@
       "scores": {
         "economic_gravity": 68.3,
         "connectivity": 60.8,
+        "family_raising": 24.5,
         "civic_floor": 22.3,
         "climate_risk": 56.1,
         "streetscape": 53.5,
@@ -8342,6 +8981,14 @@
           "outcome": "LOSS",
           "reason": "Bellevue offers exceptional access to major parks, waterfronts, and foothills integrated into daily urban life, backed by a high ParkScore of 88.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "des-moines-ia",
+          "opponent_name": "Des Moines, IA",
+          "outcome": "LOSS",
+          "reason": "Des Moines offers superior family-sized housing affordability, spacious yards, and family-oriented neighborhoods well-suited for raising children compared to New Haven.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -8369,6 +9016,7 @@
       "scores": {
         "economic_gravity": 70.0,
         "connectivity": 52.4,
+        "family_raising": 27.9,
         "civic_floor": 23.9,
         "climate_risk": 34.1,
         "streetscape": 24.1,
@@ -8457,6 +9105,14 @@
           "outcome": "LOSS",
           "reason": "Ann Arbor features exceptional nature integration with a ParkScore of 90 and abundant green spaces woven directly into the daily urban fabric.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bend-or",
+          "opponent_name": "Bend, OR",
+          "outcome": "LOSS",
+          "reason": "Bend offers superior family-oriented infrastructure, exceptional park access with a 94 ParkScore, and a safer, highly active environment for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -8484,6 +9140,7 @@
       "scores": {
         "economic_gravity": 44.6,
         "connectivity": 36.9,
+        "family_raising": 33.0,
         "civic_floor": 34.7,
         "climate_risk": 44.5,
         "streetscape": 77.1,
@@ -8572,6 +9229,14 @@
           "outcome": "LOSS",
           "reason": "Annapolis integrates coastal waterways and the ego of the Chesapeake directly into daily urban life with a higher ParkScore.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "charlotte-nc",
+          "opponent_name": "Charlotte, NC",
+          "outcome": "WIN",
+          "reason": "Charleston offers superior park accessibility, a higher pedestrian proxy score, and a richer density of amenities well-suited for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -8599,6 +9264,7 @@
       "scores": {
         "economic_gravity": 46.3,
         "connectivity": 33.2,
+        "family_raising": 23.6,
         "civic_floor": 27.6,
         "climate_risk": 35.0,
         "streetscape": 37.8,
@@ -8687,6 +9353,14 @@
           "outcome": "LOSS",
           "reason": "Arlington features the Minuteman Bikeway and Mystic River access woven directly into daily suburban life, outperforming Greenville's park integration.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "burlingame-ca",
+          "opponent_name": "Burlingame, CA",
+          "outcome": "LOSS",
+          "reason": "Burlingame offers exceptional public schools, high safety, excellent pedestrian infrastructure, and a family-friendly community on the San Francisco Peninsula.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -8714,6 +9388,7 @@
       "scores": {
         "economic_gravity": 36.3,
         "connectivity": 34.7,
+        "family_raising": 18.6,
         "civic_floor": 25.1,
         "climate_risk": 35.9,
         "streetscape": 79.6,
@@ -8800,6 +9475,14 @@
           "outcome": "LOSS",
           "reason": "Anchorage integrates vast wilderness, coastal trails, and mountain foothills directly into daily urban life with an exceptional ParkScore of 92.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bronxville-ny",
+          "opponent_name": "Bronxville, NY",
+          "outcome": "LOSS",
+          "reason": "Bronxville offers exceptional public schools, high safety, and incredible kid autonomy in a classic upscale family-oriented rail suburb.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -8827,6 +9510,7 @@
       "scores": {
         "economic_gravity": 70.3,
         "connectivity": 47.0,
+        "family_raising": 27.5,
         "civic_floor": 37.4,
         "climate_risk": 30.8,
         "streetscape": 32.0,
@@ -8916,6 +9600,14 @@
           "outcome": "LOSS",
           "reason": "Bellevue weaves mountains, lakes, and extensive trail networks directly into daily neighborhood life much better than St. Petersburg's flat coastal geography.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ashland-or",
+          "opponent_name": "Ashland, OR",
+          "outcome": "LOSS",
+          "reason": "Ashland offers superior walkability, exceptional park access with a ParkScore of 92, and a safe, family-oriented community ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -8943,6 +9635,7 @@
       "scores": {
         "economic_gravity": 56.0,
         "connectivity": 28.8,
+        "family_raising": 20.1,
         "civic_floor": 21.7,
         "climate_risk": 35.2,
         "streetscape": 46.6,
@@ -9031,6 +9724,14 @@
           "outcome": "LOSS",
           "reason": "Anchorage integrates vast wilderness, coastal trails, and mountain backdrops directly into daily life, far outscoring Louisville's urban park system.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "annapolis-md",
+          "opponent_name": "Annapolis, MD",
+          "outcome": "LOSS",
+          "reason": "Annapolis offers exceptional park access, high walkability scores, and strong community resources well-suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -9058,6 +9759,7 @@
       "scores": {
         "economic_gravity": 43.1,
         "connectivity": 17.4,
+        "family_raising": 23.9,
         "civic_floor": 22.0,
         "climate_risk": 30.6,
         "streetscape": 29.9,
@@ -9144,6 +9846,14 @@
           "outcome": "WIN",
           "reason": "Chattanooga weaves mountains, rivers, and direct outdoor recreation into daily urban life far more seamlessly than Brooklyn.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "annapolis-md",
+          "opponent_name": "Annapolis, MD",
+          "outcome": "LOSS",
+          "reason": "Annapolis offers exceptional public schools, high safety, strong pedestrian infrastructure, and a family-friendly community with abundant parks and recreational opportunities.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -9171,6 +9881,7 @@
       "scores": {
         "economic_gravity": 44.1,
         "connectivity": 47.6,
+        "family_raising": 11.6,
         "civic_floor": 18.4,
         "climate_risk": 30.0,
         "streetscape": 16.6,
@@ -9259,6 +9970,14 @@
           "outcome": "WIN",
           "reason": "Tucson integrates the dramatic desert foothills and extensive mountain park systems directly into daily urban life much more than Albany.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "encinitas-ca",
+          "opponent_name": "Encinitas, CA",
+          "outcome": "LOSS",
+          "reason": "Encinitas offers exceptional park scores, coastal safety, excellent schools, and a family-friendly community environment ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -9286,6 +10005,7 @@
       "scores": {
         "economic_gravity": 45.7,
         "connectivity": 18.9,
+        "family_raising": 34.3,
         "civic_floor": 35.6,
         "climate_risk": 26.0,
         "streetscape": 18.5,
@@ -9372,6 +10092,14 @@
           "outcome": "LOSS",
           "reason": "Bozeman integrates mountain foothills and trails directly into its compact urban core with a higher ParkScore of 92.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "hartford-ct",
+          "opponent_name": "Hartford, CT",
+          "outcome": "WIN",
+          "reason": "Colorado Springs offers superior family-oriented infrastructure, higher ParkScores, and better overall safety for raising children compared to Hartford.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -9399,6 +10127,7 @@
       "scores": {
         "economic_gravity": 75.3,
         "connectivity": 52.8,
+        "family_raising": 75.1,
         "civic_floor": 63.8,
         "climate_risk": 23.5,
         "streetscape": 64.7,
@@ -9487,6 +10216,14 @@
           "outcome": "WIN",
           "reason": "Boulder integrates world-class mountain foothills and an extensive trail network directly into daily urban life, far surpassing Gainesville.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "chicago-il",
+          "opponent_name": "Chicago, IL",
+          "outcome": "WIN",
+          "reason": "Boulder offers superior kid autonomy, outstanding parks, high safety, and exceptional outdoor recreation access ideal for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -9514,6 +10251,7 @@
       "scores": {
         "economic_gravity": 75.3,
         "connectivity": 54.3,
+        "family_raising": 76.5,
         "civic_floor": 74.3,
         "climate_risk": 22.3,
         "streetscape": 39.3,
@@ -9602,6 +10340,14 @@
           "outcome": "WIN",
           "reason": "Louisville integrates foothills, open space, and extensive trail networks directly into daily neighborhood life much closer to the Boulder calibration standard.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "boise-id",
+          "opponent_name": "Boise, ID",
+          "outcome": "WIN",
+          "reason": "Louisville offers superior pedestrian connectivity, top-tier park access, and exceptional Boulder-area schools ideal for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -9629,6 +10375,7 @@
       "scores": {
         "economic_gravity": 70.0,
         "connectivity": 36.3,
+        "family_raising": 74.1,
         "civic_floor": 66.6,
         "climate_risk": 41.8,
         "streetscape": 46.7,
@@ -9717,6 +10464,14 @@
           "outcome": "LOSS",
           "reason": "Ann Arbor offers superior integration of parks and natural amenities into daily neighborhood life with a higher ParkScore and pedestrian infrastructure.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albany-ny",
+          "opponent_name": "Albany, NY",
+          "outcome": "WIN",
+          "reason": "Chapel Hill offers exceptional public schools, higher walkability, excellent park access, and a strong family-oriented community ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -9744,6 +10499,7 @@
       "scores": {
         "economic_gravity": 11.5,
         "connectivity": 29.1,
+        "family_raising": 46.8,
         "civic_floor": 43.7,
         "climate_risk": 54.8,
         "streetscape": 57.2,
@@ -9830,6 +10586,14 @@
           "outcome": "WIN",
           "reason": "Charlottesville integrates immediate access to the Rivanna River, local greenways, and nearby Blue Ridge foothills directly into daily life better than Bronxville.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "anchorage-ak",
+          "opponent_name": "Anchorage, AK",
+          "outcome": "WIN",
+          "reason": "Charlottesville offers superior pedestrian scale, excellent educational enrichment from the university, and a dense network of family-oriented community spaces.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -9857,6 +10621,7 @@
       "scores": {
         "economic_gravity": 67.2,
         "connectivity": 45.4,
+        "family_raising": 67.5,
         "civic_floor": 73.4,
         "climate_risk": 45.1,
         "streetscape": 47.5,
@@ -9945,6 +10710,14 @@
           "outcome": "WIN",
           "reason": "Park City integrates world-class mountain trails and alpine geography directly into daily life, vastly outperforming Collingswood on this nature pillar.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bellingham-wa",
+          "opponent_name": "Bellingham, WA",
+          "outcome": "LOSS",
+          "reason": "Bellingham offers a family-friendly environment with excellent park access and much more practical housing affordability compared to Park City's extreme wealth and home prices.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -9972,6 +10745,7 @@
       "scores": {
         "economic_gravity": 73.3,
         "connectivity": 61.4,
+        "family_raising": 68.3,
         "civic_floor": 71.7,
         "climate_risk": 63.4,
         "streetscape": 43.2,
@@ -10060,6 +10834,14 @@
           "outcome": "WIN",
           "reason": "Encinitas seamlessly integrates stunning Pacific coastlines, beaches, and coastal trails directly into daily 10-minute neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ardmore-pa",
+          "opponent_name": "Ardmore, PA",
+          "outcome": "LOSS",
+          "reason": "Ardmore offers exceptional suburban family infrastructure, top-tier public schools, and high walkability at a much more attainable housing price point than Encinitas.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -10087,6 +10869,7 @@
       "scores": {
         "economic_gravity": 28.2,
         "connectivity": 12.6,
+        "family_raising": 65.9,
         "civic_floor": 62.9,
         "climate_risk": 32.7,
         "streetscape": 50.3,
@@ -10173,6 +10956,14 @@
           "outcome": "WIN",
           "reason": "Bend seamlessly integrates world-class outdoor access and extensive trail networks directly into daily life, outscoring Burlingame on nature integration.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ann-arbor-mi",
+          "opponent_name": "Ann Arbor, MI",
+          "outcome": "LOSS",
+          "reason": "Ann Arbor offers superior public school networks, higher pedestrian safety, and comprehensive youth enrichment tied to a major university town.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -10200,6 +10991,7 @@
       "scores": {
         "economic_gravity": 64.3,
         "connectivity": 64.5,
+        "family_raising": 79.2,
         "civic_floor": 66.1,
         "climate_risk": 34.0,
         "streetscape": 73.2,
@@ -10288,6 +11080,14 @@
           "outcome": "WIN",
           "reason": "Ann Arbor weaves nature, parks, and the Huron River trail network directly into daily neighborhood life much more seamlessly than dense Brooklyn.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albany-ny",
+          "opponent_name": "Albany, NY",
+          "outcome": "WIN",
+          "reason": "Ann Arbor offers exceptional public schools, high pedestrian safety, numerous bookstores, and a strong family-oriented community superior to Albany.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -10315,6 +11115,7 @@
       "scores": {
         "economic_gravity": 32.5,
         "connectivity": 32.0,
+        "family_raising": 59.5,
         "civic_floor": 49.3,
         "climate_risk": 48.8,
         "streetscape": 75.1,
@@ -10401,6 +11202,14 @@
           "outcome": "WIN",
           "reason": "Burlington weaves Lake Champlain and extensive regional trail networks directly into daily urban life much more seamlessly.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bethesda-md",
+          "opponent_name": "Bethesda, MD",
+          "outcome": "LOSS",
+          "reason": "Bethesda offers exceptional public schools, high safety, great kid autonomy, and extensive family-housing infrastructure within the premier Washington D.C. suburbs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -10428,6 +11237,7 @@
       "scores": {
         "economic_gravity": 29.2,
         "connectivity": 16.2,
+        "family_raising": 38.4,
         "civic_floor": 39.6,
         "climate_risk": 40.8,
         "streetscape": 48.8,
@@ -10514,6 +11324,14 @@
           "outcome": "WIN",
           "reason": "Asheville integrates mountainous topography and natural assets directly into daily neighborhood life far more thoroughly than Arlington.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "edmonds-wa",
+          "opponent_name": "Edmonds, WA",
+          "outcome": "LOSS",
+          "reason": "Edmonds offers superior Pacific Northwest suburban family infrastructure, excellent school districts, and high safety with great pedestrian connectivity near Puget Sound.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -10541,6 +11359,7 @@
       "scores": {
         "economic_gravity": 26.3,
         "connectivity": 13.7,
+        "family_raising": 53.7,
         "civic_floor": 61.2,
         "climate_risk": 37.8,
         "streetscape": 35.5,
@@ -10627,6 +11446,14 @@
           "outcome": "WIN",
           "reason": "Bozeman integrates rugged mountain foothills and an extensive trail network directly into daily urban life with exceptional accessibility.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "alexandria-va",
+          "opponent_name": "Alexandria, VA",
+          "outcome": "LOSS",
+          "reason": "Alexandria offers exceptional public schools, highly walkable historic neighborhoods, and robust family amenities within the Washington D.C. metro area.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -10654,6 +11481,7 @@
       "scores": {
         "economic_gravity": 36.2,
         "connectivity": 27.9,
+        "family_raising": 51.0,
         "civic_floor": 52.8,
         "climate_risk": 53.6,
         "streetscape": 77.6,
@@ -10740,6 +11568,14 @@
           "outcome": "WIN",
           "reason": "Santa Barbara weaves mountains and coast directly into daily life with superior park density and connectivity compared to Austin.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-ma",
+          "opponent_name": "Arlington, MA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers superior public school systems, exceptional kid autonomy, and a classic family-oriented New England community environment compared to Santa Barbara.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -10767,6 +11603,7 @@
       "scores": {
         "economic_gravity": 76.8,
         "connectivity": 57.6,
+        "family_raising": 66.3,
         "civic_floor": 61.3,
         "climate_risk": 40.0,
         "streetscape": 79.8,
@@ -10855,6 +11692,14 @@
           "outcome": "WIN",
           "reason": "Portsmouth offers exceptional coastal access and higher park density directly integrated into daily urban life compared to Grand Rapids.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albany-ny",
+          "opponent_name": "Albany, NY",
+          "outcome": "WIN",
+          "reason": "Portsmouth offers superior pedestrian infrastructure, higher park scores, and an exceptionally safe, family-friendly coastal New England community environment.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -10882,6 +11727,7 @@
       "scores": {
         "economic_gravity": 49.3,
         "connectivity": 36.1,
+        "family_raising": 67.5,
         "civic_floor": 60.4,
         "climate_risk": 43.4,
         "streetscape": 63.2,
@@ -10970,6 +11816,14 @@
           "outcome": "WIN",
           "reason": "Saratoga Springs features exceptional access to state parks, mineral springs, and foothills seamlessly integrated into daily life compared to Annapolis's coastal density.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ashland-or",
+          "opponent_name": "Ashland, OR",
+          "outcome": "LOSS",
+          "reason": "Ashland offers exceptional walkability, outstanding park access with a 92 ParkScore, and a safe, nurturing community ideal for children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -10997,6 +11851,7 @@
       "scores": {
         "economic_gravity": 8.0,
         "connectivity": 25.3,
+        "family_raising": 65.3,
         "civic_floor": 56.8,
         "climate_risk": 44.2,
         "streetscape": 60.8,
@@ -11085,6 +11940,14 @@
           "outcome": "WIN",
           "reason": "Ithaca weaves gorges, waterfalls, and natural trail networks directly into daily neighborhood life far more intimately than Albany.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "athens-ga",
+          "opponent_name": "Athens, GA",
+          "outcome": "WIN",
+          "reason": "Ithaca offers superior park access, higher pedestrian connectivity, and an exceptional family-oriented university community ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -11112,6 +11975,7 @@
       "scores": {
         "economic_gravity": 9.8,
         "connectivity": 42.7,
+        "family_raising": 68.2,
         "civic_floor": 56.6,
         "climate_risk": 45.6,
         "streetscape": 78.2,
@@ -11200,6 +12064,14 @@
           "outcome": "WIN",
           "reason": "Northampton offers superior nature integration with more parks, a higher ParkScore, and direct access to regional rail trails and the Connecticut River valley.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ardmore-pa",
+          "opponent_name": "Ardmore, PA",
+          "outcome": "WIN",
+          "reason": "Northampton offers superior walkability, higher park density, and an exceptional independent cultural scene ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -11227,6 +12099,7 @@
       "scores": {
         "economic_gravity": 20.1,
         "connectivity": 13.2,
+        "family_raising": 49.6,
         "civic_floor": 50.2,
         "climate_risk": 30.6,
         "streetscape": 49.1,
@@ -11313,6 +12186,14 @@
           "outcome": "WIN",
           "reason": "Missoula integrates majestic mountain foothills and rivers directly into daily life, far outscoring Ardmore on nature access.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "atlanta-ga",
+          "opponent_name": "Atlanta, GA",
+          "outcome": "WIN",
+          "reason": "Missoula offers superior park access, high pedestrian safety proxy, and a family-oriented community ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -11340,6 +12221,7 @@
       "scores": {
         "economic_gravity": 11.9,
         "connectivity": 45.7,
+        "family_raising": 33.2,
         "civic_floor": 33.8,
         "climate_risk": 41.8,
         "streetscape": 75.1,
@@ -11428,6 +12310,14 @@
           "outcome": "WIN",
           "reason": "Santa Fe seamlessly weaves mountain foothills and extensive trail systems directly into daily neighborhood life, significantly outperforming Atlanta.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bloomington-in",
+          "opponent_name": "Bloomington, IN",
+          "outcome": "LOSS",
+          "reason": "Bloomington offers a more family-friendly, affordable environment with excellent parks and neighborhood community suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -11455,6 +12345,7 @@
       "scores": {
         "economic_gravity": 24.0,
         "connectivity": 20.4,
+        "family_raising": 52.3,
         "civic_floor": 57.8,
         "climate_risk": 56.8,
         "streetscape": 64.9,
@@ -11541,6 +12432,14 @@
           "outcome": "WIN",
           "reason": "San Luis Obispo weaves foothills, trails, and open space directly into daily neighborhood life much more seamlessly than Bronxville.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ardmore-pa",
+          "opponent_name": "Ardmore, PA",
+          "outcome": "LOSS",
+          "reason": "Ardmore offers exceptional suburban family infrastructure, renowned public schools, and more attainable family housing than San Luis Obispo.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -11568,6 +12467,7 @@
       "scores": {
         "economic_gravity": 24.7,
         "connectivity": 32.6,
+        "family_raising": 54.6,
         "civic_floor": 48.6,
         "climate_risk": 38.9,
         "streetscape": 44.9,
@@ -11654,6 +12554,14 @@
           "outcome": "WIN",
           "reason": "Bellingham integrates coastal waters, mountain foothills, and extensive trail networks directly into daily urban life far better than Alexandria.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "fort-worth-tx",
+          "opponent_name": "Fort Worth, TX",
+          "outcome": "WIN",
+          "reason": "Bellingham offers superior pedestrian infrastructure, exceptional park access with a high ParkScore of 90, and a safer, more walkable family environment.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -11681,6 +12589,7 @@
       "scores": {
         "economic_gravity": 100.0,
         "connectivity": 99.9,
+        "family_raising": 27.4,
         "civic_floor": 45.3,
         "climate_risk": 24.1,
         "streetscape": 84.2,
@@ -11772,6 +12681,14 @@
           "outcome": "WIN",
           "reason": "Manhattan offers exceptional integration of waterfront esplanades and world-class parks like Central Park directly into daily pedestrian life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "burlington-vt",
+          "opponent_name": "Burlington, VT",
+          "outcome": "LOSS",
+          "reason": "Burlington offers far better family-sized housing practicality, safer streetscapes, and greater kid autonomy for outdoor play compared to Manhattan.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -11799,6 +12716,7 @@
       "scores": {
         "economic_gravity": 99.4,
         "connectivity": 99.9,
+        "family_raising": 33.9,
         "civic_floor": 44.9,
         "climate_risk": 27.7,
         "streetscape": 80.0,
@@ -11890,6 +12808,14 @@
           "outcome": "LOSS",
           "reason": "Ann Arbor weaves nature, parks, and the Huron River trail network directly into daily neighborhood life much more seamlessly than dense Brooklyn.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "burlington-vt",
+          "opponent_name": "Burlington, VT",
+          "outcome": "LOSS",
+          "reason": "Burlington offers safer streets, greater kid autonomy, easier access to nature, and more practical family housing than Brooklyn.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -11917,6 +12843,7 @@
       "scores": {
         "economic_gravity": 98.6,
         "connectivity": 99.7,
+        "family_raising": 41.3,
         "civic_floor": 47.6,
         "climate_risk": 29.9,
         "streetscape": 66.3,
@@ -12008,6 +12935,14 @@
           "outcome": "LOSS",
           "reason": "Charlottesville integrates foothills, rivers, and the Rivanna Trail directly into daily neighborhood life much closer than dense urban Queens.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bethesda-md",
+          "opponent_name": "Bethesda, MD",
+          "outcome": "LOSS",
+          "reason": "Bethesda offers superior public schools, exceptional pedestrian safety, ample family housing with yards, and a tight-knit family-oriented suburban community.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -12035,6 +12970,7 @@
       "scores": {
         "economic_gravity": 99.6,
         "connectivity": 89.0,
+        "family_raising": 35.2,
         "civic_floor": 44.6,
         "climate_risk": 59.6,
         "streetscape": 86.5,
@@ -12125,6 +13061,14 @@
           "outcome": "WIN",
           "reason": "San Francisco integrates coastline, bay views, and major parks directly into urban neighborhood life far better than Birmingham.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "alexandria-va",
+          "opponent_name": "Alexandria, VA",
+          "outcome": "LOSS",
+          "reason": "Alexandria offers more family-sized housing practicality, excellent schools, and high walkability relative to San Francisco's extreme housing costs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -12152,6 +13096,7 @@
       "scores": {
         "economic_gravity": 86.4,
         "connectivity": 86.8,
+        "family_raising": 44.2,
         "civic_floor": 44.9,
         "climate_risk": 30.9,
         "streetscape": 88.0,
@@ -12240,6 +13185,14 @@
           "outcome": "LOSS",
           "reason": "Asheville's mountain topography and French Broad River corridor integrate nature much more directly into daily life than Boston.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bend-or",
+          "opponent_name": "Bend, OR",
+          "outcome": "LOSS",
+          "reason": "Bend offers an exceptionally child-friendly environment with a high ParkScore, great outdoor access, and ample space for family housing.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -12267,6 +13220,7 @@
       "scores": {
         "economic_gravity": 88.3,
         "connectivity": 98.7,
+        "family_raising": 28.8,
         "civic_floor": 32.3,
         "climate_risk": 25.7,
         "streetscape": 75.9,
@@ -12356,6 +13310,14 @@
           "outcome": "LOSS",
           "reason": "Anchorage integrates vast wilderness, coastal trails, and mountain foothills directly into everyday urban life far more intensely than Chicago.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-va",
+          "opponent_name": "Arlington, VA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers exceptional public schools, high safety, outstanding walkability, and a top-tier ParkScore, making it ideal for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -12383,6 +13345,7 @@
       "scores": {
         "economic_gravity": 81.6,
         "connectivity": 93.9,
+        "family_raising": 40.6,
         "civic_floor": 37.5,
         "climate_risk": 22.7,
         "streetscape": 79.9,
@@ -12473,6 +13436,14 @@
           "outcome": "WIN",
           "reason": "Washington, DC features an exceptional ParkScore of 96 and extensive urban park integration, woven directly into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ann-arbor-mi",
+          "opponent_name": "Ann Arbor, MI",
+          "outcome": "LOSS",
+          "reason": "Ann Arbor offers exceptional public schools, highly walkable and safe neighborhoods with great youth autonomy, and abundant family-sized housing compared to Washington, DC.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -12500,6 +13471,7 @@
       "scores": {
         "economic_gravity": 88.4,
         "connectivity": 81.6,
+        "family_raising": 52.7,
         "civic_floor": 44.2,
         "climate_risk": 33.1,
         "streetscape": 65.0,
@@ -12588,6 +13560,14 @@
           "outcome": "WIN",
           "reason": "Seattle integrates rugged coastlines, lakes, and mountain views directly into daily urban life far more extensively than Bethesda.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "buffalo-ny",
+          "opponent_name": "Buffalo, NY",
+          "outcome": "WIN",
+          "reason": "Seattle offers superior pedestrian infrastructure, higher ParkScore, exceptional youth enrichment, and a family-oriented community despite the high cost of housing.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -12615,6 +13595,7 @@
       "scores": {
         "economic_gravity": 74.8,
         "connectivity": 88.5,
+        "family_raising": 14.9,
         "civic_floor": 22.1,
         "climate_risk": 19.0,
         "streetscape": 80.1,
@@ -12703,6 +13684,14 @@
           "outcome": "LOSS",
           "reason": "Encinitas integrates coastlines, bluffs, and beach access directly into daily life, outscoring Philadelphia on proximity to nature.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bozeman-mt",
+          "opponent_name": "Bozeman, MT",
+          "outcome": "LOSS",
+          "reason": "Bozeman offers exceptional park access, high physical safety, and family-oriented amenities that create an ideal environment for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -12710,8 +13699,8 @@
         "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Philadelphia_skyline_20240528_%28cropped_2-1%29.jpg/330px-Philadelphia_skyline_20240528_%28cropped_2-1%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 4220,
         "height": 2110,
-        "caption": "Philadelphia Skyline from ​Schuylkill River",
-        "attribution": "颐园居",
+        "caption": "Philadelphia Skyline from \u200bSchuylkill River",
+        "attribution": "\u9890\u56ed\u5c45",
         "license": "CC BY-SA 4.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Philadelphia_skyline_20240528_(cropped_2-1).jpg"
       }
@@ -12730,6 +13719,7 @@
       "scores": {
         "economic_gravity": 92.5,
         "connectivity": 91.1,
+        "family_raising": 15.9,
         "civic_floor": 23.2,
         "climate_risk": 37.9,
         "streetscape": 28.1,
@@ -12819,6 +13809,14 @@
           "outcome": "LOSS",
           "reason": "Ardmore features dense neighborhood parks and walkable creek trails woven directly into daily suburban life compared to Los Angeles.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "berkeley-ca",
+          "opponent_name": "Berkeley, CA",
+          "outcome": "LOSS",
+          "reason": "Berkeley offers superior pedestrian safety, higher ParkScores, and a more compact, kid-autonomous environment than Los Angeles.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -12846,6 +13844,7 @@
       "scores": {
         "economic_gravity": 73.3,
         "connectivity": 73.7,
+        "family_raising": 42.5,
         "civic_floor": 45.9,
         "climate_risk": 57.7,
         "streetscape": 34.8,
@@ -12934,6 +13933,14 @@
           "outcome": "WIN",
           "reason": "San Diego successfully weaves coastlines, canyons, and extensive trail networks directly into daily urban life with a superior ParkScore and pedestrian infrastructure.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "chicago-il",
+          "opponent_name": "Chicago, IL",
+          "outcome": "WIN",
+          "reason": "San Diego offers superior everyday outdoor living, strong neighborhood safety, and abundant parks ideal for raising children, despite higher housing costs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -12961,6 +13968,7 @@
       "scores": {
         "economic_gravity": 82.5,
         "connectivity": 88.1,
+        "family_raising": 19.4,
         "civic_floor": 30.4,
         "climate_risk": 33.3,
         "streetscape": 25.2,
@@ -13050,6 +14058,14 @@
           "outcome": "LOSS",
           "reason": "Bronxville offers superior daily integration with regional nature access via the Bronx River Pathway compared to Miami's highly urbanized core.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "brookline-ma",
+          "opponent_name": "Brookline, MA",
+          "outcome": "LOSS",
+          "reason": "Brookline offers exceptional public schools, high pedestrian safety, and numerous parks, making it far superior for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -13077,6 +14093,7 @@
       "scores": {
         "economic_gravity": 81.9,
         "connectivity": 94.4,
+        "family_raising": 16.3,
         "civic_floor": 21.7,
         "climate_risk": 27.9,
         "streetscape": 22.9,
@@ -13165,6 +14182,14 @@
           "outcome": "LOSS",
           "reason": "Chapel Hill features superior pedestrian connectivity and park access woven into daily life compared to Atlanta's fragmented nature integration.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "cambridge-ma",
+          "opponent_name": "Cambridge, MA",
+          "outcome": "LOSS",
+          "reason": "Cambridge offers superior public education, higher pedestrian safety, and exceptional child autonomy compared to Atlanta.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -13192,6 +14217,7 @@
       "scores": {
         "economic_gravity": 98.8,
         "connectivity": 86.9,
+        "family_raising": 19.8,
         "civic_floor": 20.5,
         "climate_risk": 48.4,
         "streetscape": 54.5,
@@ -13282,6 +14308,14 @@
           "outcome": "WIN",
           "reason": "Oakland seamlessly integrates regional shorelines, regional parks, and the Oakland Hills directly into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "baltimore-md",
+          "opponent_name": "Baltimore, MD",
+          "outcome": "WIN",
+          "reason": "Oakland offers significantly better overall safety, park quality, and family-oriented educational and community infrastructure compared to Baltimore.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -13309,6 +14343,7 @@
       "scores": {
         "economic_gravity": 93.9,
         "connectivity": 81.6,
+        "family_raising": 37.7,
         "civic_floor": 44.3,
         "climate_risk": 47.9,
         "streetscape": 16.6,
@@ -13399,6 +14434,14 @@
           "outcome": "LOSS",
           "reason": "Asheville integrates mountains and natural features directly into daily life with an exceptional ParkScore of 86 and abundant surrounding green space.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ardmore-pa",
+          "opponent_name": "Ardmore, PA",
+          "outcome": "LOSS",
+          "reason": "Ardmore offers superior pedestrian scale, historic family-oriented communities, excellent schools, and manageable housing costs compared to San Jose.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -13426,6 +14469,7 @@
       "scores": {
         "economic_gravity": 90.5,
         "connectivity": 89.3,
+        "family_raising": 18.2,
         "civic_floor": 19.2,
         "climate_risk": 26.4,
         "streetscape": 15.3,
@@ -13515,6 +14559,14 @@
           "outcome": "LOSS",
           "reason": "Albany offers better park accessibility with a ParkScore of 76 and more parks within 2km compared to Dallas.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bellevue-wa",
+          "opponent_name": "Bellevue, WA",
+          "outcome": "LOSS",
+          "reason": "Bellevue offers exceptional public schools, high safety, outstanding park access, and a family-oriented suburban environment superior to central Dallas.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -13542,6 +14594,7 @@
       "scores": {
         "economic_gravity": 84.7,
         "connectivity": 85.0,
+        "family_raising": 10.8,
         "civic_floor": 14.0,
         "climate_risk": 20.3,
         "streetscape": 16.0,
@@ -13631,6 +14684,14 @@
           "outcome": "LOSS",
           "reason": "Arlington integrates the Minuteman Bikeway and Spy Pond directly into daily neighborhood life, far outperforming Houston's car-centric nature access.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "cincinnati-oh",
+          "opponent_name": "Cincinnati, OH",
+          "outcome": "LOSS",
+          "reason": "Cincinnati offers superior pedestrian infrastructure, higher ParkScore, and better neighborhood walkability for kids compared to Houston's car-dependent sprawl.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -13658,6 +14719,7 @@
       "scores": {
         "economic_gravity": 78.5,
         "connectivity": 80.8,
+        "family_raising": 14.2,
         "civic_floor": 17.2,
         "climate_risk": 27.0,
         "streetscape": 15.1,
@@ -13747,6 +14809,14 @@
           "outcome": "LOSS",
           "reason": "Albany integrates nature more seamlessly into daily urban life with a superior ParkScore and walkable riverfront access compared to sprawling Phoenix.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "boise-id",
+          "opponent_name": "Boise, ID",
+          "outcome": "LOSS",
+          "reason": "Boise offers a much higher ParkScore, better pedestrian connectivity, and a safer environment conducive to kids walking or biking.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -13754,7 +14824,7 @@
         "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Downtown_Phoenix_Aerial_Looking_Northeast.jpg/330px-Downtown_Phoenix_Aerial_Looking_Northeast.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 3300,
         "height": 2550,
-        "caption": "Skyline view of Phoenix — looking northeast from a helicopter, from above the 4th Avenue Jail. Foreground is the Central City Village and...",
+        "caption": "Skyline view of Phoenix \u2014 looking northeast from a helicopter, from above the 4th Avenue Jail. Foreground is the Central City Village and...",
         "attribution": "DPPed",
         "license": "CC BY-SA 3.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Phoenix_Aerial_Looking_Northeast.jpg"
@@ -13774,6 +14844,7 @@
       "scores": {
         "economic_gravity": 75.7,
         "connectivity": 72.6,
+        "family_raising": 8.0,
         "civic_floor": 11.4,
         "climate_risk": 23.5,
         "streetscape": 26.3,
@@ -13862,6 +14933,14 @@
           "outcome": "LOSS",
           "reason": "Alexandria offers superior neighborhood nature integration via the Mount Vernon Trail and Potomac River waterfront access directly within daily urban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "baltimore-md",
+          "opponent_name": "Baltimore, MD",
+          "outcome": "LOSS",
+          "reason": "Baltimore offers superior pedestrian infrastructure, higher park density, and better family-oriented amenities compared to Detroit.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -13869,7 +14948,7 @@
         "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Detroit_Skyline_from_Windsor_2025-09-01.jpg/330px-Detroit_Skyline_from_Windsor_2025-09-01.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 4773,
         "height": 2787,
-        "caption": "The Detroit skyline as it appeared from Windsor, Ontario on a sunny Labor Day 2025, known as the “Motor City,” Detroit sits on the Detroi...",
+        "caption": "The Detroit skyline as it appeared from Windsor, Ontario on a sunny Labor Day 2025, known as the \u201cMotor City,\u201d Detroit sits on the Detroi...",
         "attribution": "TheWxResearcher",
         "license": "CC0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Detroit_Skyline_from_Windsor_2025-09-01.jpg"
@@ -13889,6 +14968,7 @@
       "scores": {
         "economic_gravity": 44.5,
         "connectivity": 67.4,
+        "family_raising": 12.5,
         "civic_floor": 16.3,
         "climate_risk": 33.8,
         "streetscape": 77.6,
@@ -13977,6 +15057,14 @@
           "outcome": "LOSS",
           "reason": "Arlington integrates the Minuteman Bikeway and Mystic River directly into daily life, outperforming New Orleans in accessible nature.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bellingham-wa",
+          "opponent_name": "Bellingham, WA",
+          "outcome": "LOSS",
+          "reason": "Bellingham offers superior safety, exceptional park access with a ParkScore of 90, and a family-friendly environment compared to New Orleans.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -14004,6 +15092,7 @@
       "scores": {
         "economic_gravity": 46.4,
         "connectivity": 67.9,
+        "family_raising": 39.7,
         "civic_floor": 46.6,
         "climate_risk": 60.8,
         "streetscape": 48.7,
@@ -14092,6 +15181,14 @@
           "outcome": "WIN",
           "reason": "Honolulu seamlessly integrates majestic mountain ridges and ocean coastlines directly into daily urban life, far surpassing Ferndale's flat Midwestern parkland setting.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albuquerque-nm",
+          "opponent_name": "Albuquerque, NM",
+          "outcome": "WIN",
+          "reason": "Honolulu offers superior everyday safety, better pedestrian walkability metrics, and higher ParkScores, despite its very high housing costs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -14119,6 +15216,7 @@
       "scores": {
         "economic_gravity": 99.7,
         "connectivity": 97.0,
+        "family_raising": 30.5,
         "civic_floor": 35.5,
         "climate_risk": 22.5,
         "streetscape": 58.6,
@@ -14210,6 +15308,14 @@
           "outcome": "LOSS",
           "reason": "Anchorage integrates vast wilderness, coastal trails, and mountain foothills directly into daily urban life with a top-tier ParkScore.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "atlanta-ga",
+          "opponent_name": "Atlanta, GA",
+          "outcome": "WIN",
+          "reason": "Jersey City offers superior pedestrian infrastructure, compact urban child autonomy, and closer proximity to world-class regional amenities compared to Atlanta.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -14237,6 +15343,7 @@
       "scores": {
         "economic_gravity": 69.8,
         "connectivity": 78.2,
+        "family_raising": 94.7,
         "civic_floor": 86.4,
         "climate_risk": 27.9,
         "streetscape": 79.6,
@@ -14325,6 +15432,14 @@
           "outcome": "WIN",
           "reason": "Princeton offers superior park access and integration with nature, demonstrated by a higher ParkScore of 86 and extensive local trails.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "anchorage-ak",
+          "opponent_name": "Anchorage, AK",
+          "outcome": "WIN",
+          "reason": "Princeton offers exceptional public schools, high kid autonomy, pedestrian-friendly streetscapes, and a strong family-oriented community that far surpasses Anchorage for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -14352,6 +15467,7 @@
       "scores": {
         "economic_gravity": 96.5,
         "connectivity": 86.4,
+        "family_raising": 84.6,
         "civic_floor": 81.7,
         "climate_risk": 28.3,
         "streetscape": 66.2,
@@ -14442,6 +15558,14 @@
           "outcome": "LOSS",
           "reason": "Durham has better integration of natural amenities like the American Tobacco Trail within daily urban life compared to dense suburban Westfield.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "anchorage-ak",
+          "opponent_name": "Anchorage, AK",
+          "outcome": "WIN",
+          "reason": "Westfield offers exceptional school quality, high pedestrian safety, and a family-centric community characteristic of top-tier New York rail suburbs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -14469,6 +15593,7 @@
       "scores": {
         "economic_gravity": 95.1,
         "connectivity": 85.9,
+        "family_raising": 61.4,
         "civic_floor": 53.4,
         "climate_risk": 29.2,
         "streetscape": 60.3,
@@ -14559,6 +15684,14 @@
           "outcome": "LOSS",
           "reason": "Ashland integrates foothills and trails directly into daily life with a top-tier ParkScore of 92, far surpassing Morristown.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "anchorage-ak",
+          "opponent_name": "Anchorage, AK",
+          "outcome": "WIN",
+          "reason": "Morristown offers exceptional New Jersey school systems, high walkability, safety, and suburban family infrastructure within the NYC metro area.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -14586,6 +15719,7 @@
       "scores": {
         "economic_gravity": 97.8,
         "connectivity": 87.3,
+        "family_raising": 66.5,
         "civic_floor": 52.9,
         "climate_risk": 27.2,
         "streetscape": 71.2,
@@ -14677,6 +15811,14 @@
           "outcome": "WIN",
           "reason": "South Orange integrates local parks and natural reservations directly into daily walkable suburban life better than coastal Charleston.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ann-arbor-mi",
+          "opponent_name": "Ann Arbor, MI",
+          "outcome": "LOSS",
+          "reason": "Ann Arbor offers exceptional kid autonomy, outstanding public schools, and a ParkScore of 90, combining high walkability with family-friendly housing.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -14704,6 +15846,7 @@
       "scores": {
         "economic_gravity": 97.2,
         "connectivity": 87.2,
+        "family_raising": 95.1,
         "civic_floor": 83.9,
         "climate_risk": 27.1,
         "streetscape": 62.5,
@@ -14795,6 +15938,14 @@
           "outcome": "LOSS",
           "reason": "Ann Arbor integrates extensive park systems, river corridors, and trails directly into daily urban life much better than Millburn.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "austin-tx",
+          "opponent_name": "Austin, TX",
+          "outcome": "WIN",
+          "reason": "Millburn offers exceptional public schools, high pedestrian safety and walkability, and a family-oriented suburban community matching elite calibration anchors.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -14822,6 +15973,7 @@
       "scores": {
         "economic_gravity": 96.5,
         "connectivity": 89.1,
+        "family_raising": 90.3,
         "civic_floor": 87.6,
         "climate_risk": 33.9,
         "streetscape": 56.1,
@@ -14913,6 +16065,14 @@
           "outcome": "WIN",
           "reason": "Scarsdale offers superior park accessibility with a higher ParkScore of 78, integrating natural spaces more effectively into suburban daily life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "burlingame-ca",
+          "opponent_name": "Burlingame, CA",
+          "outcome": "WIN",
+          "reason": "Scarsdale offers nationally renowned public schools, exceptional family-oriented community infrastructure, and high pedestrian safety tailored for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -14940,6 +16100,7 @@
       "scores": {
         "economic_gravity": 97.8,
         "connectivity": 88.8,
+        "family_raising": 76.6,
         "civic_floor": 75.9,
         "climate_risk": 27.7,
         "streetscape": 61.2,
@@ -15031,6 +16192,14 @@
           "outcome": "LOSS",
           "reason": "Brookline offers superior urban nature integration with 60 parks within 2km and a high ParkScore of 88 compared to Pelham's 14 parks.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "highland-park-il",
+          "opponent_name": "Highland Park, IL",
+          "outcome": "LOSS",
+          "reason": "Highland Park offers superior park access, a higher ParkScore, and greater housing affordability for family-sized homes compared to Pelham.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -15058,6 +16227,7 @@
       "scores": {
         "economic_gravity": 94.0,
         "connectivity": 89.4,
+        "family_raising": 47.5,
         "civic_floor": 49.6,
         "climate_risk": 48.9,
         "streetscape": 33.2,
@@ -15148,6 +16318,14 @@
           "outcome": "LOSS",
           "reason": "Boise integrates the foothills and the extensive Boise River Greenbelt directly into daily urban life far better than Stamford.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "columbus-oh",
+          "opponent_name": "Columbus, OH",
+          "outcome": "WIN",
+          "reason": "Stamford offers superior safety, higher park scores, and access to excellent suburban schools within the New York metro area.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -15175,6 +16353,7 @@
       "scores": {
         "economic_gravity": 95.0,
         "connectivity": 88.8,
+        "family_raising": 85.7,
         "civic_floor": 86.7,
         "climate_risk": 49.2,
         "streetscape": 62.9,
@@ -15266,6 +16445,14 @@
           "outcome": "LOSS",
           "reason": "Brooklyn integrates extensive waterfronts, greenways, and world-class parks like Prospect Park directly into dense 10-minute urban neighborhoods better than Greenwich.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "boston-ma",
+          "opponent_name": "Boston, MA",
+          "outcome": "WIN",
+          "reason": "Greenwich offers exceptional public schools, high family safety, spacious housing with yards, and excellent youth enrichment tailored for raising kids.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -15293,6 +16480,7 @@
       "scores": {
         "economic_gravity": 90.7,
         "connectivity": 70.5,
+        "family_raising": 82.7,
         "civic_floor": 73.8,
         "climate_risk": 52.7,
         "streetscape": 45.6,
@@ -15382,6 +16570,14 @@
           "outcome": "WIN",
           "reason": "Fairfield offers superior coastal access and significantly higher park density integrated into daily suburban life compared to Charlotte.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "boise-id",
+          "opponent_name": "Boise, ID",
+          "outcome": "WIN",
+          "reason": "Fairfield offers exceptional public schools, high safety, and coastal New England suburbia ideally suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -15409,6 +16605,7 @@
       "scores": {
         "economic_gravity": 84.8,
         "connectivity": 67.4,
+        "family_raising": 97.2,
         "civic_floor": 93.1,
         "climate_risk": 30.2,
         "streetscape": 70.9,
@@ -15497,6 +16694,14 @@
           "outcome": "LOSS",
           "reason": "Anchorage features exceptional ParkScore and direct integration of vast wilderness, foothills, and coastal trails into daily life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "charleston-sc",
+          "opponent_name": "Charleston, SC",
+          "outcome": "WIN",
+          "reason": "Lexington offers exceptional public schools, high safety, and strong child autonomy, matching top-tier family-raising calibration anchors.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -15524,6 +16729,7 @@
       "scores": {
         "economic_gravity": 84.4,
         "connectivity": 73.6,
+        "family_raising": 96.6,
         "civic_floor": 90.8,
         "climate_risk": 31.1,
         "streetscape": 66.6,
@@ -15613,6 +16819,14 @@
           "outcome": "LOSS",
           "reason": "Bellingham integrates coastal waters, forests, and trail systems directly into daily neighborhood life much better than Wellesley.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "austin-tx",
+          "opponent_name": "Austin, TX",
+          "outcome": "WIN",
+          "reason": "Wellesley offers exceptional public schools, high safety, abundant parks, and traditional New England kid autonomy, aligning closely with top calibration anchors.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -15620,7 +16834,7 @@
         "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Wellesley_Townhall.jpg/330px-Wellesley_Townhall.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 5041,
         "height": 3648,
-        "caption": "Front façade of Wellesley Town Hall, photographed from an elevated drone position on September 11, 2026.",
+        "caption": "Front fa\u00e7ade of Wellesley Town Hall, photographed from an elevated drone position on September 11, 2026.",
         "attribution": "Trevorwelsh",
         "license": "CC BY-SA 4.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Wellesley_Townhall.jpg"
@@ -15640,6 +16854,7 @@
       "scores": {
         "economic_gravity": 85.6,
         "connectivity": 72.7,
+        "family_raising": 87.1,
         "civic_floor": 75.6,
         "climate_risk": 30.6,
         "streetscape": 69.6,
@@ -15728,6 +16943,14 @@
           "outcome": "LOSS",
           "reason": "Asheville integrates mountainous topography and natural assets directly into daily neighborhood life far more thoroughly than Arlington.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ann-arbor-mi",
+          "opponent_name": "Ann Arbor, MI",
+          "outcome": "WIN",
+          "reason": "Arlington offers exceptional public schools, high pedestrian safety, and close proximity to Boston's enrichment opportunities, making it ideal for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -15755,6 +16978,7 @@
       "scores": {
         "economic_gravity": 85.3,
         "connectivity": 74.0,
+        "family_raising": 52.1,
         "civic_floor": 46.0,
         "climate_risk": 35.0,
         "streetscape": 81.4,
@@ -15843,6 +17067,14 @@
           "outcome": "WIN",
           "reason": "Salem integrates coastal access, harbor walks, and parks directly into daily neighborhood life better than Ardmore's suburban setting.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bozeman-mt",
+          "opponent_name": "Bozeman, MT",
+          "outcome": "WIN",
+          "reason": "Salem offers superior pedestrian infrastructure, historic kid autonomy, and the educational and cultural depth of the Greater Boston metro area.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -15870,6 +17102,7 @@
       "scores": {
         "economic_gravity": 83.5,
         "connectivity": 70.7,
+        "family_raising": 99.0,
         "civic_floor": 93.4,
         "climate_risk": 29.9,
         "streetscape": 74.1,
@@ -15958,6 +17191,14 @@
           "outcome": "WIN",
           "reason": "Concord offers superior nature integration with a higher ParkScore of 92 and more accessible parks within 2km for daily life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "atlanta-ga",
+          "opponent_name": "Atlanta, GA",
+          "outcome": "WIN",
+          "reason": "Concord offers exceptional public schools, high pedestrian safety, abundant parks, and a quintessential New England family-oriented community ideal for raising kids.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -15985,6 +17226,7 @@
       "scores": {
         "economic_gravity": 73.5,
         "connectivity": 78.6,
+        "family_raising": 73.8,
         "civic_floor": 71.9,
         "climate_risk": 21.3,
         "streetscape": 74.2,
@@ -16073,6 +17315,14 @@
           "outcome": "LOSS",
           "reason": "Ashland integrates foothills and mountain trails directly into daily life with exceptional park access, unlike Bryn Mawr's suburban setting.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "cincinnati-oh",
+          "opponent_name": "Cincinnati, OH",
+          "outcome": "WIN",
+          "reason": "Bryn Mawr offers top-tier suburban public schools, exceptional pedestrian infrastructure, and a family-oriented community ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -16100,6 +17350,7 @@
       "scores": {
         "economic_gravity": 72.7,
         "connectivity": 77.4,
+        "family_raising": 84.5,
         "civic_floor": 77.8,
         "climate_risk": 22.7,
         "streetscape": 61.6,
@@ -16188,6 +17439,14 @@
           "outcome": "LOSS",
           "reason": "Asheville integrates mountainous topography, riverways, and an exceptional ParkScore of 86 directly into daily life, outperforming Wayne's suburban park access.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "asheville-nc",
+          "opponent_name": "Asheville, NC",
+          "outcome": "WIN",
+          "reason": "Wayne offers exceptional family-oriented suburban infrastructure, premier public schools in the Philadelphia metro area, and safe, walkable neighborhoods for children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -16215,6 +17474,7 @@
       "scores": {
         "economic_gravity": 73.8,
         "connectivity": 82.0,
+        "family_raising": 82.8,
         "civic_floor": 76.3,
         "climate_risk": 21.8,
         "streetscape": 69.9,
@@ -16303,6 +17563,14 @@
           "outcome": "LOSS",
           "reason": "Denver integrates foothills, river trails, and an extensive park system directly into its urban fabric far better than Haddonfield.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-va",
+          "opponent_name": "Arlington, VA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers exceptional public schools, high pedestrian connectivity, top-tier park scores, and immense kid autonomy near Washington, D.C.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -16330,6 +17598,7 @@
       "scores": {
         "economic_gravity": 80.6,
         "connectivity": 87.8,
+        "family_raising": 80.8,
         "civic_floor": 70.8,
         "climate_risk": 47.0,
         "streetscape": 46.1,
@@ -16420,6 +17689,14 @@
           "outcome": "LOSS",
           "reason": "Arlington has a slightly higher ParkScore (92 vs 80) and more parks within 2km, integrating green space tightly into daily life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albuquerque-nm",
+          "opponent_name": "Albuquerque, NM",
+          "outcome": "WIN",
+          "reason": "Falls Church offers exceptional public schools, high pedestrian safety, and a family-oriented suburban community near Washington D.C.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -16447,6 +17724,7 @@
       "scores": {
         "economic_gravity": 80.8,
         "connectivity": 89.0,
+        "family_raising": 56.2,
         "civic_floor": 50.1,
         "climate_risk": 25.5,
         "streetscape": 40.9,
@@ -16537,6 +17815,14 @@
           "outcome": "LOSS",
           "reason": "Bozeman integrates dramatic mountain foothills and trail systems directly into daily neighborhood life, far exceeding Silver Spring's urban park access.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "alexandria-va",
+          "opponent_name": "Alexandria, VA",
+          "outcome": "LOSS",
+          "reason": "Alexandria offers superior pedestrian infrastructure, higher park scores, and exceptional educational enrichment options within a historic family-friendly setting.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -16564,6 +17850,7 @@
       "scores": {
         "economic_gravity": 66.1,
         "connectivity": 50.1,
+        "family_raising": 49.4,
         "civic_floor": 43.2,
         "climate_risk": 36.5,
         "streetscape": 78.6,
@@ -16653,6 +17940,14 @@
           "outcome": "WIN",
           "reason": "Annapolis weaves the Chesapeake Bay's tidal rivers and waterfront access directly into daily neighborhood life better than Bethesda's urbanized setting.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "baltimore-md",
+          "opponent_name": "Baltimore, MD",
+          "outcome": "WIN",
+          "reason": "Annapolis offers a safer, more cohesive suburban-coastal environment with superior park access and family housing practicality compared to Baltimore.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -16680,6 +17975,7 @@
       "scores": {
         "economic_gravity": 85.4,
         "connectivity": 85.1,
+        "family_raising": 95.8,
         "civic_floor": 91.0,
         "climate_risk": 24.3,
         "streetscape": 63.8,
@@ -16769,6 +18065,14 @@
           "outcome": "LOSS",
           "reason": "Bozeman integrates dramatic mountain foothills and extensive trail systems directly into daily neighborhood life far better than suburban Winnetka.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "charlottesville-va",
+          "opponent_name": "Charlottesville, VA",
+          "outcome": "WIN",
+          "reason": "Winnetka offers exceptional public schools, high safety, excellent youth amenities, and a strong family-oriented community that outperforms Charlottesville for raising kids.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -16796,6 +18100,7 @@
       "scores": {
         "economic_gravity": 86.0,
         "connectivity": 90.2,
+        "family_raising": 92.3,
         "civic_floor": 84.1,
         "climate_risk": 24.4,
         "streetscape": 69.6,
@@ -16885,6 +18190,14 @@
           "outcome": "LOSS",
           "reason": "Albuquerque weaves the Sandia foothills and Rio Grande valley directly into daily neighborhood life, far outperforming Wilmette's flat suburban park system.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "boulder-co",
+          "opponent_name": "Boulder, CO",
+          "outcome": "WIN",
+          "reason": "Wilmette offers exceptional North Shore public schools, high safety, walkable neighborhoods, and strong family infrastructure tailored specifically for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -16892,7 +18205,7 @@
         "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Bahai_House_of_Worship_Wilmette_September_2026_008.jpg/330px-Bahai_House_of_Worship_Wilmette_September_2026_008.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 5120,
         "height": 3200,
-        "caption": "Aerial view of Baháʼí House of Worship , Wilmette , Illinois .",
+        "caption": "Aerial view of Bah\u00e1\u02bc\u00ed House of Worship , Wilmette , Illinois .",
         "attribution": "King of Hearts",
         "license": "CC BY-SA 4.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Bahai_House_of_Worship_Wilmette_September_2026_008.jpg"
@@ -16912,6 +18225,7 @@
       "scores": {
         "economic_gravity": 84.1,
         "connectivity": 84.9,
+        "family_raising": 88.6,
         "civic_floor": 80.6,
         "climate_risk": 25.0,
         "streetscape": 56.6,
@@ -17001,6 +18315,14 @@
           "outcome": "WIN",
           "reason": "Highland Park boasts superior park access and a higher ParkScore, successfully integrating natural ravines and Lake Michigan beaches directly into daily suburban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "alexandria-va",
+          "opponent_name": "Alexandria, VA",
+          "outcome": "WIN",
+          "reason": "Highland Park offers exceptional suburban schools, safety, and a family-oriented community ideally suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -17028,6 +18350,7 @@
       "scores": {
         "economic_gravity": 61.0,
         "connectivity": 66.2,
+        "family_raising": 53.6,
         "civic_floor": 52.1,
         "climate_risk": 43.3,
         "streetscape": 61.2,
@@ -17116,6 +18439,14 @@
           "outcome": "LOSS",
           "reason": "Ann Arbor weaves nature into daily life exceptionally well with superior ParkScore, numerous parks, and extensive trail systems integrated into neighborhoods.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "durham-nc",
+          "opponent_name": "Durham, NC",
+          "outcome": "WIN",
+          "reason": "Lakewood offers superior walkability, higher ParkScore, denser traditional neighborhood grid, and better everyday kid autonomy than Durham.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -17143,6 +18474,7 @@
       "scores": {
         "economic_gravity": 74.3,
         "connectivity": 70.8,
+        "family_raising": 63.0,
         "civic_floor": 57.5,
         "climate_risk": 22.2,
         "streetscape": 37.7,
@@ -17231,6 +18563,14 @@
           "outcome": "LOSS",
           "reason": "Bellingham offers exceptional marine and mountain nature integration directly accessible within daily neighborhood life, highlighted by a high ParkScore of 90.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bellingham-wa",
+          "opponent_name": "Bellingham, WA",
+          "outcome": "WIN",
+          "reason": "St. Louis Park offers exceptional family infrastructure, highly-rated schools, extensive parks, and greater housing affordability within the Minneapolis metro.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -17258,6 +18598,7 @@
       "scores": {
         "economic_gravity": 75.7,
         "connectivity": 61.8,
+        "family_raising": 42.4,
         "civic_floor": 43.7,
         "climate_risk": 23.7,
         "streetscape": 47.3,
@@ -17346,6 +18687,14 @@
           "outcome": "LOSS",
           "reason": "Albany integrates the Hudson River waterfront, nearby foothills, and a higher ParkScore directly into urban daily life better than Ferndale.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "annapolis-md",
+          "opponent_name": "Annapolis, MD",
+          "outcome": "LOSS",
+          "reason": "Annapolis offers superior parks, higher ParkScore, and excellent family infrastructure, making it a wonderful environment for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -17373,6 +18722,7 @@
       "scores": {
         "economic_gravity": 90.1,
         "connectivity": 86.8,
+        "family_raising": 53.7,
         "civic_floor": 51.5,
         "climate_risk": 37.3,
         "streetscape": 68.6,
@@ -17461,6 +18811,14 @@
           "outcome": "WIN",
           "reason": "Santa Monica weaves coastal access and beach trails directly into daily urban life, outperforming Chicago's lakefront integration.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "fort-lauderdale-fl",
+          "opponent_name": "Fort Lauderdale, FL",
+          "outcome": "WIN",
+          "reason": "Santa Monica offers superior pedestrian safety, higher ParkScores, excellent school access, and greater child autonomy than Fort Lauderdale.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -17468,7 +18826,7 @@
         "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Casa_del_Mar_Santa_Monica_%28cropped%29.jpg/330px-Casa_del_Mar_Santa_Monica_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 539,
         "height": 331,
-        "caption": "Casa Del Mar Hotel — on the beach in Santa Monica , Southern California . Built in a Renaissance Revival - Mediterranean Revival style in...",
+        "caption": "Casa Del Mar Hotel \u2014 on the beach in Santa Monica , Southern California . Built in a Renaissance Revival - Mediterranean Revival style in...",
         "attribution": "User:User2004",
         "license": "Public domain",
         "source_url": "https://commons.wikimedia.org/wiki/File:Casa_del_Mar_Santa_Monica_(cropped).jpg"
@@ -17488,6 +18846,7 @@
       "scores": {
         "economic_gravity": 91.2,
         "connectivity": 87.0,
+        "family_raising": 49.3,
         "civic_floor": 45.6,
         "climate_risk": 37.5,
         "streetscape": 51.2,
@@ -17577,6 +18936,14 @@
           "outcome": "LOSS",
           "reason": "Ann Arbor seamlessly weaves extensive park systems and the Huron River trail network directly into daily urban life compared to Culver City.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "athens-ga",
+          "opponent_name": "Athens, GA",
+          "outcome": "WIN",
+          "reason": "Culver City offers superior park access, strong pedestrian infrastructure, and excellent educational options within the Los Angeles metro area.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -17604,6 +18971,7 @@
       "scores": {
         "economic_gravity": 94.7,
         "connectivity": 77.9,
+        "family_raising": 75.0,
         "civic_floor": 68.9,
         "climate_risk": 42.4,
         "streetscape": 41.6,
@@ -17694,6 +19062,14 @@
           "outcome": "LOSS",
           "reason": "Ashland integrates foothills and Lithia Park directly into daily walkable life with a high ParkScore of 92.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "alexandria-va",
+          "opponent_name": "Alexandria, VA",
+          "outcome": "WIN",
+          "reason": "Menlo Park offers exceptional public schools, high safety, excellent youth enrichment, and strong family-oriented communities despite extreme housing costs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -17721,6 +19097,7 @@
       "scores": {
         "economic_gravity": 97.0,
         "connectivity": 78.5,
+        "family_raising": 59.3,
         "civic_floor": 55.2,
         "climate_risk": 57.4,
         "streetscape": 32.8,
@@ -17811,6 +19188,14 @@
           "outcome": "LOSS",
           "reason": "Boulder serves as the high calibration anchor for nature integration, with foothills and extensive trail networks woven directly into daily urban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ardmore-pa",
+          "opponent_name": "Ardmore, PA",
+          "outcome": "LOSS",
+          "reason": "Ardmore offers exceptional family-oriented amenities, strong walkability, and great park access at a much more practical housing cost than San Mateo.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -17838,6 +19223,7 @@
       "scores": {
         "economic_gravity": 87.7,
         "connectivity": 77.3,
+        "family_raising": 74.1,
         "civic_floor": 67.6,
         "climate_risk": 33.4,
         "streetscape": 27.3,
@@ -17926,6 +19312,14 @@
           "outcome": "WIN",
           "reason": "Bellevue integrates dramatic Pacific Northwest nature like Lake Washington, mountain views, and extensive trail networks directly into daily urban life better than Cleveland.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albany-ny",
+          "opponent_name": "Albany, NY",
+          "outcome": "WIN",
+          "reason": "Bellevue offers exceptional public schools, high safety, superior park access, and a family-oriented suburban environment ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -17953,6 +19347,7 @@
       "scores": {
         "economic_gravity": 74.3,
         "connectivity": 82.1,
+        "family_raising": 50.0,
         "civic_floor": 40.1,
         "climate_risk": 23.6,
         "streetscape": 59.4,
@@ -18041,6 +19436,14 @@
           "outcome": "LOSS",
           "reason": "Anchorage weaves immense wilderness, extensive trail systems, and mountains directly into daily urban life with a ParkScore of 92.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ferndale-mi",
+          "opponent_name": "Ferndale, MI",
+          "outcome": "WIN",
+          "reason": "St. Paul offers superior park access, higher pedestrian connectivity, and robust family infrastructure compared to Ferndale.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -18048,7 +19451,7 @@
         "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Saint_Paul%2C_Minnesota_%28cropped%29_%28cropped102%29.jpg/330px-Saint_Paul%2C_Minnesota_%28cropped%29_%28cropped102%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 6851,
         "height": 3513,
-        "caption": "Aerial view of Saint Paul, Minnesota’s capital, a city of 311,527 residents along the Mississippi River, with an economy supported by gov...",
+        "caption": "Aerial view of Saint Paul, Minnesota\u2019s capital, a city of 311,527 residents along the Mississippi River, with an economy supported by gov...",
         "attribution": "Quintin Soloviev",
         "license": "CC BY 4.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Saint_Paul,_Minnesota_(cropped)_(cropped102).jpg"
@@ -18068,6 +19471,7 @@
       "scores": {
         "economic_gravity": 84.6,
         "connectivity": 74.9,
+        "family_raising": 33.7,
         "civic_floor": 24.2,
         "climate_risk": 34.9,
         "streetscape": 40.8,
@@ -18156,6 +19560,14 @@
           "outcome": "WIN",
           "reason": "Tacoma integrates marine coastlines, Puget Sound views, and deep regional trail networks directly into daily urban life better than Bloomington.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "athens-ga",
+          "opponent_name": "Athens, GA",
+          "outcome": "WIN",
+          "reason": "Tacoma offers superior park access, a higher ParkScore, and greater neighborhood connectivity well-suited for raising families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -18183,6 +19595,7 @@
       "scores": {
         "economic_gravity": 40.6,
         "connectivity": 28.3,
+        "family_raising": 30.0,
         "civic_floor": 25.2,
         "climate_risk": 29.1,
         "streetscape": 43.2,
@@ -18269,6 +19682,14 @@
           "outcome": "WIN",
           "reason": "Spokane weaves the Spokane River and dramatic gorge trails directly into urban neighborhood life much more prominently than Charlottesville.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "dallas-tx",
+          "opponent_name": "Dallas, TX",
+          "outcome": "WIN",
+          "reason": "Spokane offers better pedestrian infrastructure, higher park access, and a more family-friendly environment compared to the car-dependent core of Dallas.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -18276,7 +19697,7 @@
         "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Spokane%2C_Washington_skyline_%28cropped%29.jpg/330px-Spokane%2C_Washington_skyline_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "width": 6933,
         "height": 3813,
-        "caption": "Aerial view of downtown Spokane, the largest city in eastern Washington and Washington’s second-largest city, with a 2024 estimated popul...",
+        "caption": "Aerial view of downtown Spokane, the largest city in eastern Washington and Washington\u2019s second-largest city, with a 2024 estimated popul...",
         "attribution": "Quintin Soloviev",
         "license": "CC BY 4.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Spokane,_Washington_skyline_(cropped).jpg"
@@ -18296,6 +19717,7 @@
       "scores": {
         "economic_gravity": 30.1,
         "connectivity": 29.3,
+        "family_raising": 47.2,
         "civic_floor": 42.7,
         "climate_risk": 28.0,
         "streetscape": 42.3,
@@ -18382,6 +19804,14 @@
           "outcome": "WIN",
           "reason": "Eugene integrates world-class trails, rivers, and foothills directly into daily neighborhood life much better than Austin.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "asheville-nc",
+          "opponent_name": "Asheville, NC",
+          "outcome": "WIN",
+          "reason": "Eugene offers superior park access, higher pedestrian connectivity, and a family-friendly bike culture that supports child autonomy better than Asheville.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -18409,6 +19839,7 @@
       "scores": {
         "economic_gravity": 43.6,
         "connectivity": 29.6,
+        "family_raising": 20.3,
         "civic_floor": 29.9,
         "climate_risk": 38.7,
         "streetscape": 20.7,
@@ -18495,6 +19926,14 @@
           "outcome": "LOSS",
           "reason": "Ashland integrates foothills and Lithia Park directly into daily pedestrian life far better than Reno's auto-centric sprawl.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "austin-tx",
+          "opponent_name": "Austin, TX",
+          "outcome": "LOSS",
+          "reason": "Austin offers superior educational opportunities, stronger family infrastructure, and diverse youth enrichment compared to Reno.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -18522,6 +19961,7 @@
       "scores": {
         "economic_gravity": 60.4,
         "connectivity": 50.7,
+        "family_raising": 13.9,
         "civic_floor": 20.7,
         "climate_risk": 35.1,
         "streetscape": 13.8,
@@ -18610,6 +20050,14 @@
           "outcome": "LOSS",
           "reason": "Burlington integrates Lake Champlain and extensive trail networks directly into daily urban life far better than Las Vegas.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albuquerque-nm",
+          "opponent_name": "Albuquerque, NM",
+          "outcome": "LOSS",
+          "reason": "Albuquerque outperforms Las Vegas on park access, pedestrian connectivity, and family-oriented housing affordability, making it a more suitable environment for raising kids.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -18637,6 +20085,7 @@
       "scores": {
         "economic_gravity": 43.3,
         "connectivity": 49.3,
+        "family_raising": 13.7,
         "civic_floor": 16.8,
         "climate_risk": 32.4,
         "streetscape": 20.7,
@@ -18725,6 +20174,14 @@
           "outcome": "WIN",
           "reason": "Albuquerque weaves the Sandia foothills and Rio Grande valley directly into daily urban life far better than suburban Ardmore.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "athens-ga",
+          "opponent_name": "Athens, GA",
+          "outcome": "LOSS",
+          "reason": "Athens offers superior street connectivity, higher pedestrian density, and a strong university-town community that supports family life and youth enrichment.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -18752,6 +20209,7 @@
       "scores": {
         "economic_gravity": 59.8,
         "connectivity": 44.2,
+        "family_raising": 16.4,
         "civic_floor": 16.4,
         "climate_risk": 32.4,
         "streetscape": 19.8,
@@ -18840,6 +20298,14 @@
           "outcome": "LOSS",
           "reason": "Asheville's mountain topography and exceptionally high ParkScore of 86 integrate nature much closer to daily life than San Antonio.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "berkeley-ca",
+          "opponent_name": "Berkeley, CA",
+          "outcome": "LOSS",
+          "reason": "Berkeley offers superior pedestrian safety, exceptional educational enrichment, high park access, and a strong community environment for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -18867,6 +20333,7 @@
       "scores": {
         "economic_gravity": 84.4,
         "connectivity": 83.2,
+        "family_raising": 15.5,
         "civic_floor": 19.9,
         "climate_risk": 29.5,
         "streetscape": 19.8,
@@ -18956,6 +20423,14 @@
           "outcome": "LOSS",
           "reason": "Edmonds integrates Puget Sound coastlines and mountain views directly into daily life, supported by an exceptional ParkScore of 85.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "alexandria-va",
+          "opponent_name": "Alexandria, VA",
+          "outcome": "LOSS",
+          "reason": "Alexandria offers vastly superior pedestrian safety, higher ParkScores, excellent public schools, and greater kid autonomy than Fort Worth.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -18983,6 +20458,7 @@
       "scores": {
         "economic_gravity": 51.8,
         "connectivity": 51.6,
+        "family_raising": 12.1,
         "civic_floor": 13.9,
         "climate_risk": 27.6,
         "streetscape": 15.5,
@@ -19071,6 +20547,14 @@
           "outcome": "LOSS",
           "reason": "Alexandria features superior park access and integration with the Potomac River waterfront compared to Oklahoma City.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ardmore-pa",
+          "opponent_name": "Ardmore, PA",
+          "outcome": "LOSS",
+          "reason": "Ardmore offers exceptional pedestrian connectivity, top-tier suburban schools, high safety, and abundant parks ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -19098,6 +20582,7 @@
       "scores": {
         "economic_gravity": 47.1,
         "connectivity": 25.6,
+        "family_raising": 17.4,
         "civic_floor": 14.3,
         "climate_risk": 29.3,
         "streetscape": 16.1,
@@ -19186,6 +20671,14 @@
           "outcome": "LOSS",
           "reason": "Albany offers better park accessibility with a higher ParkScore (76 vs 68) and stronger integration of urban green spaces.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bloomington-in",
+          "opponent_name": "Bloomington, IN",
+          "outcome": "LOSS",
+          "reason": "Bloomington offers superior park access, higher pedestrian connectivity, and a family-friendly university town environment with excellent educational enrichment.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -19213,6 +20706,7 @@
       "scores": {
         "economic_gravity": 53.9,
         "connectivity": 52.4,
+        "family_raising": 8.0,
         "civic_floor": 3.8,
         "climate_risk": 28.9,
         "streetscape": 27.3,
@@ -19301,6 +20795,14 @@
           "outcome": "LOSS",
           "reason": "Cleveland features superior park access with a higher ParkScore of 76 and more surrounding green spaces integrated into urban life than Memphis.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "birmingham-al",
+          "opponent_name": "Birmingham, AL",
+          "outcome": "LOSS",
+          "reason": "Birmingham offers slightly better park access, higher pedestrian metrics, and a stronger overall family livability environment compared to Memphis.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -19328,6 +20830,7 @@
       "scores": {
         "economic_gravity": 43.8,
         "connectivity": 25.7,
+        "family_raising": 18.8,
         "civic_floor": 22.3,
         "climate_risk": 31.5,
         "streetscape": 21.9,
@@ -19416,6 +20919,14 @@
           "outcome": "LOSS",
           "reason": "Bend integrates outdoor access like the Deschutes River and mountain trails directly into daily urban life with a superior ParkScore of 94.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bozeman-mt",
+          "opponent_name": "Bozeman, MT",
+          "outcome": "LOSS",
+          "reason": "Bozeman offers superior park access, higher ParkScore, and a safer, family-friendly environment despite significantly higher housing costs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -19443,6 +20954,7 @@
       "scores": {
         "economic_gravity": 36.1,
         "connectivity": 21.9,
+        "family_raising": 32.4,
         "civic_floor": 32.5,
         "climate_risk": 38.8,
         "streetscape": 37.3,
@@ -19529,6 +21041,14 @@
           "outcome": "LOSS",
           "reason": "Alexandria offers exceptional integration with the Potomac River waterfront and regional trails woven directly into dense urban life, supported by a high ParkScore of 84.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "chicago-il",
+          "opponent_name": "Chicago, IL",
+          "outcome": "WIN",
+          "reason": "Lexington offers family-sized housing affordability, excellent green space access, and a community-oriented environment well-suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -19556,6 +21076,7 @@
       "scores": {
         "economic_gravity": 53.3,
         "connectivity": 34.1,
+        "family_raising": 12.7,
         "civic_floor": 8.2,
         "climate_risk": 26.1,
         "streetscape": 26.1,
@@ -19644,6 +21165,14 @@
           "outcome": "LOSS",
           "reason": "Brookline offers exceptional park access and pedestrian integration with 60 parks within 2km, vastly outperforming Birmingham on nature accessibility.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "burlington-vt",
+          "opponent_name": "Burlington, VT",
+          "outcome": "LOSS",
+          "reason": "Burlington offers superior kid autonomy, pedestrian safety, park access, and overall community livability compared to Birmingham.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -19671,6 +21200,7 @@
       "scores": {
         "economic_gravity": 66.0,
         "connectivity": 76.9,
+        "family_raising": 20.8,
         "civic_floor": 22.6,
         "climate_risk": 27.7,
         "streetscape": 19.8,
@@ -19760,6 +21290,14 @@
           "outcome": "LOSS",
           "reason": "Berkeley integrates the Bay Trail and immediate foothill access directly into daily urban life far better than Orlando's sprawling landscape.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "arlington-va",
+          "opponent_name": "Arlington, VA",
+          "outcome": "LOSS",
+          "reason": "Arlington offers superior public schools, exceptional kid autonomy with high walkability, and strong park access.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -19787,6 +21325,7 @@
       "scores": {
         "economic_gravity": 58.7,
         "connectivity": 50.1,
+        "family_raising": 11.1,
         "civic_floor": 22.0,
         "climate_risk": 28.4,
         "streetscape": 26.1,
@@ -19875,6 +21414,14 @@
           "outcome": "LOSS",
           "reason": "Burlingame integrates the Bay Trail and coastal proximity directly into dense neighborhood life better than sprawling Jacksonville.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "baltimore-md",
+          "opponent_name": "Baltimore, MD",
+          "outcome": "LOSS",
+          "reason": "Baltimore offers superior urban density, pedestrian infrastructure, and cultural amenities supporting child autonomy compared to sprawling Jacksonville.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -19902,6 +21449,7 @@
       "scores": {
         "economic_gravity": 38.0,
         "connectivity": 14.5,
+        "family_raising": 33.5,
         "civic_floor": 38.4,
         "climate_risk": 33.2,
         "streetscape": 37.3,
@@ -19988,6 +21536,14 @@
           "outcome": "LOSS",
           "reason": "Cambridge features high park integration, exceptional pedestrian infrastructure, and immediate access to the Charles River waterfront within daily urban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "baltimore-md",
+          "opponent_name": "Baltimore, MD",
+          "outcome": "WIN",
+          "reason": "Sarasota offers superior safety, higher park scores, and a family-friendly environment compared to Baltimore's severe crime and struggling school districts.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -20015,6 +21571,7 @@
       "scores": {
         "economic_gravity": 82.5,
         "connectivity": 82.5,
+        "family_raising": 25.5,
         "civic_floor": 27.0,
         "climate_risk": 32.3,
         "streetscape": 29.7,
@@ -20105,6 +21662,14 @@
           "outcome": "LOSS",
           "reason": "Arlington offers superior park accessibility and urban trail integration relative to its density compared to Fort Lauderdale.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "annapolis-md",
+          "opponent_name": "Annapolis, MD",
+          "outcome": "LOSS",
+          "reason": "Annapolis offers superior walkability, a higher ParkScore, strong historic community feel, and better overall educational and family infrastructure than Fort Lauderdale.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -20132,6 +21697,7 @@
       "scores": {
         "economic_gravity": 46.3,
         "connectivity": 56.4,
+        "family_raising": 17.8,
         "civic_floor": 20.9,
         "climate_risk": 37.7,
         "streetscape": 25.4,
@@ -20220,6 +21786,14 @@
           "outcome": "LOSS",
           "reason": "Athens weaves nature and parks directly into its urban fabric with a higher ParkScore and extensive greenway integration.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "boston-ma",
+          "opponent_name": "Boston, MA",
+          "outcome": "LOSS",
+          "reason": "Boston offers superior educational infrastructure, higher walkability, excellent park access, and a strong family-oriented urban community compared to Norfolk.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -20247,6 +21821,7 @@
       "scores": {
         "economic_gravity": 58.5,
         "connectivity": 53.8,
+        "family_raising": 15.9,
         "civic_floor": 18.3,
         "climate_risk": 50.9,
         "streetscape": 27.2,
@@ -20335,6 +21910,14 @@
           "outcome": "LOSS",
           "reason": "Austin successfully integrates natural amenities like Lady Bird Lake and urban trail systems directly into daily neighborhood life better than Hartford.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "charleston-sc",
+          "opponent_name": "Charleston, SC",
+          "outcome": "LOSS",
+          "reason": "Charleston offers superior overall amenities, park access, and a family-friendly coastal environment compared to Hartford.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -20362,6 +21945,7 @@
       "scores": {
         "economic_gravity": 47.1,
         "connectivity": 67.9,
+        "family_raising": 29.1,
         "civic_floor": 29.3,
         "climate_risk": 37.3,
         "streetscape": 32.7,
@@ -20450,6 +22034,14 @@
           "outcome": "LOSS",
           "reason": "Cambridge integrates urban nature exceptional well with the Charles River paths and extensive urban green spaces woven into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "highland-park-il",
+          "opponent_name": "Highland Park, IL",
+          "outcome": "LOSS",
+          "reason": "Highland Park offers superior public schools, a higher ParkScore, exceptional pedestrian safety, and an affluent family-oriented community ideally suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -20477,6 +22069,7 @@
       "scores": {
         "economic_gravity": 49.3,
         "connectivity": 46.1,
+        "family_raising": 26.1,
         "civic_floor": 23.4,
         "climate_risk": 37.8,
         "streetscape": 43.2,
@@ -20565,6 +22158,14 @@
           "outcome": "WIN",
           "reason": "Albany offers better park accessibility with a ParkScore of 76 and more parks within 2km compared to Dallas.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ann-arbor-mi",
+          "opponent_name": "Ann Arbor, MI",
+          "outcome": "LOSS",
+          "reason": "Ann Arbor offers exceptional public schools, high pedestrian safety, numerous bookstores, and a strong family-oriented community superior to Albany.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -20592,6 +22193,7 @@
       "scores": {
         "economic_gravity": 40.5,
         "connectivity": 37.6,
+        "family_raising": 12.9,
         "civic_floor": 18.8,
         "climate_risk": 39.4,
         "streetscape": 29.7,
@@ -20680,6 +22282,14 @@
           "outcome": "LOSS",
           "reason": "Fort Collins features exceptional ParkScore and foothills access woven directly into daily life, vastly outperforming Syracuse.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "alexandria-va",
+          "opponent_name": "Alexandria, VA",
+          "outcome": "LOSS",
+          "reason": "Alexandria offers exceptional public schools, high pedestrian safety, strong community enrichment, and extensive park access compared to Syracuse.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -20707,6 +22317,7 @@
       "scores": {
         "economic_gravity": 34.9,
         "connectivity": 17.4,
+        "family_raising": 39.5,
         "civic_floor": 39.1,
         "climate_risk": 34.4,
         "streetscape": 15.9,
@@ -20793,6 +22404,14 @@
           "outcome": "WIN",
           "reason": "Sioux Falls integrates the Big Sioux River and its extensive greenway trail system directly into daily urban life better than Atlanta's fragmented geography.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "anchorage-ak",
+          "opponent_name": "Anchorage, AK",
+          "outcome": "WIN",
+          "reason": "Sioux Falls offers more affordable family-sized housing, flat and walkable neighborhoods, and a lower cost of living ideal for families.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -20820,6 +22439,7 @@
       "scores": {
         "economic_gravity": 33.5,
         "connectivity": 43.3,
+        "family_raising": 30.1,
         "civic_floor": 33.4,
         "climate_risk": 21.9,
         "streetscape": 17.2,
@@ -20908,6 +22528,14 @@
           "outcome": "LOSS",
           "reason": "Ashland integrates exceptional foothill trails and Lithia Park directly into daily walkable neighborhood life better than Anchorage.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "baltimore-md",
+          "opponent_name": "Baltimore, MD",
+          "outcome": "WIN",
+          "reason": "Anchorage offers superior family-oriented safety, higher ParkScores, and a more manageable housing spread well-suited for raising children compared to Baltimore.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -20935,6 +22563,7 @@
       "scores": {
         "economic_gravity": 38.7,
         "connectivity": 51.7,
+        "family_raising": 70.2,
         "civic_floor": 57.9,
         "climate_risk": 24.3,
         "streetscape": 48.3,
@@ -21023,6 +22652,14 @@
           "outcome": "WIN",
           "reason": "Fort Collins integrates foothills and an extensive trail network directly into daily life, vastly outperforming Dallas on nature access.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albuquerque-nm",
+          "opponent_name": "Albuquerque, NM",
+          "outcome": "WIN",
+          "reason": "Fort Collins offers superior park access, higher pedestrian connectivity, and a safer environment ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -21050,6 +22687,7 @@
       "scores": {
         "economic_gravity": 8.8,
         "connectivity": 6.3,
+        "family_raising": 55.9,
         "civic_floor": 58.8,
         "climate_risk": 34.8,
         "streetscape": 46.2,
@@ -21136,6 +22774,14 @@
           "outcome": "WIN",
           "reason": "Durango seamlessly weaves mountain trails and the Animas River directly into daily life, far outperforming Birmingham's nature integration.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "berkeley-ca",
+          "opponent_name": "Berkeley, CA",
+          "outcome": "LOSS",
+          "reason": "Berkeley offers superior educational enrichment, exceptional pedestrian infrastructure, and an established family-oriented community ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -21163,6 +22809,7 @@
       "scores": {
         "economic_gravity": 9.0,
         "connectivity": 1.0,
+        "family_raising": 59.6,
         "civic_floor": 68.7,
         "climate_risk": 45.2,
         "streetscape": 37.9,
@@ -21249,6 +22896,14 @@
           "outcome": "WIN",
           "reason": "Steamboat Springs integrates mountains, trails, and rivers directly into daily life, matching top-tier nature access unlike Baltimore's urban setting.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ashland-or",
+          "opponent_name": "Ashland, OR",
+          "outcome": "LOSS",
+          "reason": "Ashland offers much more accessible housing prices and a walkable college-town environment suited for raising children compared to the extremely expensive Steamboat Springs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -21276,6 +22931,7 @@
       "scores": {
         "economic_gravity": 8.0,
         "connectivity": 7.5,
+        "family_raising": 48.2,
         "civic_floor": 47.4,
         "climate_risk": 36.6,
         "streetscape": 41.8,
@@ -21362,6 +23018,14 @@
           "outcome": "WIN",
           "reason": "Flagstaff integrates majestic mountain ranges and extensive alpine trails directly into daily neighborhood life compared to Arlington's urban park system.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "austin-tx",
+          "opponent_name": "Austin, TX",
+          "outcome": "WIN",
+          "reason": "Flagstaff offers superior park access, high ParkScore, and a safer environment fostering greater child autonomy than Austin.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -21389,6 +23053,7 @@
       "scores": {
         "economic_gravity": 8.0,
         "connectivity": 1.0,
+        "family_raising": 48.8,
         "civic_floor": 67.8,
         "climate_risk": 38.8,
         "streetscape": 48.7,
@@ -21475,6 +23140,14 @@
           "outcome": "WIN",
           "reason": "Jackson integrates world-class mountain and wilderness access directly into daily life, outperforming Arlington's urban park network.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albuquerque-nm",
+          "opponent_name": "Albuquerque, NM",
+          "outcome": "WIN",
+          "reason": "Jackson offers exceptional safety, high ParkScore, and incredible outdoor recreation for families, despite extreme housing costs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -21502,6 +23175,7 @@
       "scores": {
         "economic_gravity": 16.3,
         "connectivity": 16.1,
+        "family_raising": 55.6,
         "civic_floor": 64.7,
         "climate_risk": 29.4,
         "streetscape": 34.9,
@@ -21588,6 +23262,14 @@
           "outcome": "WIN",
           "reason": "Whitefish integrates mountain foothills, alpine trails, and natural landscapes directly into daily life far better than Athens.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "buffalo-ny",
+          "opponent_name": "Buffalo, NY",
+          "outcome": "WIN",
+          "reason": "Whitefish offers exceptional park access, high pedestrian safety, and an outdoor-focused environment ideal for raising children, despite higher housing costs.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -21615,6 +23297,7 @@
       "scores": {
         "economic_gravity": 22.4,
         "connectivity": 14.1,
+        "family_raising": 71.6,
         "civic_floor": 62.1,
         "climate_risk": 29.4,
         "streetscape": 81.7,
@@ -21701,6 +23384,14 @@
           "outcome": "WIN",
           "reason": "Ashland integrates exceptional foothill trails and Lithia Park directly into daily walkable neighborhood life better than Anchorage.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albany-ny",
+          "opponent_name": "Albany, NY",
+          "outcome": "WIN",
+          "reason": "Ashland offers superior pedestrian connectivity, a higher ParkScore, exceptional cultural enrichment, and a family-friendly community environment well-suited for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -21728,6 +23419,7 @@
       "scores": {
         "economic_gravity": 28.6,
         "connectivity": 58.3,
+        "family_raising": 49.4,
         "civic_floor": 45.5,
         "climate_risk": 33.6,
         "streetscape": 37.5,
@@ -21816,6 +23508,14 @@
           "outcome": "WIN",
           "reason": "Olympia integrates waterfronts, marine access, and forests directly into daily life with high park accessibility and proximity to nature.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "atlanta-ga",
+          "opponent_name": "Atlanta, GA",
+          "outcome": "WIN",
+          "reason": "Olympia offers superior park access, higher pedestrian walkability, and a more family-friendly community environment compared to Atlanta's urban core.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -21843,6 +23543,7 @@
       "scores": {
         "economic_gravity": 23.8,
         "connectivity": 33.5,
+        "family_raising": 52.1,
         "civic_floor": 49.0,
         "climate_risk": 52.1,
         "streetscape": 59.3,
@@ -21905,7 +23606,7 @@
           "opponent_id": "burlingame-ca",
           "opponent_name": "Burlingame, CA",
           "outcome": "WIN",
-          "reason": "Santa Cruz offers a higher culinary acclaim per capita and a deeply ingrained independent café and third-place culture.",
+          "reason": "Santa Cruz offers a higher culinary acclaim per capita and a deeply ingrained independent caf\u00e9 and third-place culture.",
           "source": "elo_gemini"
         },
         {
@@ -21930,6 +23631,14 @@
           "opponent_name": "Athens, GA",
           "outcome": "WIN",
           "reason": "Santa Cruz seamlessly integrates coastal access and mountain trails directly into daily life with a superior ParkScore of 92.",
+          "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ashland-or",
+          "opponent_name": "Ashland, OR",
+          "outcome": "LOSS",
+          "reason": "Ashland offers a safer, more tight-knit community feel and significantly more affordable family housing than Santa Cruz.",
           "source": "elo_gemini"
         }
       ],
@@ -21958,6 +23667,7 @@
       "scores": {
         "economic_gravity": 23.5,
         "connectivity": 13.5,
+        "family_raising": 55.3,
         "civic_floor": 52.5,
         "climate_risk": 52.9,
         "streetscape": 67.8,
@@ -22044,6 +23754,14 @@
           "outcome": "WIN",
           "reason": "Monterey weaves coastal geography and natural assets directly into daily life with a higher ParkScore and exceptional outdoor connectivity.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ann-arbor-mi",
+          "opponent_name": "Ann Arbor, MI",
+          "outcome": "LOSS",
+          "reason": "Ann Arbor offers exceptional public schools, high walkability, robust family housing options, and a university-town environment superior for raising kids.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -22071,6 +23789,7 @@
       "scores": {
         "economic_gravity": 60.4,
         "connectivity": 52.7,
+        "family_raising": 79.3,
         "civic_floor": 69.3,
         "climate_risk": 23.0,
         "streetscape": 55.3,
@@ -22159,6 +23878,14 @@
           "outcome": "LOSS",
           "reason": "Bellingham integrates Puget Sound coastline, local forests, and mountain foothills directly into daily urban life far better than flat Davis.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "anchorage-ak",
+          "opponent_name": "Anchorage, AK",
+          "outcome": "WIN",
+          "reason": "Davis offers superior kid autonomy, outstanding biking infrastructure, exceptional public schools, and a family-oriented university-town community.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -22186,6 +23913,7 @@
       "scores": {
         "economic_gravity": 83.6,
         "connectivity": 32.8,
+        "family_raising": 74.7,
         "civic_floor": 72.9,
         "climate_risk": 52.2,
         "streetscape": 64.5,
@@ -22274,6 +24002,14 @@
           "outcome": "WIN",
           "reason": "Laguna Beach integrates dramatic coastlines, beaches, and canyon trails directly into daily life compared to Arlington's more urbanized park system.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "annapolis-md",
+          "opponent_name": "Annapolis, MD",
+          "outcome": "WIN",
+          "reason": "Laguna Beach offers superior park access, exceptional environmental enrichment, and a highly safe, active coastal community ideal for raising children.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -22301,6 +24037,7 @@
       "scores": {
         "economic_gravity": 14.5,
         "connectivity": 57.7,
+        "family_raising": 27.8,
         "civic_floor": 29.2,
         "climate_risk": 44.9,
         "streetscape": 39.0,
@@ -22389,6 +24126,14 @@
           "outcome": "WIN",
           "reason": "Athens features superior park access and integration with the North Oconee River Greenway, weaving nature into daily neighborhood life better than Collingswood.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albuquerque-nm",
+          "opponent_name": "Albuquerque, NM",
+          "outcome": "WIN",
+          "reason": "Athens offers superior street connectivity, higher pedestrian density, and a strong university-town community that supports family life and youth enrichment.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -22416,6 +24161,7 @@
       "scores": {
         "economic_gravity": 26.5,
         "connectivity": 13.0,
+        "family_raising": 28.0,
         "civic_floor": 32.0,
         "climate_risk": 34.7,
         "streetscape": 25.2,
@@ -22502,6 +24248,14 @@
           "outcome": "LOSS",
           "reason": "Boulder integrates world-class mountain foothills and an extensive trail network directly into daily urban life, far surpassing Gainesville.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bronxville-ny",
+          "opponent_name": "Bronxville, NY",
+          "outcome": "LOSS",
+          "reason": "Bronxville offers exceptional public schools, high pedestrian safety, strong kid autonomy, and a family-oriented suburban community near NYC.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -22529,6 +24283,7 @@
       "scores": {
         "economic_gravity": 16.9,
         "connectivity": 32.0,
+        "family_raising": 49.4,
         "civic_floor": 45.6,
         "climate_risk": 43.2,
         "streetscape": 46.4,
@@ -22617,6 +24372,14 @@
           "outcome": "WIN",
           "reason": "Bloomington integrates natural features like the B-Line Trail and Griffy Lake directly into urban life, scoring higher on ParkScore than Charleston.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "cincinnati-oh",
+          "opponent_name": "Cincinnati, OH",
+          "outcome": "WIN",
+          "reason": "Bloomington offers a safer, more walkable college-town environment with excellent family housing options and strong park access tailored for raising kids.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -22644,6 +24407,7 @@
       "scores": {
         "economic_gravity": 15.6,
         "connectivity": 19.9,
+        "family_raising": 60.3,
         "civic_floor": 55.5,
         "climate_risk": 35.9,
         "streetscape": 42.0,
@@ -22730,6 +24494,14 @@
           "outcome": "WIN",
           "reason": "Iowa City features superior park access within the urban core and greater integration of natural amenities into daily neighborhood life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "albany-ny",
+          "opponent_name": "Albany, NY",
+          "outcome": "WIN",
+          "reason": "Iowa City offers superior educational enrichment, higher ParkScore, exceptional pedestrian safety, and a family-friendly university-town community.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -22757,6 +24529,7 @@
       "scores": {
         "economic_gravity": 10.6,
         "connectivity": 42.2,
+        "family_raising": 44.3,
         "civic_floor": 44.5,
         "climate_risk": 37.3,
         "streetscape": 39.5,
@@ -22845,6 +24618,14 @@
           "outcome": "LOSS",
           "reason": "Ann Arbor boasts a higher ParkScore of 90 and superior integration of green spaces and trails within daily urban life compared to Lawrence.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "ann-arbor-mi",
+          "opponent_name": "Ann Arbor, MI",
+          "outcome": "LOSS",
+          "reason": "Ann Arbor offers superior public school quality, exceptional park access with a high ParkScore, and a safer, highly walkable environment for kids.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -22872,6 +24653,7 @@
       "scores": {
         "economic_gravity": 12.4,
         "connectivity": 8.1,
+        "family_raising": 64.9,
         "civic_floor": 67.0,
         "climate_risk": 44.3,
         "streetscape": 39.0,
@@ -22958,6 +24740,14 @@
           "outcome": "LOSS",
           "reason": "Boulder serves as the high calibration anchor for nature integration, with foothills and extensive trail systems woven directly into daily urban life.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "bellevue-wa",
+          "opponent_name": "Bellevue, WA",
+          "outcome": "LOSS",
+          "reason": "Bellevue offers exceptional public schools, high safety, abundant parks, and a strong family-oriented suburban environment with excellent family housing options.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -22985,6 +24775,7 @@
       "scores": {
         "economic_gravity": 74.5,
         "connectivity": 27.8,
+        "family_raising": 43.0,
         "civic_floor": 50.0,
         "climate_risk": 60.1,
         "streetscape": 84.4,
@@ -23073,6 +24864,14 @@
           "outcome": "WIN",
           "reason": "Newport integrates coastal access, harbor walks, and urban parks more seamlessly into daily neighborhood life than Fairfield.",
           "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "annapolis-md",
+          "opponent_name": "Annapolis, MD",
+          "outcome": "LOSS",
+          "reason": "Annapolis offers a more attainable family housing market and excellent regional schooling options compared to Newport's exceptionally high cost of living.",
+          "source": "elo_gemini"
         }
       ],
       "photo": {
@@ -23100,6 +24899,7 @@
       "scores": {
         "economic_gravity": 15.8,
         "connectivity": 6.3,
+        "family_raising": 54.9,
         "civic_floor": 58.3,
         "climate_risk": 47.8,
         "streetscape": 51.5,
@@ -23185,6 +24985,14 @@
           "opponent_name": "Bend, OR",
           "outcome": "LOSS",
           "reason": "Bend integrates world-class mountain biking, river access, and foothills directly into daily neighborhood life far more seamlessly than Traverse City.",
+          "source": "elo_gemini"
+        },
+        {
+          "pillar": "family_raising",
+          "opponent_id": "colorado-springs-co",
+          "opponent_name": "Colorado Springs, CO",
+          "outcome": "WIN",
+          "reason": "Traverse City offers superior pedestrian infrastructure, higher park scores, and a safer, more walkable community ideal for raising children.",
           "source": "elo_gemini"
         }
       ],

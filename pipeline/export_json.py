@@ -29,15 +29,16 @@ PHOTOS_IN = DATA_DIR / "city_photos.json"
 WEB_OUT = BASE_DIR.parent / "web" / "public" / "data" / "cities.json"
 
 PILLAR_META = [
-    {"key": "economic_gravity", "label": "Economic Gravity", "shortLabel": "Economic", "group": "hard", "defaultWeight": 15, "defaultSlider": 9},
-    {"key": "connectivity", "label": "Connectivity", "shortLabel": "Connect", "group": "hard", "defaultWeight": 15, "defaultSlider": 9},
-    {"key": "civic_floor", "label": "Civic Floor", "shortLabel": "Civic", "group": "hard", "defaultWeight": 10, "defaultSlider": 6},
-    {"key": "climate_risk", "label": "Climate & Physical Risk", "shortLabel": "Climate", "group": "hard", "defaultWeight": 10, "defaultSlider": 6},
-    {"key": "streetscape", "label": "Streetscape & Cohesion", "shortLabel": "Street", "group": "vibe", "defaultWeight": 12, "defaultSlider": 7},
-    {"key": "culinary_craft", "label": "Culinary & Third-Place", "shortLabel": "Culinary", "group": "vibe", "defaultWeight": 12, "defaultSlider": 7},
-    {"key": "ambient_energy", "label": "Ambient Energy & Foot Traffic", "shortLabel": "Energy", "group": "vibe", "defaultWeight": 10, "defaultSlider": 6},
-    {"key": "groundedness", "label": "Groundedness / Anti-Bubble", "shortLabel": "Grounded", "group": "vibe", "defaultWeight": 8, "defaultSlider": 5},
-    {"key": "nature_integration", "label": "Nature Integration", "shortLabel": "Nature", "group": "vibe", "defaultWeight": 8, "defaultSlider": 5},
+    {"key": "economic_gravity", "label": "Economic Gravity", "shortLabel": "Economic", "group": "hard", "defaultWeight": 13, "defaultSlider": 9},
+    {"key": "connectivity", "label": "Connectivity", "shortLabel": "Connect", "group": "hard", "defaultWeight": 11, "defaultSlider": 8},
+    {"key": "family_raising", "label": "Raising Kids", "shortLabel": "Kids", "group": "hard", "defaultWeight": 13, "defaultSlider": 9},
+    {"key": "civic_floor", "label": "Civic Floor", "shortLabel": "Civic", "group": "hard", "defaultWeight": 7, "defaultSlider": 5},
+    {"key": "climate_risk", "label": "Climate & Physical Risk", "shortLabel": "Climate", "group": "hard", "defaultWeight": 7, "defaultSlider": 5},
+    {"key": "streetscape", "label": "Streetscape & Cohesion", "shortLabel": "Street", "group": "vibe", "defaultWeight": 11, "defaultSlider": 8},
+    {"key": "culinary_craft", "label": "Culinary & Third-Place", "shortLabel": "Culinary", "group": "vibe", "defaultWeight": 11, "defaultSlider": 8},
+    {"key": "ambient_energy", "label": "Ambient Energy & Foot Traffic", "shortLabel": "Energy", "group": "vibe", "defaultWeight": 10, "defaultSlider": 7},
+    {"key": "groundedness", "label": "Groundedness / Anti-Bubble", "shortLabel": "Grounded", "group": "vibe", "defaultWeight": 10, "defaultSlider": 7},
+    {"key": "nature_integration", "label": "Nature Integration", "shortLabel": "Nature", "group": "vibe", "defaultWeight": 8, "defaultSlider": 6},
 ]
 
 
@@ -277,9 +278,11 @@ def main() -> None:
     elo_ratings: dict[str, dict[str, float]] = (elo_payload or {}).get("ratings", {})
     elo_matchups_by_city: dict[str, list[dict[str, Any]]] = (elo_payload or {}).get("city_matchups", {})
 
-    # Prepare vibe scores map
+    # Prepare vibe scores map + hybrid family_raising score
     vibe_scores_map: dict[str, dict[str, float]] = {}
-    for cid in city_ids:
+    hard_family_raw = 0.45 * s_seda + 0.35 * s_vcrime + 0.20 * s_parks
+    family_scores_raw: list[float] = []
+    for idx, cid in enumerate(city_ids):
         st, cu, en, gr, na, _acc = VIBE_PRIORS[cid]
         base = {
             "streetscape": float(st),
@@ -293,6 +296,21 @@ def main() -> None:
                 if k in base:
                     base[k] = round(float(v), 1)
         vibe_scores_map[cid] = base
+
+        elo_fam = elo_ratings.get(cid, {}).get("family_raising")
+        if elo_fam is not None:
+            fam_val = 0.50 * float(hard_family_raw[idx]) + 0.50 * float(elo_fam)
+        else:
+            fam_val = float(hard_family_raw[idx])
+        family_scores_raw.append(fam_val)
+
+    fam_arr = np.asarray(family_scores_raw, dtype=float)
+    f_lo, f_hi = float(np.percentile(fam_arr, 1)), float(np.max(fam_arr))
+    family_scores = np.clip(
+        8.0 + ((np.clip(fam_arr, f_lo, f_hi) - f_lo) / max(f_hi - f_lo, 1e-12)) * 91.0,
+        1.0,
+        99.0,
+    )
 
     # --- Load Optional City Photos ---
     city_photos: dict[str, dict[str, Any]] = (
@@ -351,6 +369,7 @@ def main() -> None:
             "scores": {
                     "economic_gravity": round(float(econ_scores[idx]), 1),
                     "connectivity": round(float(conn_scores[idx]), 1),
+                    "family_raising": round(float(family_scores[idx]), 1),
                     "civic_floor": round(float(civic_scores[idx]), 1),
                     "climate_risk": round(float(clim_scores[idx]), 1),
                     "streetscape": round(vs["streetscape"], 1),

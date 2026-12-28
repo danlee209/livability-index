@@ -157,6 +157,28 @@ export const PILLAR_DEFINITIONS: Record<PillarKey, PillarDefinition> = {
     highVsLow:
       'High: Northeast Corridor rail towns near EWR/BOS/DCA/PHL and Chicago/Bay Area rail suburbs. Low: Car-dependent towns near small regional airports.',
   },
+  family_raising: {
+    key: 'family_raising',
+    title: 'Raising Kids',
+    shortLabel: 'Kids',
+    group: 'hard',
+    defaultWeightPct: 13,
+    oneLiner: 'Public schools, kid safety & autonomy, family-sized homes, and parks—blending hard data with pairwise Elo.',
+    description:
+      'Dedicated family-livability pillar evaluating how strong a place is for raising children from infancy through high school. Blends 50% objective family fundamentals (income-adjusted SEDA school value-add, low violent crime, and park access) with 50% live pairwise Bradley-Terry Elo judgments on neighborhood kid autonomy, 3–4BR housing practicality, playgrounds/libraries, and family community.',
+    inputs: [
+      'Stanford SEDA income-adjusted public school value-add (hard data)',
+      'FBI violent crime safety & TPL park/playground access (hard data)',
+      'Live Gemini pairwise Bradley-Terry Elo rating on raising-kids livability (family housing, kid walk/bike autonomy, community)',
+    ],
+    highVsLow:
+      'High: Safe, walkable, school-rich rail suburbs and family-friendly towns with real 3–4BR homes and parks. Low: High-crime cores, cramped studio-heavy districts, or car-bound sprawl.',
+    calibrationAnchors: {
+      high: 'Brookline MA / Lexington MA / Montclair NJ',
+      mid: 'Minneapolis MN / Brooklyn NY',
+      low: 'Las Vegas NV / Manhattan NY',
+    },
+  },
   civic_floor: {
     key: 'civic_floor',
     title: 'Civic Floor',
