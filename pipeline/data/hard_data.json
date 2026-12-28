@@ -3999,67 +3999,70 @@
       "fema_source": "live_fema_nri_arcgis"
     }
   },
-  "spokane-wa": {
-    "city_id": "spokane-wa",
-    "name": "Spokane",
-    "state": "WA",
+  "baltimore-md": {
+    "city_id": "baltimore-md",
+    "name": "Baltimore",
+    "state": "MD",
     "archetype": "mid_sized_city",
-    "fips_place": "5367000",
-    "fips_county": "53063",
-    "lat": 47.6588,
-    "lon": -117.426,
-    "nearest_hub_airport": "GEG",
-    "anchor_metro": "Spokane-Spokane Valley",
+    "fips_place": "2404000",
+    "fips_county": "24510",
+    "lat": 39.2904,
+    "lon": -76.6122,
+    "nearest_hub_airport": "BWI",
+    "anchor_metro": "Baltimore-Columbia-Towson",
     "housing_and_tax": {
-      "median_home_value": 384648,
-      "top_tier_home_value": 574095,
-      "bottom_tier_home_value": 273456,
-      "home_price_spread_ratio": 2.099,
+      "median_home_value": 181356,
+      "top_tier_home_value": 330136,
+      "bottom_tier_home_value": 98238,
+      "home_price_spread_ratio": 3.361,
       "home_value_source": "live_zillow_zhvi_sfr",
-      "property_tax_rate": 0.0102,
-      "income_tax_eff_150k": 0.0,
-      "income_tax_eff_300k": 0.0,
-      "income_tax_eff_500k": 0.0,
-      "local_income_tax_addon": 0.0
+      "property_tax_rate": 0.0178,
+      "income_tax_eff_150k": 0.075,
+      "income_tax_eff_300k": 0.08,
+      "income_tax_eff_500k": 0.084,
+      "local_income_tax_addon": 0.032
     },
     "economic": {
-      "high_wage_jobs_45m": 96351,
-      "avg_annual_pay_regional": 60430,
-      "industry_diversification": 0.8277,
-      "wage_emp_growth_5yr_pct": 14.89,
+      "high_wage_jobs_45m": 572676,
+      "avg_annual_pay_regional": 74562,
+      "industry_diversification": 0.8188,
+      "wage_emp_growth_5yr_pct": 7.19,
       "economic_source": "live_bls_qcew_2019_2023"
     },
     "connectivity": {
-      "nonstop_destinations_45m": 10,
-      "flight_route_frequency_45m": 15,
-      "airports_in_45m": [],
-      "daily_rail_departures": 4,
+      "nonstop_destinations_45m": 104,
+      "flight_route_frequency_45m": 283,
+      "airports_in_45m": [
+        "BWI",
+        "DCA"
+      ],
+      "daily_rail_departures": 265,
       "flight_source": "live_openflights_routes",
       "rail_source": "curated_reference_gtfs_amtrak"
     },
     "civic": {
-      "school_value_add_seda": 0.22,
-      "violent_crime_per_100k": 645,
-      "property_crime_per_100k": 4950,
-      "park_access_score": 78,
+      "school_value_add_seda": 0.02,
+      "violent_crime_per_100k": 1480,
+      "property_crime_per_100k": 3950,
+      "park_access_score": 74,
       "civic_source": "curated_reference_seda_fbi_tpl"
     },
     "climate_risk": {
-      "pleasant_days_per_year": 88.4,
-      "extreme_heat_days_per_year": 18.5,
-      "avg_annual_precip_in": 17.8,
+      "pleasant_days_per_year": 107.9,
+      "extreme_heat_days_per_year": 8.0,
+      "avg_annual_precip_in": 49.8,
       "climate_source": "live_open_meteo_2023_2024",
-      "median_us_aqi": 35.0,
-      "unhealthy_aqi_pct": 1.24,
+      "median_us_aqi": 49.0,
+      "unhealthy_aqi_pct": 0.09,
       "aqi_source": "live_open_meteo_aqi_90d",
-      "fema_risk_score": 89.98,
-      "fema_risk_rating": "Relatively Moderate",
+      "fema_risk_score": 95.01,
+      "fema_risk_rating": "Relatively High",
       "fema_hazards": {
-        "river_flood": 91.6,
-        "coastal_flood": 0.0,
-        "wildfire": 96.6,
-        "hurricane": 0.0,
-        "heat_wave": 94.9
+        "river_flood": 94.3,
+        "coastal_flood": 64.0,
+        "wildfire": 24.0,
+        "hurricane": 92.3,
+        "heat_wave": 99.4
       },
       "fema_source": "live_fema_nri_arcgis"
     }

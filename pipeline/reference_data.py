@@ -57,9 +57,10 @@ STATE_INCOME_TAX_RATES: dict[str, tuple[float, float, float]] = {
 
 # Local/municipal/county income tax add-ons (fraction of gross income)
 LOCAL_INCOME_TAX_ADDON: dict[str, float] = {
-    # Maryland counties (Montgomery County ~3.2%)
+    # Maryland counties & Baltimore City (~3.0%-3.2%)
     "bethesda-md": 0.030,
     "takoma-park-md": 0.030,
+    "baltimore-md": 0.032,
     # Pennsylvania local EIT (~1.0% suburbs, ~3.0% Pittsburgh)
     "ardmore-pa": 0.010,
     "media-pa": 0.010,
@@ -150,6 +151,7 @@ PROPERTY_TAX_RATE: dict[str, float] = {
     "portland-or": 0.0112,
     "sacramento-ca": 0.0112,
     "boise-id": 0.0068,
+    "baltimore-md": 0.0178,
     "spokane-wa": 0.0102,
     "kansas-city-mo": 0.0125,
     "st-louis-mo": 0.0132,
@@ -261,6 +263,7 @@ DAILY_RAIL_DEPARTURES: dict[str, int] = {
     "portland-or": 310,       # MAX Light Rail + WES + Streetcar + Amtrak Cascades
     "sacramento-ca": 170,     # SacRT Light Rail + Amtrak Capitol Corridor
     "boise-id": 0,            # No passenger rail
+    "baltimore-md": 265,      # Amtrak NEC/Acela + MARC Penn/Camden + MTA Light Rail & Metro
     "spokane-wa": 4,          # Amtrak Empire Builder
     "kansas-city-mo": 68,     # KC Streetcar + Amtrak
     "st-louis-mo": 180,       # MetroLink Red/Blue + Amtrak Lincoln Service
@@ -376,6 +379,7 @@ CIVIC_FLOOR_REF: dict[str, tuple[float, float, float, float]] = {
     "portland-or":        (0.34, 640, 4850, 88),
     "sacramento-ca":      (0.18, 620, 3120, 74),
     "boise-id":           (0.58, 285, 1680, 86),
+    "baltimore-md":       (0.02,1480, 3950, 74),
     "spokane-wa":         (0.22, 645, 4950, 78),
     "kansas-city-mo":     (0.10,1180, 4350, 72),
     "st-louis-mo":        (0.05,1340, 4820, 80),
@@ -467,4 +471,5 @@ ANCHOR_METRO_CORE_COUNTIES: dict[str, list[str]] = {
     "Ann Arbor": ["26161", "26163"],
     "Providence-Warwick": ["44007", "25025"],
     "New Haven-Milford": ["09009", "09001"],
+    "Baltimore-Columbia-Towson": ["24510", "24005", "24003", "24027"],
 }

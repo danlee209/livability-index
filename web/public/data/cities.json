@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at_utc": "2026-12-28T01:10:46.705298+00:00",
+    "generated_at_utc": "2026-12-28T01:27:31.975979+00:00",
     "universe_size": 100,
     "vibe_mode": "calibrated_placeholder",
     "default_mortgage_rate": 0.065,
@@ -96,7 +96,7 @@
         "source": "Bureau of Labor Statistics QCEW Annual County CSV API (2019 & 2023)",
         "url_template": "https://data.bls.gov/cew/data/api/{year}/a/area/{fips}.csv",
         "status": "live_api",
-        "counties_fetched": 113,
+        "counties_fetched": 116,
         "live_matched_cities": 100,
         "fallback_cities": 0
       },
@@ -155,7 +155,7 @@
       "scores": {
         "economic_gravity": 68.2,
         "connectivity": 88.0,
-        "civic_floor": 55.3,
+        "civic_floor": 55.5,
         "climate_risk": 30.0,
         "streetscape": 92.0,
         "culinary_craft": 88.0,
@@ -263,7 +263,7 @@
       "scores": {
         "economic_gravity": 68.2,
         "connectivity": 90.0,
-        "civic_floor": 54.1,
+        "civic_floor": 54.3,
         "climate_risk": 25.6,
         "streetscape": 88.0,
         "culinary_craft": 79.0,
@@ -371,7 +371,7 @@
       "scores": {
         "economic_gravity": 59.2,
         "connectivity": 84.4,
-        "civic_floor": 85.2,
+        "civic_floor": 85.3,
         "climate_risk": 31.8,
         "streetscape": 95.0,
         "culinary_craft": 86.0,
@@ -476,7 +476,7 @@
       "scores": {
         "economic_gravity": 51.4,
         "connectivity": 79.8,
-        "civic_floor": 67.9,
+        "civic_floor": 68.0,
         "climate_risk": 19.4,
         "streetscape": 82.0,
         "culinary_craft": 80.0,
@@ -581,7 +581,7 @@
       "scores": {
         "economic_gravity": 44.4,
         "connectivity": 92.0,
-        "civic_floor": 72.1,
+        "civic_floor": 72.2,
         "climate_risk": 25.1,
         "streetscape": 78.0,
         "culinary_craft": 82.0,
@@ -794,7 +794,7 @@
       "scores": {
         "economic_gravity": 74.3,
         "connectivity": 67.9,
-        "civic_floor": 79.6,
+        "civic_floor": 79.8,
         "climate_risk": 46.7,
         "streetscape": 91.0,
         "culinary_craft": 83.0,
@@ -1115,7 +1115,7 @@
       "scores": {
         "economic_gravity": 69.0,
         "connectivity": 90.8,
-        "civic_floor": 65.1,
+        "civic_floor": 65.2,
         "climate_risk": 23.2,
         "streetscape": 77.0,
         "culinary_craft": 73.0,
@@ -1222,7 +1222,7 @@
       "scores": {
         "economic_gravity": 51.4,
         "connectivity": 77.7,
-        "civic_floor": 59.6,
+        "civic_floor": 59.8,
         "climate_risk": 21.3,
         "streetscape": 84.0,
         "culinary_craft": 78.0,
@@ -1327,7 +1327,7 @@
       "scores": {
         "economic_gravity": 51.4,
         "connectivity": 83.7,
-        "civic_floor": 43.7,
+        "civic_floor": 44.0,
         "climate_risk": 20.5,
         "streetscape": 81.0,
         "culinary_craft": 82.0,
@@ -1432,7 +1432,7 @@
       "scores": {
         "economic_gravity": 64.6,
         "connectivity": 95.4,
-        "civic_floor": 53.8,
+        "civic_floor": 54.1,
         "climate_risk": 22.5,
         "streetscape": 87.0,
         "culinary_craft": 83.0,
@@ -1538,7 +1538,7 @@
       "scores": {
         "economic_gravity": 50.8,
         "connectivity": 55.1,
-        "civic_floor": 58.5,
+        "civic_floor": 58.6,
         "climate_risk": 27.4,
         "streetscape": 80.0,
         "culinary_craft": 71.0,
@@ -1643,7 +1643,7 @@
       "scores": {
         "economic_gravity": 64.9,
         "connectivity": 94.7,
-        "civic_floor": 57.6,
+        "civic_floor": 57.8,
         "climate_risk": 27.5,
         "streetscape": 83.0,
         "culinary_craft": 86.0,
@@ -1748,7 +1748,7 @@
       "scores": {
         "economic_gravity": 68.7,
         "connectivity": 91.1,
-        "civic_floor": 79.9,
+        "civic_floor": 80.0,
         "climate_risk": 27.5,
         "streetscape": 86.0,
         "culinary_craft": 76.0,
@@ -1963,7 +1963,7 @@
       "scores": {
         "economic_gravity": 68.2,
         "connectivity": 99.9,
-        "civic_floor": 50.3,
+        "civic_floor": 50.6,
         "climate_risk": 19.9,
         "streetscape": 89.0,
         "culinary_craft": 85.0,
@@ -2179,7 +2179,7 @@
       "scores": {
         "economic_gravity": 68.2,
         "connectivity": 90.7,
-        "civic_floor": 61.8,
+        "civic_floor": 62.0,
         "climate_risk": 29.7,
         "streetscape": 84.0,
         "culinary_craft": 76.0,
@@ -2501,7 +2501,7 @@
       "scores": {
         "economic_gravity": 59.2,
         "connectivity": 85.8,
-        "civic_floor": 60.7,
+        "civic_floor": 61.0,
         "climate_risk": 29.0,
         "streetscape": 94.0,
         "culinary_craft": 93.0,
@@ -2606,7 +2606,7 @@
       "scores": {
         "economic_gravity": 59.2,
         "connectivity": 84.7,
-        "civic_floor": 50.8,
+        "civic_floor": 51.1,
         "climate_risk": 30.9,
         "streetscape": 84.0,
         "culinary_craft": 89.0,
@@ -2711,7 +2711,7 @@
       "scores": {
         "economic_gravity": 59.2,
         "connectivity": 81.5,
-        "civic_floor": 84.9,
+        "civic_floor": 85.0,
         "climate_risk": 28.2,
         "streetscape": 87.0,
         "culinary_craft": 76.0,
@@ -2816,7 +2816,7 @@
       "scores": {
         "economic_gravity": 51.4,
         "connectivity": 78.8,
-        "civic_floor": 73.6,
+        "civic_floor": 73.7,
         "climate_risk": 19.5,
         "streetscape": 86.0,
         "culinary_craft": 74.0,
@@ -2921,7 +2921,7 @@
       "scores": {
         "economic_gravity": 51.4,
         "connectivity": 76.1,
-        "civic_floor": 79.9,
+        "civic_floor": 80.0,
         "climate_risk": 20.8,
         "streetscape": 88.0,
         "culinary_craft": 66.0,
@@ -3026,7 +3026,7 @@
       "scores": {
         "economic_gravity": 44.4,
         "connectivity": 91.3,
-        "civic_floor": 53.5,
+        "civic_floor": 53.7,
         "climate_risk": 24.8,
         "streetscape": 83.0,
         "culinary_craft": 76.0,
@@ -3133,7 +3133,7 @@
       "scores": {
         "economic_gravity": 44.4,
         "connectivity": 92.2,
-        "civic_floor": 52.8,
+        "civic_floor": 53.1,
         "climate_risk": 33.6,
         "streetscape": 91.0,
         "culinary_craft": 85.0,
@@ -3240,7 +3240,7 @@
       "scores": {
         "economic_gravity": 44.4,
         "connectivity": 94.2,
-        "civic_floor": 71.2,
+        "civic_floor": 71.4,
         "climate_risk": 38.2,
         "streetscape": 77.0,
         "culinary_craft": 81.0,
@@ -3347,7 +3347,7 @@
       "scores": {
         "economic_gravity": 64.6,
         "connectivity": 96.1,
-        "civic_floor": 50.6,
+        "civic_floor": 50.9,
         "climate_risk": 20.1,
         "streetscape": 90.0,
         "culinary_craft": 79.0,
@@ -3453,7 +3453,7 @@
       "scores": {
         "economic_gravity": 64.6,
         "connectivity": 88.3,
-        "civic_floor": 69.8,
+        "civic_floor": 69.9,
         "climate_risk": 20.3,
         "streetscape": 83.0,
         "culinary_craft": 74.0,
@@ -3559,7 +3559,7 @@
       "scores": {
         "economic_gravity": 64.6,
         "connectivity": 88.8,
-        "civic_floor": 79.2,
+        "civic_floor": 79.3,
         "climate_risk": 22.5,
         "streetscape": 72.0,
         "culinary_craft": 71.0,
@@ -3665,7 +3665,7 @@
       "scores": {
         "economic_gravity": 49.6,
         "connectivity": 68.6,
-        "civic_floor": 51.3,
+        "civic_floor": 51.6,
         "climate_risk": 40.7,
         "streetscape": 88.0,
         "culinary_craft": 65.0,
@@ -3770,7 +3770,7 @@
       "scores": {
         "economic_gravity": 57.7,
         "connectivity": 64.4,
-        "civic_floor": 52.2,
+        "civic_floor": 52.5,
         "climate_risk": 22.2,
         "streetscape": 74.0,
         "culinary_craft": 77.0,
@@ -3875,7 +3875,7 @@
       "scores": {
         "economic_gravity": 74.3,
         "connectivity": 87.5,
-        "civic_floor": 48.5,
+        "civic_floor": 48.8,
         "climate_risk": 43.7,
         "streetscape": 88.0,
         "culinary_craft": 92.0,
@@ -3982,7 +3982,7 @@
       "scores": {
         "economic_gravity": 74.3,
         "connectivity": 79.2,
-        "civic_floor": 61.6,
+        "civic_floor": 61.8,
         "climate_risk": 56.6,
         "streetscape": 83.0,
         "culinary_craft": 81.0,
@@ -4089,7 +4089,7 @@
       "scores": {
         "economic_gravity": 73.1,
         "connectivity": 80.0,
-        "civic_floor": 75.0,
+        "civic_floor": 75.1,
         "climate_risk": 39.7,
         "streetscape": 82.0,
         "culinary_craft": 80.0,
@@ -4196,7 +4196,7 @@
       "scores": {
         "economic_gravity": 69.9,
         "connectivity": 89.7,
-        "civic_floor": 35.5,
+        "civic_floor": 35.9,
         "climate_risk": 38.1,
         "streetscape": 85.0,
         "culinary_craft": 85.0,
@@ -4302,7 +4302,7 @@
       "scores": {
         "economic_gravity": 74.2,
         "connectivity": 66.0,
-        "civic_floor": 60.6,
+        "civic_floor": 60.8,
         "climate_risk": 38.3,
         "streetscape": 80.0,
         "culinary_craft": 74.0,
@@ -4407,7 +4407,7 @@
       "scores": {
         "economic_gravity": 65.0,
         "connectivity": 51.3,
-        "civic_floor": 36.1,
+        "civic_floor": 36.5,
         "climate_risk": 29.5,
         "streetscape": 60.0,
         "culinary_craft": 75.0,
@@ -4512,7 +4512,7 @@
       "scores": {
         "economic_gravity": 55.6,
         "connectivity": 84.3,
-        "civic_floor": 37.3,
+        "civic_floor": 37.7,
         "climate_risk": 20.9,
         "streetscape": 81.0,
         "culinary_craft": 88.0,
@@ -4617,7 +4617,7 @@
       "scores": {
         "economic_gravity": 36.9,
         "connectivity": 44.5,
-        "civic_floor": 27.5,
+        "civic_floor": 27.9,
         "climate_risk": 40.4,
         "streetscape": 74.0,
         "culinary_craft": 86.0,
@@ -4722,7 +4722,7 @@
       "scores": {
         "economic_gravity": 42.8,
         "connectivity": 64.4,
-        "civic_floor": 34.4,
+        "civic_floor": 34.8,
         "climate_risk": 25.4,
         "streetscape": 80.0,
         "culinary_craft": 81.0,
@@ -4827,7 +4827,7 @@
       "scores": {
         "economic_gravity": 67.5,
         "connectivity": 90.3,
-        "civic_floor": 27.6,
+        "civic_floor": 28.1,
         "climate_risk": 11.9,
         "streetscape": 71.0,
         "culinary_craft": 84.0,
@@ -4932,7 +4932,7 @@
       "scores": {
         "economic_gravity": 79.6,
         "connectivity": 58.6,
-        "civic_floor": 35.4,
+        "civic_floor": 35.8,
         "climate_risk": 23.5,
         "streetscape": 64.0,
         "culinary_craft": 91.0,
@@ -5037,7 +5037,7 @@
       "scores": {
         "economic_gravity": 64.9,
         "connectivity": 83.6,
-        "civic_floor": 18.5,
+        "civic_floor": 19.0,
         "climate_risk": 24.5,
         "streetscape": 54.0,
         "culinary_craft": 72.0,
@@ -5142,7 +5142,7 @@
       "scores": {
         "economic_gravity": 61.0,
         "connectivity": 52.0,
-        "civic_floor": 9.7,
+        "civic_floor": 10.2,
         "climate_risk": 27.7,
         "streetscape": 58.0,
         "culinary_craft": 84.0,
@@ -5247,7 +5247,7 @@
       "scores": {
         "economic_gravity": 44.2,
         "connectivity": 16.7,
-        "civic_floor": 51.6,
+        "civic_floor": 51.9,
         "climate_risk": 48.2,
         "streetscape": 90.0,
         "culinary_craft": 94.0,
@@ -5350,7 +5350,7 @@
       "scores": {
         "economic_gravity": 53.7,
         "connectivity": 13.9,
-        "civic_floor": 50.5,
+        "civic_floor": 50.9,
         "climate_risk": 37.7,
         "streetscape": 82.0,
         "culinary_craft": 82.0,
@@ -5453,7 +5453,7 @@
       "scores": {
         "economic_gravity": 69.0,
         "connectivity": 78.1,
-        "civic_floor": 25.5,
+        "civic_floor": 26.1,
         "climate_risk": 6.7,
         "streetscape": 66.0,
         "culinary_craft": 76.0,
@@ -5558,7 +5558,7 @@
       "scores": {
         "economic_gravity": 50.9,
         "connectivity": 30.2,
-        "civic_floor": 17.9,
+        "civic_floor": 18.3,
         "climate_risk": 30.5,
         "streetscape": 62.0,
         "culinary_craft": 77.0,
@@ -5663,7 +5663,7 @@
       "scores": {
         "economic_gravity": 39.4,
         "connectivity": 34.6,
-        "civic_floor": 9.4,
+        "civic_floor": 9.9,
         "climate_risk": 37.4,
         "streetscape": 38.0,
         "culinary_craft": 54.0,
@@ -5766,7 +5766,7 @@
       "scores": {
         "economic_gravity": 68.7,
         "connectivity": 66.9,
-        "civic_floor": 27.0,
+        "civic_floor": 27.4,
         "climate_risk": 24.4,
         "streetscape": 53.0,
         "culinary_craft": 75.0,
@@ -5872,7 +5872,7 @@
       "scores": {
         "economic_gravity": 52.9,
         "connectivity": 38.0,
-        "civic_floor": 9.2,
+        "civic_floor": 9.7,
         "climate_risk": 32.1,
         "streetscape": 52.0,
         "culinary_craft": 70.0,
@@ -5977,7 +5977,7 @@
       "scores": {
         "economic_gravity": 45.5,
         "connectivity": 57.1,
-        "civic_floor": 29.4,
+        "civic_floor": 29.8,
         "climate_risk": 28.8,
         "streetscape": 79.0,
         "culinary_craft": 80.0,
@@ -6082,7 +6082,7 @@
       "scores": {
         "economic_gravity": 58.4,
         "connectivity": 75.2,
-        "civic_floor": 32.9,
+        "civic_floor": 33.3,
         "climate_risk": 17.5,
         "streetscape": 83.0,
         "culinary_craft": 94.0,
@@ -6187,7 +6187,7 @@
       "scores": {
         "economic_gravity": 48.2,
         "connectivity": 61.4,
-        "civic_floor": 22.9,
+        "civic_floor": 23.4,
         "climate_risk": 15.2,
         "streetscape": 72.0,
         "culinary_craft": 81.0,
@@ -6292,7 +6292,7 @@
       "scores": {
         "economic_gravity": 57.0,
         "connectivity": 18.1,
-        "civic_floor": 51.9,
+        "civic_floor": 52.3,
         "climate_risk": 26.1,
         "streetscape": 68.0,
         "culinary_craft": 72.0,
@@ -6384,72 +6384,75 @@
       ]
     },
     {
-      "city_id": "spokane-wa",
-      "name": "Spokane",
-      "state": "WA",
+      "city_id": "baltimore-md",
+      "name": "Baltimore",
+      "state": "MD",
       "archetype": "mid_sized_city",
-      "fips_place": "5367000",
-      "fips_county": "53063",
-      "lat": 47.6588,
-      "lon": -117.426,
-      "nearest_hub_airport": "GEG",
-      "anchor_metro": "Spokane-Spokane Valley",
+      "fips_place": "2404000",
+      "fips_county": "24510",
+      "lat": 39.2904,
+      "lon": -76.6122,
+      "nearest_hub_airport": "BWI",
+      "anchor_metro": "Baltimore-Columbia-Towson",
       "scores": {
-        "economic_gravity": 45.6,
-        "connectivity": 23.0,
-        "civic_floor": 22.8,
-        "climate_risk": 29.7,
-        "streetscape": 64.0,
-        "culinary_craft": 67.0,
-        "ambient_energy": 65.0,
-        "groundedness": 82.0,
-        "nature_integration": 80.0
+        "economic_gravity": 47.5,
+        "connectivity": 84.3,
+        "civic_floor": 12.2,
+        "climate_risk": 23.7,
+        "streetscape": 79.0,
+        "culinary_craft": 82.0,
+        "ambient_energy": 75.0,
+        "groundedness": 90.0,
+        "nature_integration": 64.0
       },
       "cost_inputs": {
-        "median_home_value": 384648,
-        "property_tax_rate": 0.0102,
-        "income_tax_eff_150k": 0.0,
-        "income_tax_eff_300k": 0.0,
-        "income_tax_eff_500k": 0.0,
-        "local_income_tax_addon": 0.0,
-        "home_price_spread_ratio": 2.099,
+        "median_home_value": 181356,
+        "property_tax_rate": 0.0178,
+        "income_tax_eff_150k": 0.075,
+        "income_tax_eff_300k": 0.08,
+        "income_tax_eff_500k": 0.084,
+        "local_income_tax_addon": 0.032,
+        "home_price_spread_ratio": 3.361,
         "home_value_source": "live_zillow_zhvi_sfr"
       },
       "metrics": {
-        "high_wage_jobs_45m": 96351,
-        "avg_annual_pay_regional": 60430,
-        "industry_diversification": 0.8277,
-        "wage_emp_growth_5yr_pct": 14.89,
-        "nonstop_destinations_45m": 10,
-        "flight_route_frequency_45m": 15,
-        "airports_in_45m": [],
-        "daily_rail_departures": 4,
-        "school_value_add_seda": 0.22,
-        "violent_crime_per_100k": 645,
-        "property_crime_per_100k": 4950,
-        "park_access_score": 78,
-        "pleasant_days_per_year": 88.4,
-        "extreme_heat_days_per_year": 18.5,
-        "median_us_aqi": 35.0,
-        "unhealthy_aqi_pct": 1.24,
-        "fema_risk_score": 89.98,
-        "fema_risk_rating": "Relatively Moderate"
+        "high_wage_jobs_45m": 572676,
+        "avg_annual_pay_regional": 74562,
+        "industry_diversification": 0.8188,
+        "wage_emp_growth_5yr_pct": 7.19,
+        "nonstop_destinations_45m": 104,
+        "flight_route_frequency_45m": 283,
+        "airports_in_45m": [
+          "BWI",
+          "DCA"
+        ],
+        "daily_rail_departures": 265,
+        "school_value_add_seda": 0.02,
+        "violent_crime_per_100k": 1480,
+        "property_crime_per_100k": 3950,
+        "park_access_score": 74,
+        "pleasant_days_per_year": 107.9,
+        "extreme_heat_days_per_year": 8.0,
+        "median_us_aqi": 49.0,
+        "unhealthy_aqi_pct": 0.09,
+        "fema_risk_score": 95.01,
+        "fema_risk_rating": "Relatively High"
       },
       "vibe_dossier": {
-        "osm_independent_ratio": 0.665,
-        "poi_density_1mi": 120,
-        "culinary_acclaim_per_100k": 4.5,
-        "intersection_density_sqmi": 138,
-        "home_price_spread_ratio": 2.099,
-        "vibe_source": "calibrated_proxy_pending_osm"
+        "osm_independent_ratio": 0.882,
+        "poi_density_1mi": 230,
+        "culinary_acclaim_per_100k": 8.8,
+        "intersection_density_sqmi": 340,
+        "home_price_spread_ratio": 3.361,
+        "vibe_source": "live_osm_overpass"
       },
       "elo_matchups": [
         {
           "pillar": "streetscape",
-          "opponent_id": "greensboro-nc",
-          "opponent_name": "Greensboro, NC",
+          "opponent_id": "richmond-va",
+          "opponent_name": "Richmond, VA",
           "outcome": "WIN",
-          "reason": "High-speed multi-lane arterials and strip-center setbacks reduce continuous pedestrian cohesion.",
+          "reason": "Historic brick neighborhoods and walkable commercial strips balance out wider suburban arterials.",
           "source": "calibration_preview"
         },
         {
@@ -6457,7 +6460,7 @@
           "opponent_id": "greensboro-nc",
           "opponent_name": "Greensboro, NC",
           "outcome": "WIN",
-          "reason": "Healthy pocket of local roasters and neighborhood bistros alongside standard regional chains.",
+          "reason": "High independent-to-chain cafe ratio, acclaimed chef-driven kitchens, and strong bakery/bookstore density.",
           "source": "calibration_preview"
         },
         {
@@ -6478,10 +6481,10 @@
         },
         {
           "pillar": "nature_integration",
-          "opponent_id": "brookline-ma",
-          "opponent_name": "Brookline, MA",
+          "opponent_id": "greensboro-nc",
+          "opponent_name": "Greensboro, NC",
           "outcome": "WIN",
-          "reason": "Accessible riverfront or greenway corridors woven into neighborhoods without requiring highway travel.",
+          "reason": "Major natural topography and trail systems require a longer regional drive outside the urban core.",
           "source": "calibration_preview"
         }
       ]
@@ -6500,7 +6503,7 @@
       "scores": {
         "economic_gravity": 47.3,
         "connectivity": 61.2,
-        "civic_floor": 12.0,
+        "civic_floor": 12.6,
         "climate_risk": 24.9,
         "streetscape": 65.0,
         "culinary_craft": 78.0,
@@ -6605,7 +6608,7 @@
       "scores": {
         "economic_gravity": 50.8,
         "connectivity": 72.4,
-        "civic_floor": 15.0,
+        "civic_floor": 15.1,
         "climate_risk": 24.8,
         "streetscape": 76.0,
         "culinary_craft": 80.0,
@@ -6710,7 +6713,7 @@
       "scores": {
         "economic_gravity": 47.6,
         "connectivity": 29.1,
-        "civic_floor": 27.3,
+        "civic_floor": 27.7,
         "climate_risk": 29.4,
         "streetscape": 61.0,
         "culinary_craft": 73.0,
@@ -6815,7 +6818,7 @@
       "scores": {
         "economic_gravity": 49.4,
         "connectivity": 20.2,
-        "civic_floor": 25.5,
+        "civic_floor": 26.0,
         "climate_risk": 32.6,
         "streetscape": 63.0,
         "culinary_craft": 71.0,
@@ -6920,7 +6923,7 @@
       "scores": {
         "economic_gravity": 40.2,
         "connectivity": 55.9,
-        "civic_floor": 15.2,
+        "civic_floor": 15.8,
         "climate_risk": 36.8,
         "streetscape": 77.0,
         "culinary_craft": 81.0,
@@ -7025,7 +7028,7 @@
       "scores": {
         "economic_gravity": 45.5,
         "connectivity": 28.6,
-        "civic_floor": 24.8,
+        "civic_floor": 25.3,
         "climate_risk": 37.5,
         "streetscape": 69.0,
         "culinary_craft": 76.0,
@@ -7130,7 +7133,7 @@
       "scores": {
         "economic_gravity": 49.6,
         "connectivity": 70.2,
-        "civic_floor": 13.3,
+        "civic_floor": 13.6,
         "climate_risk": 43.8,
         "streetscape": 71.0,
         "culinary_craft": 78.0,
@@ -7235,7 +7238,7 @@
       "scores": {
         "economic_gravity": 46.4,
         "connectivity": 56.3,
-        "civic_floor": 23.3,
+        "civic_floor": 23.8,
         "climate_risk": 41.2,
         "streetscape": 75.0,
         "culinary_craft": 75.0,
@@ -7340,7 +7343,7 @@
       "scores": {
         "economic_gravity": 36.2,
         "connectivity": 35.2,
-        "civic_floor": 18.4,
+        "civic_floor": 18.9,
         "climate_risk": 44.6,
         "streetscape": 70.0,
         "culinary_craft": 70.0,
@@ -7445,7 +7448,7 @@
       "scores": {
         "economic_gravity": 48.5,
         "connectivity": 52.0,
-        "civic_floor": 26.6,
+        "civic_floor": 27.0,
         "climate_risk": 40.1,
         "streetscape": 86.0,
         "culinary_craft": 88.0,
@@ -7550,7 +7553,7 @@
       "scores": {
         "economic_gravity": 51.4,
         "connectivity": 59.5,
-        "civic_floor": 20.1,
+        "civic_floor": 20.6,
         "climate_risk": 63.5,
         "streetscape": 81.0,
         "culinary_craft": 85.0,
@@ -7655,7 +7658,7 @@
       "scores": {
         "economic_gravity": 65.8,
         "connectivity": 50.4,
-        "civic_floor": 22.0,
+        "civic_floor": 22.5,
         "climate_risk": 34.4,
         "streetscape": 68.0,
         "culinary_craft": 84.0,
@@ -7760,7 +7763,7 @@
       "scores": {
         "economic_gravity": 50.7,
         "connectivity": 32.9,
-        "civic_floor": 33.7,
+        "civic_floor": 34.0,
         "climate_risk": 44.0,
         "streetscape": 93.0,
         "culinary_craft": 93.0,
@@ -7865,7 +7868,7 @@
       "scores": {
         "economic_gravity": 49.8,
         "connectivity": 28.8,
-        "civic_floor": 26.0,
+        "civic_floor": 26.4,
         "climate_risk": 35.0,
         "streetscape": 74.0,
         "culinary_craft": 76.0,
@@ -7970,7 +7973,7 @@
       "scores": {
         "economic_gravity": 39.7,
         "connectivity": 30.3,
-        "civic_floor": 23.3,
+        "civic_floor": 23.8,
         "climate_risk": 35.3,
         "streetscape": 92.0,
         "culinary_craft": 83.0,
@@ -8073,7 +8076,7 @@
       "scores": {
         "economic_gravity": 68.7,
         "connectivity": 44.9,
-        "civic_floor": 35.9,
+        "civic_floor": 36.4,
         "climate_risk": 29.9,
         "streetscape": 72.0,
         "culinary_craft": 80.0,
@@ -8179,7 +8182,7 @@
       "scores": {
         "economic_gravity": 50.7,
         "connectivity": 24.1,
-        "civic_floor": 19.6,
+        "civic_floor": 20.1,
         "climate_risk": 34.9,
         "streetscape": 72.0,
         "culinary_craft": 80.0,
@@ -8284,7 +8287,7 @@
       "scores": {
         "economic_gravity": 52.1,
         "connectivity": 11.0,
-        "civic_floor": 19.6,
+        "civic_floor": 20.1,
         "climate_risk": 30.4,
         "streetscape": 68.0,
         "culinary_craft": 73.0,
@@ -8387,7 +8390,7 @@
       "scores": {
         "economic_gravity": 45.4,
         "connectivity": 44.6,
-        "civic_floor": 16.2,
+        "civic_floor": 16.7,
         "climate_risk": 30.0,
         "streetscape": 58.0,
         "culinary_craft": 81.0,
@@ -8492,7 +8495,7 @@
       "scores": {
         "economic_gravity": 51.1,
         "connectivity": 12.6,
-        "civic_floor": 34.0,
+        "civic_floor": 34.4,
         "climate_risk": 26.0,
         "streetscape": 48.0,
         "culinary_craft": 64.0,
@@ -8595,7 +8598,7 @@
       "scores": {
         "economic_gravity": 66.8,
         "connectivity": 51.6,
-        "civic_floor": 63.4,
+        "civic_floor": 63.6,
         "climate_risk": 23.5,
         "streetscape": 82.0,
         "culinary_craft": 84.0,
@@ -8700,7 +8703,7 @@
       "scores": {
         "economic_gravity": 66.8,
         "connectivity": 53.3,
-        "civic_floor": 75.3,
+        "civic_floor": 75.4,
         "climate_risk": 22.3,
         "streetscape": 77.0,
         "culinary_craft": 71.0,
@@ -8805,7 +8808,7 @@
       "scores": {
         "economic_gravity": 65.8,
         "connectivity": 32.7,
-        "civic_floor": 67.2,
+        "civic_floor": 67.3,
         "climate_risk": 44.5,
         "streetscape": 82.0,
         "culinary_craft": 79.0,
@@ -8910,7 +8913,7 @@
       "scores": {
         "economic_gravity": 15.5,
         "connectivity": 23.7,
-        "civic_floor": 42.9,
+        "civic_floor": 43.2,
         "climate_risk": 53.9,
         "streetscape": 84.0,
         "culinary_craft": 85.0,
@@ -9013,7 +9016,7 @@
       "scores": {
         "economic_gravity": 69.0,
         "connectivity": 43.1,
-        "civic_floor": 73.8,
+        "civic_floor": 74.0,
         "climate_risk": 51.3,
         "streetscape": 80.0,
         "culinary_craft": 81.0,
@@ -9118,7 +9121,7 @@
       "scores": {
         "economic_gravity": 64.0,
         "connectivity": 60.5,
-        "civic_floor": 72.6,
+        "civic_floor": 72.7,
         "climate_risk": 61.7,
         "streetscape": 78.0,
         "culinary_craft": 82.0,
@@ -9223,7 +9226,7 @@
       "scores": {
         "economic_gravity": 46.3,
         "connectivity": 5.4,
-        "civic_floor": 62.8,
+        "civic_floor": 63.1,
         "climate_risk": 34.3,
         "streetscape": 74.0,
         "culinary_craft": 80.0,
@@ -9326,7 +9329,7 @@
       "scores": {
         "economic_gravity": 48.3,
         "connectivity": 64.4,
-        "civic_floor": 66.2,
+        "civic_floor": 66.5,
         "climate_risk": 34.8,
         "streetscape": 86.0,
         "culinary_craft": 86.0,
@@ -9431,7 +9434,7 @@
       "scores": {
         "economic_gravity": 37.3,
         "connectivity": 27.2,
-        "civic_floor": 48.2,
+        "civic_floor": 48.5,
         "climate_risk": 54.9,
         "streetscape": 85.0,
         "culinary_craft": 87.0,
@@ -9534,7 +9537,7 @@
       "scores": {
         "economic_gravity": 37.8,
         "connectivity": 9.6,
-        "civic_floor": 37.8,
+        "civic_floor": 38.1,
         "climate_risk": 42.0,
         "streetscape": 79.0,
         "culinary_craft": 90.0,
@@ -9637,7 +9640,7 @@
       "scores": {
         "economic_gravity": 51.8,
         "connectivity": 6.7,
-        "civic_floor": 60.9,
+        "civic_floor": 61.2,
         "climate_risk": 40.4,
         "streetscape": 74.0,
         "culinary_craft": 76.0,
@@ -9740,7 +9743,7 @@
       "scores": {
         "economic_gravity": 47.1,
         "connectivity": 22.2,
-        "civic_floor": 52.0,
+        "civic_floor": 52.3,
         "climate_risk": 53.3,
         "streetscape": 93.0,
         "culinary_craft": 88.0,
@@ -9843,7 +9846,7 @@
       "scores": {
         "economic_gravity": 60.9,
         "connectivity": 56.5,
-        "civic_floor": 61.7,
+        "civic_floor": 61.9,
         "climate_risk": 42.1,
         "streetscape": 91.0,
         "culinary_craft": 88.0,
@@ -9948,7 +9951,7 @@
       "scores": {
         "economic_gravity": 36.3,
         "connectivity": 32.0,
-        "civic_floor": 60.7,
+        "civic_floor": 60.9,
         "climate_risk": 47.6,
         "streetscape": 87.0,
         "culinary_craft": 81.0,
@@ -10053,7 +10056,7 @@
       "scores": {
         "economic_gravity": 2.3,
         "connectivity": 20.0,
-        "civic_floor": 56.4,
+        "civic_floor": 56.6,
         "climate_risk": 48.5,
         "streetscape": 81.0,
         "culinary_craft": 79.0,
@@ -10158,7 +10161,7 @@
       "scores": {
         "economic_gravity": 6.2,
         "connectivity": 39.5,
-        "civic_floor": 56.5,
+        "civic_floor": 56.8,
         "climate_risk": 50.6,
         "streetscape": 87.0,
         "culinary_craft": 83.0,
@@ -10263,7 +10266,7 @@
       "scores": {
         "economic_gravity": 38.0,
         "connectivity": 6.1,
-        "civic_floor": 49.1,
+        "civic_floor": 49.4,
         "climate_risk": 33.3,
         "streetscape": 74.0,
         "culinary_craft": 77.0,
@@ -10366,7 +10369,7 @@
       "scores": {
         "economic_gravity": 19.6,
         "connectivity": 42.6,
-        "civic_floor": 32.0,
+        "civic_floor": 32.4,
         "climate_risk": 43.8,
         "streetscape": 90.0,
         "culinary_craft": 88.0,
@@ -10471,7 +10474,7 @@
       "scores": {
         "economic_gravity": 32.4,
         "connectivity": 13.8,
-        "civic_floor": 57.2,
+        "civic_floor": 57.4,
         "climate_risk": 56.9,
         "streetscape": 84.0,
         "culinary_craft": 80.0,
@@ -10574,7 +10577,7 @@
       "scores": {
         "economic_gravity": 40.4,
         "connectivity": 27.7,
-        "civic_floor": 47.3,
+        "civic_floor": 47.6,
         "climate_risk": 38.9,
         "streetscape": 77.0,
         "culinary_craft": 78.0,

@@ -1,0 +1,33 @@
+{
+  "city_id": "baltimore-md",
+  "name": "Baltimore",
+  "state": "MD",
+  "archetype": "mid_sized_city",
+  "anchor_metro": "Baltimore-Columbia-Towson",
+  "home_price_spread_ratio": 3.361,
+  "culinary_acclaim_per_100k": 8.8,
+  "median_home_value": 181356,
+  "daily_rail_departures": 265,
+  "park_access_score": 74,
+  "pleasant_days_per_year": 107.9,
+  "osm_independent_ratio": 0.882,
+  "poi_density_1mi": 230,
+  "osm_food_drink_1mi": 212,
+  "osm_bakeries_1mi": 8,
+  "osm_bookstores_1mi": 3,
+  "osm_gyms_1mi": 7,
+  "osm_parks_2km": 23,
+  "osm_pedestrian_segments_1mi": 182,
+  "intersection_density_sqmi": 340,
+  "sample_independent_venues": [
+    "Roys (restaurant)",
+    "Restaurante T\u00edo Pepe (restaurant)",
+    "The Capital Grill (restaurant)",
+    "Poblano Mexican Grill (restaurant)",
+    "Miss Shirley's Cafe (restaurant)",
+    "B&O American Brasserie (restaurant)",
+    "Taste of China (restaurant)",
+    "Uncle Lee's Restaurant (restaurant)"
+  ],
+  "vibe_source": "live_osm_overpass"
+}

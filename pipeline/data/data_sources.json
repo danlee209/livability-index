@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T01:06:52.086111+00:00",
+  "generated_at_utc": "2026-12-28T01:26:58.774442+00:00",
   "universe_size": 100,
   "datasets": {
     "housing_zhvi": {
@@ -18,7 +18,7 @@
       "source": "Bureau of Labor Statistics QCEW Annual County CSV API (2019 & 2023)",
       "url_template": "https://data.bls.gov/cew/data/api/{year}/a/area/{fips}.csv",
       "status": "live_api",
-      "counties_fetched": 113,
+      "counties_fetched": 116,
       "live_matched_cities": 100,
       "fallback_cities": 0
     },

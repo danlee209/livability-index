@@ -75,6 +75,7 @@ VIBE_PRIORS: dict[str, tuple[float, float, float, float, float, float]] = {
     "portland-or":        (83, 94, 85, 74, 88, 16.0),
     "sacramento-ca":      (72, 81, 74, 78, 70,  8.4),
     "boise-id":           (68, 72, 72, 73, 87,  5.6),
+    "baltimore-md":       (79, 82, 75, 90, 64,  8.8),
     "spokane-wa":         (64, 67, 65, 82, 80,  4.5),
     "kansas-city-mo":     (65, 78, 73, 84, 54,  7.4),
     "st-louis-mo":        (76, 80, 71, 86, 58,  8.2),
