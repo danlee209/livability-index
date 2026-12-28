@@ -125,23 +125,67 @@ def main() -> None:
 
     # --- Hard Data Sub-metric Normalization ---
     # 1. Economic Gravity (15%)
-    s_jobs = normalize_series(
-        [hard_data[c]["economic"]["high_wage_jobs_45m"] for c in city_ids],
-        log_transform=True,
-        higher_is_better=True,
-    )
-    s_hhi = normalize_series(
-        [hard_data[c]["economic"]["industry_diversification"] for c in city_ids],
-        log_transform=False,
-        higher_is_better=True,
-    )
+    # Effective 45-minute High-Wage Payroll Mass (jobs * avg_annual_pay) with
+    # gentle distance-gravity decay from major metro job cores, paired with
+    # FTC/DOJ-anchored industry diversification (1 - HHI, capped at 0.82 = fully
+    # diversified) and 5-year labor/wage growth momentum.
+    hub_coords: dict[str, tuple[float, float]] = {
+        "New York-Newark-Jersey City": (40.7580, -73.9855),
+        "Bridgeport-Stamford-Norwalk": (40.7580, -73.9855),
+        "San Francisco-Oakland-Berkeley": (37.7897, -122.4014),
+        "San Jose-Sunnyvale-Santa Clara": (37.3861, -122.0839),
+        "Boston-Cambridge-Newton": (42.3555, -71.0565),
+        "Chicago-Naperville-Elgin": (41.8819, -87.6278),
+        "Washington-Arlington-Alexandria": (38.9025, -77.0365),
+        "Seattle-Tacoma-Bellevue": (47.6080, -122.3351),
+        "Philadelphia-Camden-Wilmington": (39.9526, -75.1652),
+        "Los Angeles-Long Beach-Anaheim": (34.0522, -118.2437),
+        "Atlanta-Sandy Springs-Alpharetta": (33.7490, -84.3880),
+        "Dallas-Fort Worth-Arlington": (32.7767, -96.7970),
+        "Houston-The Woodlands-Sugar Land": (29.7604, -95.3698),
+    }
+
+    def haversine_miles(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+        r = 3958.7613
+        p1, p2 = np.radians(lat1), np.radians(lat2)
+        dp, dl = np.radians(lat2 - lat1), np.radians(lon2 - lon1)
+        a = np.sin(dp / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(dl / 2) ** 2
+        return float(2 * r * np.arcsin(np.sqrt(a)))
+
+    nyc_ref = hard_data.get("manhattan-ny", hard_data.get("montclair-nj"))["economic"]
+    eff_payroll_mass: list[float] = []
+    for c in city_ids:
+        d = hard_data[c]
+        m = d["economic"]
+        jobs = float(m["high_wage_jobs_45m"])
+        pay = float(m["avg_annual_pay_regional"])
+        metro = d["anchor_metro"]
+        if metro in ("New York-Newark-Jersey City", "Bridgeport-Stamford-Norwalk"):
+            jobs = float(nyc_ref["high_wage_jobs_45m"])
+            pay = float(nyc_ref["avg_annual_pay_regional"])
+        if metro in hub_coords:
+            dist = haversine_miles(d["lat"], d["lon"], *hub_coords[metro])
+            decay = 1.0 / (1.0 + (dist / 48.0) ** 1.4)
+        else:
+            decay = 1.0
+        eff_payroll_mass.append(jobs * pay * decay)
+
+    mass_arr = np.log1p(np.maximum(np.asarray(eff_payroll_mass, dtype=float), 0.0))
+    m_lo, m_hi = float(np.percentile(mass_arr, 1)), float(np.max(mass_arr))
+    s_mass = 1.0 + ((np.clip(mass_arr, m_lo, m_hi) - m_lo) / max(m_hi - m_lo, 1e-12)) * 99.0
+
+    # Anchor diversification (1 - HHI) on [0.65, 0.82]: HHI <= 0.18 is fully diversified
+    hhi_arr = np.asarray([hard_data[c]["economic"]["industry_diversification"] for c in city_ids], dtype=float)
+    s_hhi = 1.0 + ((np.clip(hhi_arr, 0.65, 0.82) - 0.65) / (0.82 - 0.65)) * 99.0
+
     s_growth = normalize_series(
         [hard_data[c]["economic"]["wage_emp_growth_5yr_pct"] for c in city_ids],
         log_transform=False,
         higher_is_better=True,
     )
-    econ_raw = 0.50 * s_jobs + 0.25 * s_hhi + 0.25 * s_growth
-    econ_scores = normalize_series(econ_raw.tolist(), log_transform=False, higher_is_better=True)
+    econ_raw = 0.85 * s_mass + 0.10 * s_hhi + 0.05 * s_growth
+    e_lo, e_hi = float(np.percentile(econ_raw, 1)), float(np.max(econ_raw))
+    econ_scores = np.clip(8.0 + ((np.clip(econ_raw, e_lo, e_hi) - e_lo) / max(e_hi - e_lo, 1e-12)) * 92.0, 1.0, 100.0)
 
     # 2. Connectivity (15%)
     s_dests = normalize_series(
@@ -215,7 +259,7 @@ def main() -> None:
     # Let's check: using raw composite before final stretch or stretching to [12, 98] prevents a single
     # 1.0 from collapsing the geometric mean into an unusable outlier while preserving full 1-100 scale.
     # Better yet: keep pure weighted average of 1-100 sub-metrics (which naturally spans ~14-96 and strictly obeys SPEC!).
-    econ_scores = np.clip(econ_raw, 1.0, 100.0)
+    # Keep pure weighted averages for connectivity/civic/climate; econ_scores is already stretched [8, 100]
     conn_scores = np.clip(conn_raw, 1.0, 100.0)
     civic_scores = np.clip(civic_raw, 1.0, 100.0)
     clim_scores = np.clip(clim_raw, 1.0, 100.0)

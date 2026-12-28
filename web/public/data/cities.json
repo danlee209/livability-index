@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at_utc": "2026-12-28T19:22:19.503947+00:00",
+    "generated_at_utc": "2026-12-28T19:42:54.284571+00:00",
     "universe_size": 200,
     "vibe_mode": "elo_full_tournament",
     "default_mortgage_rate": 0.065,
@@ -154,7 +154,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 98.1,
         "connectivity": 85.5,
         "civic_floor": 54.8,
         "climate_risk": 31.1,
@@ -272,7 +272,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 97.6,
         "connectivity": 87.2,
         "civic_floor": 53.6,
         "climate_risk": 27.0,
@@ -390,7 +390,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 60.6,
+        "economic_gravity": 86.0,
         "connectivity": 82.7,
         "civic_floor": 83.3,
         "climate_risk": 31.8,
@@ -505,7 +505,7 @@
       "nearest_hub_airport": "PHL",
       "anchor_metro": "Philadelphia-Camden-Wilmington",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 73.9,
         "connectivity": 78.4,
         "civic_floor": 66.6,
         "climate_risk": 21.3,
@@ -620,7 +620,7 @@
       "nearest_hub_airport": "DCA",
       "anchor_metro": "Washington-Arlington-Alexandria",
       "scores": {
-        "economic_gravity": 45.4,
+        "economic_gravity": 80.8,
         "connectivity": 89.2,
         "civic_floor": 70.9,
         "climate_risk": 25.8,
@@ -737,7 +737,7 @@
       "nearest_hub_airport": "ORD",
       "anchor_metro": "Chicago-Naperville-Elgin",
       "scores": {
-        "economic_gravity": 66.0,
+        "economic_gravity": 85.4,
         "connectivity": 85.8,
         "civic_floor": 83.5,
         "climate_risk": 23.4,
@@ -853,7 +853,7 @@
       "nearest_hub_airport": "SFO",
       "anchor_metro": "San Francisco-Oakland-Berkeley",
       "scores": {
-        "economic_gravity": 75.6,
+        "economic_gravity": 98.0,
         "connectivity": 67.7,
         "civic_floor": 78.7,
         "climate_risk": 48.1,
@@ -969,7 +969,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 97.2,
         "connectivity": 88.8,
         "civic_floor": 75.4,
         "climate_risk": 30.7,
@@ -1087,7 +1087,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.6,
+        "economic_gravity": 95.9,
         "connectivity": 85.5,
         "civic_floor": 75.1,
         "climate_risk": 29.2,
@@ -1204,7 +1204,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.8,
+        "economic_gravity": 95.5,
         "connectivity": 88.0,
         "civic_floor": 63.4,
         "climate_risk": 24.9,
@@ -1321,7 +1321,7 @@
       "nearest_hub_airport": "PHL",
       "anchor_metro": "Philadelphia-Camden-Wilmington",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 73.0,
         "connectivity": 76.5,
         "civic_floor": 58.9,
         "climate_risk": 22.5,
@@ -1436,7 +1436,7 @@
       "nearest_hub_airport": "PHL",
       "anchor_metro": "Philadelphia-Camden-Wilmington",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 74.2,
         "connectivity": 81.9,
         "civic_floor": 43.9,
         "climate_risk": 21.8,
@@ -1551,7 +1551,7 @@
       "nearest_hub_airport": "ORD",
       "anchor_metro": "Chicago-Naperville-Elgin",
       "scores": {
-        "economic_gravity": 66.0,
+        "economic_gravity": 86.5,
         "connectivity": 92.2,
         "civic_floor": 54.2,
         "climate_risk": 24.4,
@@ -1667,7 +1667,7 @@
       "nearest_hub_airport": "STL",
       "anchor_metro": "St. Louis",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 63.9,
         "connectivity": 56.5,
         "civic_floor": 57.9,
         "climate_risk": 28.7,
@@ -1782,7 +1782,7 @@
       "nearest_hub_airport": "ATL",
       "anchor_metro": "Atlanta-Sandy Springs-Alpharetta",
       "scores": {
-        "economic_gravity": 66.4,
+        "economic_gravity": 81.2,
         "connectivity": 91.5,
         "civic_floor": 57.3,
         "climate_risk": 28.5,
@@ -1897,7 +1897,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.6,
+        "economic_gravity": 96.5,
         "connectivity": 88.3,
         "civic_floor": 77.7,
         "climate_risk": 28.4,
@@ -2014,7 +2014,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 97.3,
         "connectivity": 87.5,
         "civic_floor": 79.5,
         "climate_risk": 21.9,
@@ -2132,7 +2132,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 99.9,
         "connectivity": 96.2,
         "civic_floor": 50.4,
         "climate_risk": 21.9,
@@ -2250,7 +2250,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 97.7,
         "connectivity": 88.6,
         "civic_floor": 82.1,
         "climate_risk": 27.0,
@@ -2368,7 +2368,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 95.9,
         "connectivity": 87.9,
         "civic_floor": 61.0,
         "climate_risk": 30.5,
@@ -2486,7 +2486,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 96.1,
         "connectivity": 87.9,
         "civic_floor": 83.7,
         "climate_risk": 29.6,
@@ -2604,7 +2604,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "Bridgeport-Stamford-Norwalk",
       "scores": {
-        "economic_gravity": 66.7,
+        "economic_gravity": 91.6,
         "connectivity": 71.4,
         "civic_floor": 84.0,
         "climate_risk": 52.5,
@@ -2720,7 +2720,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 60.6,
+        "economic_gravity": 86.1,
         "connectivity": 84.0,
         "civic_floor": 60.9,
         "climate_risk": 29.8,
@@ -2835,7 +2835,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 60.6,
+        "economic_gravity": 86.1,
         "connectivity": 83.0,
         "civic_floor": 50.8,
         "climate_risk": 31.6,
@@ -2950,7 +2950,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 60.6,
+        "economic_gravity": 85.3,
         "connectivity": 80.1,
         "civic_floor": 82.7,
         "climate_risk": 29.0,
@@ -3065,7 +3065,7 @@
       "nearest_hub_airport": "PHL",
       "anchor_metro": "Philadelphia-Camden-Wilmington",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 74.0,
         "connectivity": 77.5,
         "civic_floor": 71.7,
         "climate_risk": 21.4,
@@ -3180,7 +3180,7 @@
       "nearest_hub_airport": "PHL",
       "anchor_metro": "Philadelphia-Camden-Wilmington",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 73.3,
         "connectivity": 75.0,
         "civic_floor": 77.9,
         "climate_risk": 22.0,
@@ -3295,7 +3295,7 @@
       "nearest_hub_airport": "DCA",
       "anchor_metro": "Washington-Arlington-Alexandria",
       "scores": {
-        "economic_gravity": 45.4,
+        "economic_gravity": 81.0,
         "connectivity": 88.6,
         "civic_floor": 53.5,
         "climate_risk": 25.5,
@@ -3412,7 +3412,7 @@
       "nearest_hub_airport": "DCA",
       "anchor_metro": "Washington-Arlington-Alexandria",
       "scores": {
-        "economic_gravity": 45.4,
+        "economic_gravity": 80.7,
         "connectivity": 89.5,
         "civic_floor": 52.9,
         "climate_risk": 31.2,
@@ -3529,7 +3529,7 @@
       "nearest_hub_airport": "DCA",
       "anchor_metro": "Washington-Arlington-Alexandria",
       "scores": {
-        "economic_gravity": 45.4,
+        "economic_gravity": 81.3,
         "connectivity": 91.3,
         "civic_floor": 70.6,
         "climate_risk": 34.6,
@@ -3646,7 +3646,7 @@
       "nearest_hub_airport": "ORD",
       "anchor_metro": "Chicago-Naperville-Elgin",
       "scores": {
-        "economic_gravity": 66.0,
+        "economic_gravity": 87.2,
         "connectivity": 92.8,
         "civic_floor": 50.9,
         "climate_risk": 22.0,
@@ -3762,7 +3762,7 @@
       "nearest_hub_airport": "ORD",
       "anchor_metro": "Chicago-Naperville-Elgin",
       "scores": {
-        "economic_gravity": 66.0,
+        "economic_gravity": 86.1,
         "connectivity": 85.8,
         "civic_floor": 68.3,
         "climate_risk": 22.3,
@@ -3878,7 +3878,7 @@
       "nearest_hub_airport": "ORD",
       "anchor_metro": "Chicago-Naperville-Elgin",
       "scores": {
-        "economic_gravity": 66.0,
+        "economic_gravity": 82.7,
         "connectivity": 86.2,
         "civic_floor": 77.4,
         "climate_risk": 23.9,
@@ -3994,7 +3994,7 @@
       "nearest_hub_airport": "CLE",
       "anchor_metro": "Cleveland-Elyria",
       "scores": {
-        "economic_gravity": 52.0,
+        "economic_gravity": 61.0,
         "connectivity": 68.8,
         "civic_floor": 51.4,
         "climate_risk": 40.7,
@@ -4109,7 +4109,7 @@
       "nearest_hub_airport": "DTW",
       "anchor_metro": "Detroit-Warren-Dearborn",
       "scores": {
-        "economic_gravity": 59.5,
+        "economic_gravity": 75.7,
         "connectivity": 64.5,
         "civic_floor": 51.8,
         "climate_risk": 23.7,
@@ -4224,7 +4224,7 @@
       "nearest_hub_airport": "SFO",
       "anchor_metro": "San Francisco-Oakland-Berkeley",
       "scores": {
-        "economic_gravity": 75.6,
+        "economic_gravity": 98.4,
         "connectivity": 85.4,
         "civic_floor": 49.8,
         "climate_risk": 45.8,
@@ -4341,7 +4341,7 @@
       "nearest_hub_airport": "SFO",
       "anchor_metro": "San Francisco-Oakland-Berkeley",
       "scores": {
-        "economic_gravity": 75.6,
+        "economic_gravity": 97.4,
         "connectivity": 77.9,
         "civic_floor": 61.1,
         "climate_risk": 57.9,
@@ -4458,7 +4458,7 @@
       "nearest_hub_airport": "SFO",
       "anchor_metro": "San Jose-Sunnyvale-Santa Clara",
       "scores": {
-        "economic_gravity": 74.6,
+        "economic_gravity": 95.1,
         "connectivity": 78.6,
         "civic_floor": 74.3,
         "climate_risk": 41.8,
@@ -4575,7 +4575,7 @@
       "nearest_hub_airport": "LAX",
       "anchor_metro": "Los Angeles-Long Beach-Anaheim",
       "scores": {
-        "economic_gravity": 71.1,
+        "economic_gravity": 91.3,
         "connectivity": 87.2,
         "civic_floor": 36.7,
         "climate_risk": 40.2,
@@ -4691,7 +4691,7 @@
       "nearest_hub_airport": "SEA",
       "anchor_metro": "Seattle-Tacoma-Bellevue",
       "scores": {
-        "economic_gravity": 75.8,
+        "economic_gravity": 86.1,
         "connectivity": 66.1,
         "civic_floor": 60.4,
         "climate_risk": 39.2,
@@ -4806,7 +4806,7 @@
       "nearest_hub_airport": "RDU",
       "anchor_metro": "Raleigh-Cary",
       "scores": {
-        "economic_gravity": 67.0,
+        "economic_gravity": 69.5,
         "connectivity": 53.1,
         "civic_floor": 37.1,
         "climate_risk": 30.4,
@@ -4921,7 +4921,7 @@
       "nearest_hub_airport": "MSP",
       "anchor_metro": "Minneapolis-St. Paul-Bloomington",
       "scores": {
-        "economic_gravity": 57.6,
+        "economic_gravity": 74.3,
         "connectivity": 82.6,
         "civic_floor": 39.5,
         "climate_risk": 22.2,
@@ -5036,7 +5036,7 @@
       "nearest_hub_airport": "RIC",
       "anchor_metro": "Richmond",
       "scores": {
-        "economic_gravity": 40.1,
+        "economic_gravity": 40.5,
         "connectivity": 47.4,
         "civic_floor": 29.3,
         "climate_risk": 38.1,
@@ -5151,7 +5151,7 @@
       "nearest_hub_airport": "PIT",
       "anchor_metro": "Pittsburgh",
       "scores": {
-        "economic_gravity": 44.7,
+        "economic_gravity": 59.3,
         "connectivity": 65.1,
         "civic_floor": 35.9,
         "climate_risk": 26.5,
@@ -5266,7 +5266,7 @@
       "nearest_hub_airport": "DEN",
       "anchor_metro": "Denver-Aurora-Lakewood",
       "scores": {
-        "economic_gravity": 69.3,
+        "economic_gravity": 78.4,
         "connectivity": 87.8,
         "civic_floor": 30.0,
         "climate_risk": 13.4,
@@ -5381,7 +5381,7 @@
       "nearest_hub_airport": "AUS",
       "anchor_metro": "Austin-Round Rock-Georgetown",
       "scores": {
-        "economic_gravity": 81.2,
+        "economic_gravity": 78.7,
         "connectivity": 59.8,
         "civic_floor": 36.9,
         "climate_risk": 24.6,
@@ -5496,7 +5496,7 @@
       "nearest_hub_airport": "CLT",
       "anchor_metro": "Charlotte-Concord-Gastonia",
       "scores": {
-        "economic_gravity": 66.8,
+        "economic_gravity": 71.8,
         "connectivity": 81.9,
         "civic_floor": 20.4,
         "climate_risk": 26.0,
@@ -5611,7 +5611,7 @@
       "nearest_hub_airport": "BNA",
       "anchor_metro": "Nashville-Davidson-Murfreesboro",
       "scores": {
-        "economic_gravity": 63.1,
+        "economic_gravity": 66.0,
         "connectivity": 53.8,
         "civic_floor": 12.0,
         "climate_risk": 28.4,
@@ -5726,7 +5726,7 @@
       "nearest_hub_airport": "PWM",
       "anchor_metro": "Portland-South Portland",
       "scores": {
-        "economic_gravity": 47.4,
+        "economic_gravity": 41.9,
         "connectivity": 15.3,
         "civic_floor": 52.1,
         "climate_risk": 44.4,
@@ -5839,7 +5839,7 @@
       "nearest_hub_airport": "MSN",
       "anchor_metro": "Madison",
       "scores": {
-        "economic_gravity": 56.2,
+        "economic_gravity": 50.0,
         "connectivity": 19.9,
         "civic_floor": 51.3,
         "climate_risk": 37.1,
@@ -5952,7 +5952,7 @@
       "nearest_hub_airport": "SLC",
       "anchor_metro": "Salt Lake City",
       "scores": {
-        "economic_gravity": 71.1,
+        "economic_gravity": 67.2,
         "connectivity": 77.2,
         "civic_floor": 27.7,
         "climate_risk": 9.4,
@@ -6067,7 +6067,7 @@
       "nearest_hub_airport": "CMH",
       "anchor_metro": "Columbus",
       "scores": {
-        "economic_gravity": 53.3,
+        "economic_gravity": 60.3,
         "connectivity": 34.2,
         "civic_floor": 19.9,
         "climate_risk": 31.1,
@@ -6182,7 +6182,7 @@
       "nearest_hub_airport": "GSO",
       "anchor_metro": "Greensboro-High Point",
       "scores": {
-        "economic_gravity": 42.5,
+        "economic_gravity": 43.7,
         "connectivity": 38.6,
         "civic_floor": 11.7,
         "climate_risk": 37.3,
@@ -6295,7 +6295,7 @@
       "nearest_hub_airport": "TPA",
       "anchor_metro": "Tampa-St. Petersburg-Clearwater",
       "scores": {
-        "economic_gravity": 70.7,
+        "economic_gravity": 70.3,
         "connectivity": 66.9,
         "civic_floor": 28.2,
         "climate_risk": 25.7,
@@ -6411,7 +6411,7 @@
       "nearest_hub_airport": "IND",
       "anchor_metro": "Indianapolis-Carmel-Anderson",
       "scores": {
-        "economic_gravity": 55.4,
+        "economic_gravity": 59.9,
         "connectivity": 41.2,
         "civic_floor": 11.6,
         "climate_risk": 32.6,
@@ -6526,7 +6526,7 @@
       "nearest_hub_airport": "CVG",
       "anchor_metro": "Cincinnati",
       "scores": {
-        "economic_gravity": 48.3,
+        "economic_gravity": 56.4,
         "connectivity": 58.5,
         "civic_floor": 31.5,
         "climate_risk": 29.5,
@@ -6641,7 +6641,7 @@
       "nearest_hub_airport": "PDX",
       "anchor_metro": "Portland-Vancouver-Hillsboro",
       "scores": {
-        "economic_gravity": 60.7,
+        "economic_gravity": 68.4,
         "connectivity": 74.7,
         "civic_floor": 35.1,
         "climate_risk": 19.6,
@@ -6756,7 +6756,7 @@
       "nearest_hub_airport": "SMF",
       "anchor_metro": "Sacramento-Roseville-Folsom",
       "scores": {
-        "economic_gravity": 56.4,
+        "economic_gravity": 60.4,
         "connectivity": 62.5,
         "civic_floor": 24.8,
         "climate_risk": 17.6,
@@ -6871,7 +6871,7 @@
       "nearest_hub_airport": "BOI",
       "anchor_metro": "Boise City",
       "scores": {
-        "economic_gravity": 59.9,
+        "economic_gravity": 47.7,
         "connectivity": 23.6,
         "civic_floor": 52.3,
         "climate_risk": 25.2,
@@ -6986,7 +6986,7 @@
       "nearest_hub_airport": "BWI",
       "anchor_metro": "Baltimore-Columbia-Towson",
       "scores": {
-        "economic_gravity": 49.6,
+        "economic_gravity": 66.1,
         "connectivity": 82.5,
         "civic_floor": 13.9,
         "climate_risk": 24.8,
@@ -7102,7 +7102,7 @@
       "nearest_hub_airport": "MCI",
       "anchor_metro": "Kansas City",
       "scores": {
-        "economic_gravity": 50.4,
+        "economic_gravity": 49.6,
         "connectivity": 62.2,
         "civic_floor": 14.9,
         "climate_risk": 25.5,
@@ -7217,7 +7217,7 @@
       "nearest_hub_airport": "STL",
       "anchor_metro": "St. Louis",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 63.9,
         "connectivity": 72.1,
         "civic_floor": 17.6,
         "climate_risk": 26.1,
@@ -7332,7 +7332,7 @@
       "nearest_hub_airport": "OMA",
       "anchor_metro": "Omaha-Council Bluffs",
       "scores": {
-        "economic_gravity": 50.6,
+        "economic_gravity": 48.4,
         "connectivity": 33.5,
         "civic_floor": 28.9,
         "climate_risk": 29.5,
@@ -7447,7 +7447,7 @@
       "nearest_hub_airport": "DSM",
       "anchor_metro": "Des Moines-West Des Moines",
       "scores": {
-        "economic_gravity": 52.4,
+        "economic_gravity": 50.3,
         "connectivity": 25.4,
         "civic_floor": 27.4,
         "climate_risk": 32.2,
@@ -7562,7 +7562,7 @@
       "nearest_hub_airport": "MKE",
       "anchor_metro": "Milwaukee-Waukesha",
       "scores": {
-        "economic_gravity": 42.9,
+        "economic_gravity": 51.3,
         "connectivity": 57.4,
         "civic_floor": 17.8,
         "climate_risk": 37.0,
@@ -7677,7 +7677,7 @@
       "nearest_hub_airport": "GRR",
       "anchor_metro": "Grand Rapids-Kentwood",
       "scores": {
-        "economic_gravity": 48.3,
+        "economic_gravity": 49.7,
         "connectivity": 33.0,
         "civic_floor": 26.5,
         "climate_risk": 36.6,
@@ -7792,7 +7792,7 @@
       "nearest_hub_airport": "CLE",
       "anchor_metro": "Cleveland-Elyria",
       "scores": {
-        "economic_gravity": 52.0,
+        "economic_gravity": 61.0,
         "connectivity": 70.3,
         "civic_floor": 16.0,
         "climate_risk": 43.7,
@@ -7907,7 +7907,7 @@
       "nearest_hub_airport": "BUF",
       "anchor_metro": "Buffalo-Cheektowaga",
       "scores": {
-        "economic_gravity": 49.3,
+        "economic_gravity": 49.7,
         "connectivity": 58.0,
         "civic_floor": 25.5,
         "climate_risk": 40.9,
@@ -8022,7 +8022,7 @@
       "nearest_hub_airport": "ROC",
       "anchor_metro": "Rochester",
       "scores": {
-        "economic_gravity": 39.1,
+        "economic_gravity": 46.0,
         "connectivity": 39.1,
         "civic_floor": 20.7,
         "climate_risk": 43.5,
@@ -8137,7 +8137,7 @@
       "nearest_hub_airport": "PVD",
       "anchor_metro": "Providence-Warwick",
       "scores": {
-        "economic_gravity": 50.3,
+        "economic_gravity": 74.1,
         "connectivity": 54.3,
         "civic_floor": 28.2,
         "climate_risk": 39.4,
@@ -8252,7 +8252,7 @@
       "nearest_hub_airport": "BDL",
       "anchor_metro": "New Haven-Milford",
       "scores": {
-        "economic_gravity": 53.5,
+        "economic_gravity": 68.3,
         "connectivity": 60.8,
         "civic_floor": 22.3,
         "climate_risk": 56.1,
@@ -8367,7 +8367,7 @@
       "nearest_hub_airport": "RDU",
       "anchor_metro": "Durham-Chapel Hill",
       "scores": {
-        "economic_gravity": 67.8,
+        "economic_gravity": 70.0,
         "connectivity": 52.4,
         "civic_floor": 23.9,
         "climate_risk": 34.1,
@@ -8482,7 +8482,7 @@
       "nearest_hub_airport": "CHS",
       "anchor_metro": "Charleston-North Charleston",
       "scores": {
-        "economic_gravity": 53.7,
+        "economic_gravity": 44.6,
         "connectivity": 36.9,
         "civic_floor": 34.7,
         "climate_risk": 44.5,
@@ -8597,7 +8597,7 @@
       "nearest_hub_airport": "GSP",
       "anchor_metro": "Greenville-Anderson",
       "scores": {
-        "economic_gravity": 52.8,
+        "economic_gravity": 46.3,
         "connectivity": 33.2,
         "civic_floor": 27.6,
         "climate_risk": 35.0,
@@ -8712,7 +8712,7 @@
       "nearest_hub_airport": "SAV",
       "anchor_metro": "Savannah",
       "scores": {
-        "economic_gravity": 42.9,
+        "economic_gravity": 36.3,
         "connectivity": 34.7,
         "civic_floor": 25.1,
         "climate_risk": 35.9,
@@ -8825,7 +8825,7 @@
       "nearest_hub_airport": "TPA",
       "anchor_metro": "Tampa-St. Petersburg-Clearwater",
       "scores": {
-        "economic_gravity": 70.7,
+        "economic_gravity": 70.3,
         "connectivity": 47.0,
         "civic_floor": 37.4,
         "climate_risk": 30.8,
@@ -8941,7 +8941,7 @@
       "nearest_hub_airport": "SDF",
       "anchor_metro": "Louisville/Jefferson County",
       "scores": {
-        "economic_gravity": 53.3,
+        "economic_gravity": 56.0,
         "connectivity": 28.8,
         "civic_floor": 21.7,
         "climate_risk": 35.2,
@@ -9056,7 +9056,7 @@
       "nearest_hub_airport": "CHA",
       "anchor_metro": "Chattanooga",
       "scores": {
-        "economic_gravity": 55.3,
+        "economic_gravity": 43.1,
         "connectivity": 17.4,
         "civic_floor": 22.0,
         "climate_risk": 30.6,
@@ -9169,7 +9169,7 @@
       "nearest_hub_airport": "TUS",
       "anchor_metro": "Tucson",
       "scores": {
-        "economic_gravity": 48.4,
+        "economic_gravity": 44.1,
         "connectivity": 47.6,
         "civic_floor": 18.4,
         "climate_risk": 30.0,
@@ -9284,7 +9284,7 @@
       "nearest_hub_airport": "COS",
       "anchor_metro": "Colorado Springs",
       "scores": {
-        "economic_gravity": 54.0,
+        "economic_gravity": 45.7,
         "connectivity": 18.9,
         "civic_floor": 35.6,
         "climate_risk": 26.0,
@@ -9397,7 +9397,7 @@
       "nearest_hub_airport": "DEN",
       "anchor_metro": "Boulder",
       "scores": {
-        "economic_gravity": 68.6,
+        "economic_gravity": 75.3,
         "connectivity": 52.8,
         "civic_floor": 63.8,
         "climate_risk": 23.5,
@@ -9512,7 +9512,7 @@
       "nearest_hub_airport": "DEN",
       "anchor_metro": "Boulder",
       "scores": {
-        "economic_gravity": 68.6,
+        "economic_gravity": 75.3,
         "connectivity": 54.3,
         "civic_floor": 74.3,
         "climate_risk": 22.3,
@@ -9627,7 +9627,7 @@
       "nearest_hub_airport": "RDU",
       "anchor_metro": "Durham-Chapel Hill",
       "scores": {
-        "economic_gravity": 67.8,
+        "economic_gravity": 70.0,
         "connectivity": 36.3,
         "civic_floor": 66.6,
         "climate_risk": 41.8,
@@ -9742,7 +9742,7 @@
       "nearest_hub_airport": "CHO",
       "anchor_metro": "Charlottesville",
       "scores": {
-        "economic_gravity": 19.4,
+        "economic_gravity": 11.5,
         "connectivity": 29.1,
         "civic_floor": 43.7,
         "climate_risk": 54.8,
@@ -9855,7 +9855,7 @@
       "nearest_hub_airport": "SLC",
       "anchor_metro": "Summit Park",
       "scores": {
-        "economic_gravity": 71.1,
+        "economic_gravity": 67.2,
         "connectivity": 45.4,
         "civic_floor": 73.4,
         "climate_risk": 45.1,
@@ -9970,7 +9970,7 @@
       "nearest_hub_airport": "SAN",
       "anchor_metro": "San Diego-Chula Vista-Carlsbad",
       "scores": {
-        "economic_gravity": 65.9,
+        "economic_gravity": 73.3,
         "connectivity": 61.4,
         "civic_floor": 71.7,
         "climate_risk": 63.4,
@@ -10085,7 +10085,7 @@
       "nearest_hub_airport": "RDM",
       "anchor_metro": "Bend",
       "scores": {
-        "economic_gravity": 50.0,
+        "economic_gravity": 28.2,
         "connectivity": 12.6,
         "civic_floor": 62.9,
         "climate_risk": 32.7,
@@ -10198,7 +10198,7 @@
       "nearest_hub_airport": "DTW",
       "anchor_metro": "Ann Arbor",
       "scores": {
-        "economic_gravity": 50.6,
+        "economic_gravity": 64.3,
         "connectivity": 64.5,
         "civic_floor": 66.1,
         "climate_risk": 34.0,
@@ -10313,7 +10313,7 @@
       "nearest_hub_airport": "BTV",
       "anchor_metro": "Burlington-South Burlington",
       "scores": {
-        "economic_gravity": 40.9,
+        "economic_gravity": 32.5,
         "connectivity": 32.0,
         "civic_floor": 49.3,
         "climate_risk": 48.8,
@@ -10426,7 +10426,7 @@
       "nearest_hub_airport": "AVL",
       "anchor_metro": "Asheville",
       "scores": {
-        "economic_gravity": 41.4,
+        "economic_gravity": 29.2,
         "connectivity": 16.2,
         "civic_floor": 39.6,
         "climate_risk": 40.8,
@@ -10539,7 +10539,7 @@
       "nearest_hub_airport": "BZN",
       "anchor_metro": "Bozeman",
       "scores": {
-        "economic_gravity": 55.6,
+        "economic_gravity": 26.3,
         "connectivity": 13.7,
         "civic_floor": 61.2,
         "climate_risk": 37.8,
@@ -10652,7 +10652,7 @@
       "nearest_hub_airport": "SBA",
       "anchor_metro": "Santa Maria-Santa Barbara",
       "scores": {
-        "economic_gravity": 50.1,
+        "economic_gravity": 36.2,
         "connectivity": 27.9,
         "civic_floor": 52.8,
         "climate_risk": 53.6,
@@ -10765,7 +10765,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 62.4,
+        "economic_gravity": 76.8,
         "connectivity": 57.6,
         "civic_floor": 61.3,
         "climate_risk": 40.0,
@@ -10880,7 +10880,7 @@
       "nearest_hub_airport": "ALB",
       "anchor_metro": "Albany-Schenectady-Troy",
       "scores": {
-        "economic_gravity": 49.2,
+        "economic_gravity": 49.3,
         "connectivity": 36.1,
         "civic_floor": 60.4,
         "climate_risk": 43.4,
@@ -10995,7 +10995,7 @@
       "nearest_hub_airport": "SYR",
       "anchor_metro": "Ithaca",
       "scores": {
-        "economic_gravity": 6.4,
+        "economic_gravity": 8.0,
         "connectivity": 25.3,
         "civic_floor": 56.8,
         "climate_risk": 44.2,
@@ -11110,7 +11110,7 @@
       "nearest_hub_airport": "BDL",
       "anchor_metro": "Springfield",
       "scores": {
-        "economic_gravity": 10.1,
+        "economic_gravity": 9.8,
         "connectivity": 42.7,
         "civic_floor": 56.6,
         "climate_risk": 45.6,
@@ -11225,7 +11225,7 @@
       "nearest_hub_airport": "MSO",
       "anchor_metro": "Missoula",
       "scores": {
-        "economic_gravity": 41.9,
+        "economic_gravity": 20.1,
         "connectivity": 13.2,
         "civic_floor": 50.2,
         "climate_risk": 30.6,
@@ -11338,7 +11338,7 @@
       "nearest_hub_airport": "ABQ",
       "anchor_metro": "Santa Fe",
       "scores": {
-        "economic_gravity": 23.8,
+        "economic_gravity": 11.9,
         "connectivity": 45.7,
         "civic_floor": 33.8,
         "climate_risk": 41.8,
@@ -11453,7 +11453,7 @@
       "nearest_hub_airport": "SBP",
       "anchor_metro": "San Luis Obispo-Paso Robles",
       "scores": {
-        "economic_gravity": 36.6,
+        "economic_gravity": 24.0,
         "connectivity": 20.4,
         "civic_floor": 57.8,
         "climate_risk": 56.8,
@@ -11566,7 +11566,7 @@
       "nearest_hub_airport": "BLI",
       "anchor_metro": "Bellingham",
       "scores": {
-        "economic_gravity": 44.5,
+        "economic_gravity": 24.7,
         "connectivity": 32.6,
         "civic_floor": 48.6,
         "climate_risk": 38.9,
@@ -11679,7 +11679,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 100.0,
         "connectivity": 99.9,
         "civic_floor": 45.3,
         "climate_risk": 24.1,
@@ -11797,7 +11797,7 @@
       "nearest_hub_airport": "JFK",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 99.4,
         "connectivity": 99.9,
         "civic_floor": 44.9,
         "climate_risk": 27.7,
@@ -11915,7 +11915,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 98.6,
         "connectivity": 99.7,
         "civic_floor": 47.6,
         "climate_risk": 29.9,
@@ -12033,7 +12033,7 @@
       "nearest_hub_airport": "SFO",
       "anchor_metro": "San Francisco-Oakland-Berkeley",
       "scores": {
-        "economic_gravity": 75.6,
+        "economic_gravity": 99.6,
         "connectivity": 89.0,
         "civic_floor": 44.6,
         "climate_risk": 59.6,
@@ -12150,7 +12150,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 60.6,
+        "economic_gravity": 86.4,
         "connectivity": 86.8,
         "civic_floor": 44.9,
         "climate_risk": 30.9,
@@ -12265,7 +12265,7 @@
       "nearest_hub_airport": "ORD",
       "anchor_metro": "Chicago-Naperville-Elgin",
       "scores": {
-        "economic_gravity": 66.0,
+        "economic_gravity": 88.3,
         "connectivity": 98.7,
         "civic_floor": 32.3,
         "climate_risk": 25.7,
@@ -12381,7 +12381,7 @@
       "nearest_hub_airport": "DCA",
       "anchor_metro": "Washington-Arlington-Alexandria",
       "scores": {
-        "economic_gravity": 45.4,
+        "economic_gravity": 81.6,
         "connectivity": 93.9,
         "civic_floor": 37.5,
         "climate_risk": 22.7,
@@ -12498,7 +12498,7 @@
       "nearest_hub_airport": "SEA",
       "anchor_metro": "Seattle-Tacoma-Bellevue",
       "scores": {
-        "economic_gravity": 75.8,
+        "economic_gravity": 88.4,
         "connectivity": 81.6,
         "civic_floor": 44.2,
         "climate_risk": 33.1,
@@ -12613,7 +12613,7 @@
       "nearest_hub_airport": "PHL",
       "anchor_metro": "Philadelphia-Camden-Wilmington",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 74.8,
         "connectivity": 88.5,
         "civic_floor": 22.1,
         "climate_risk": 19.0,
@@ -12728,7 +12728,7 @@
       "nearest_hub_airport": "LAX",
       "anchor_metro": "Los Angeles-Long Beach-Anaheim",
       "scores": {
-        "economic_gravity": 71.1,
+        "economic_gravity": 92.5,
         "connectivity": 91.1,
         "civic_floor": 23.2,
         "climate_risk": 37.9,
@@ -12844,7 +12844,7 @@
       "nearest_hub_airport": "SAN",
       "anchor_metro": "San Diego-Chula Vista-Carlsbad",
       "scores": {
-        "economic_gravity": 65.9,
+        "economic_gravity": 73.3,
         "connectivity": 73.7,
         "civic_floor": 45.9,
         "climate_risk": 57.7,
@@ -12959,7 +12959,7 @@
       "nearest_hub_airport": "MIA",
       "anchor_metro": "Miami-Fort Lauderdale-Pompano Beach",
       "scores": {
-        "economic_gravity": 73.8,
+        "economic_gravity": 82.5,
         "connectivity": 88.1,
         "civic_floor": 30.4,
         "climate_risk": 33.3,
@@ -13075,7 +13075,7 @@
       "nearest_hub_airport": "ATL",
       "anchor_metro": "Atlanta-Sandy Springs-Alpharetta",
       "scores": {
-        "economic_gravity": 66.4,
+        "economic_gravity": 81.9,
         "connectivity": 94.4,
         "civic_floor": 21.7,
         "climate_risk": 27.9,
@@ -13190,7 +13190,7 @@
       "nearest_hub_airport": "OAK",
       "anchor_metro": "San Francisco-Oakland-Berkeley",
       "scores": {
-        "economic_gravity": 75.6,
+        "economic_gravity": 98.8,
         "connectivity": 86.9,
         "civic_floor": 20.5,
         "climate_risk": 48.4,
@@ -13307,7 +13307,7 @@
       "nearest_hub_airport": "SJC",
       "anchor_metro": "San Jose-Sunnyvale-Santa Clara",
       "scores": {
-        "economic_gravity": 74.6,
+        "economic_gravity": 93.9,
         "connectivity": 81.6,
         "civic_floor": 44.3,
         "climate_risk": 47.9,
@@ -13424,7 +13424,7 @@
       "nearest_hub_airport": "DFW",
       "anchor_metro": "Dallas-Fort Worth-Arlington",
       "scores": {
-        "economic_gravity": 77.3,
+        "economic_gravity": 90.5,
         "connectivity": 89.3,
         "civic_floor": 19.2,
         "climate_risk": 26.4,
@@ -13540,7 +13540,7 @@
       "nearest_hub_airport": "IAH",
       "anchor_metro": "Houston-The Woodlands-Sugar Land",
       "scores": {
-        "economic_gravity": 68.7,
+        "economic_gravity": 84.7,
         "connectivity": 85.0,
         "civic_floor": 14.0,
         "climate_risk": 20.3,
@@ -13656,7 +13656,7 @@
       "nearest_hub_airport": "PHX",
       "anchor_metro": "Phoenix-Mesa-Chandler",
       "scores": {
-        "economic_gravity": 74.5,
+        "economic_gravity": 78.5,
         "connectivity": 80.8,
         "civic_floor": 17.2,
         "climate_risk": 27.0,
@@ -13772,7 +13772,7 @@
       "nearest_hub_airport": "DTW",
       "anchor_metro": "Detroit-Warren-Dearborn",
       "scores": {
-        "economic_gravity": 59.5,
+        "economic_gravity": 75.7,
         "connectivity": 72.6,
         "civic_floor": 11.4,
         "climate_risk": 23.5,
@@ -13887,7 +13887,7 @@
       "nearest_hub_airport": "MSY",
       "anchor_metro": "New Orleans-Metairie",
       "scores": {
-        "economic_gravity": 38.7,
+        "economic_gravity": 44.5,
         "connectivity": 67.4,
         "civic_floor": 16.3,
         "climate_risk": 33.8,
@@ -14002,7 +14002,7 @@
       "nearest_hub_airport": "HNL",
       "anchor_metro": "Urban Honolulu",
       "scores": {
-        "economic_gravity": 40.7,
+        "economic_gravity": 46.4,
         "connectivity": 67.9,
         "civic_floor": 46.6,
         "climate_risk": 60.8,
@@ -14117,7 +14117,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 99.7,
         "connectivity": 97.0,
         "civic_floor": 35.5,
         "climate_risk": 22.5,
@@ -14235,7 +14235,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "Trenton-Princeton",
       "scores": {
-        "economic_gravity": 49.4,
+        "economic_gravity": 69.8,
         "connectivity": 78.2,
         "civic_floor": 86.4,
         "climate_risk": 27.9,
@@ -14350,7 +14350,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.6,
+        "economic_gravity": 96.5,
         "connectivity": 86.4,
         "civic_floor": 81.7,
         "climate_risk": 28.3,
@@ -14467,7 +14467,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.6,
+        "economic_gravity": 95.1,
         "connectivity": 85.9,
         "civic_floor": 53.4,
         "climate_risk": 29.2,
@@ -14584,7 +14584,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 97.8,
         "connectivity": 87.3,
         "civic_floor": 52.9,
         "climate_risk": 27.2,
@@ -14702,7 +14702,7 @@
       "nearest_hub_airport": "EWR",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 97.2,
         "connectivity": 87.2,
         "civic_floor": 83.9,
         "climate_risk": 27.1,
@@ -14820,7 +14820,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 96.5,
         "connectivity": 89.1,
         "civic_floor": 87.6,
         "climate_risk": 33.9,
@@ -14938,7 +14938,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "New York-Newark-Jersey City",
       "scores": {
-        "economic_gravity": 69.1,
+        "economic_gravity": 97.8,
         "connectivity": 88.8,
         "civic_floor": 75.9,
         "climate_risk": 27.7,
@@ -15056,7 +15056,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "Bridgeport-Stamford-Norwalk",
       "scores": {
-        "economic_gravity": 66.7,
+        "economic_gravity": 94.0,
         "connectivity": 89.4,
         "civic_floor": 49.6,
         "climate_risk": 48.9,
@@ -15173,7 +15173,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "Bridgeport-Stamford-Norwalk",
       "scores": {
-        "economic_gravity": 66.7,
+        "economic_gravity": 95.0,
         "connectivity": 88.8,
         "civic_floor": 86.7,
         "climate_risk": 49.2,
@@ -15291,7 +15291,7 @@
       "nearest_hub_airport": "LGA",
       "anchor_metro": "Bridgeport-Stamford-Norwalk",
       "scores": {
-        "economic_gravity": 66.7,
+        "economic_gravity": 90.7,
         "connectivity": 70.5,
         "civic_floor": 73.8,
         "climate_risk": 52.7,
@@ -15407,7 +15407,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 60.6,
+        "economic_gravity": 84.8,
         "connectivity": 67.4,
         "civic_floor": 93.1,
         "climate_risk": 30.2,
@@ -15522,7 +15522,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 60.6,
+        "economic_gravity": 84.4,
         "connectivity": 73.6,
         "civic_floor": 90.8,
         "climate_risk": 31.1,
@@ -15638,7 +15638,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 60.6,
+        "economic_gravity": 85.6,
         "connectivity": 72.7,
         "civic_floor": 75.6,
         "climate_risk": 30.6,
@@ -15753,7 +15753,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 62.7,
+        "economic_gravity": 85.3,
         "connectivity": 74.0,
         "civic_floor": 46.0,
         "climate_risk": 35.0,
@@ -15868,7 +15868,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Boston-Cambridge-Newton",
       "scores": {
-        "economic_gravity": 60.6,
+        "economic_gravity": 83.5,
         "connectivity": 70.7,
         "civic_floor": 93.4,
         "climate_risk": 29.9,
@@ -15983,7 +15983,7 @@
       "nearest_hub_airport": "PHL",
       "anchor_metro": "Philadelphia-Camden-Wilmington",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 73.5,
         "connectivity": 78.6,
         "civic_floor": 71.9,
         "climate_risk": 21.3,
@@ -16098,7 +16098,7 @@
       "nearest_hub_airport": "PHL",
       "anchor_metro": "Philadelphia-Camden-Wilmington",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 72.7,
         "connectivity": 77.4,
         "civic_floor": 77.8,
         "climate_risk": 22.7,
@@ -16213,7 +16213,7 @@
       "nearest_hub_airport": "PHL",
       "anchor_metro": "Philadelphia-Camden-Wilmington",
       "scores": {
-        "economic_gravity": 53.1,
+        "economic_gravity": 73.8,
         "connectivity": 82.0,
         "civic_floor": 76.3,
         "climate_risk": 21.8,
@@ -16328,7 +16328,7 @@
       "nearest_hub_airport": "DCA",
       "anchor_metro": "Washington-Arlington-Alexandria",
       "scores": {
-        "economic_gravity": 45.5,
+        "economic_gravity": 80.6,
         "connectivity": 87.8,
         "civic_floor": 70.8,
         "climate_risk": 47.0,
@@ -16445,7 +16445,7 @@
       "nearest_hub_airport": "DCA",
       "anchor_metro": "Washington-Arlington-Alexandria",
       "scores": {
-        "economic_gravity": 45.4,
+        "economic_gravity": 80.8,
         "connectivity": 89.0,
         "civic_floor": 50.1,
         "climate_risk": 25.5,
@@ -16562,7 +16562,7 @@
       "nearest_hub_airport": "BWI",
       "anchor_metro": "Baltimore-Columbia-Towson",
       "scores": {
-        "economic_gravity": 49.6,
+        "economic_gravity": 66.1,
         "connectivity": 50.1,
         "civic_floor": 43.2,
         "climate_risk": 36.5,
@@ -16678,7 +16678,7 @@
       "nearest_hub_airport": "ORD",
       "anchor_metro": "Chicago-Naperville-Elgin",
       "scores": {
-        "economic_gravity": 66.0,
+        "economic_gravity": 85.4,
         "connectivity": 85.1,
         "civic_floor": 91.0,
         "climate_risk": 24.3,
@@ -16794,7 +16794,7 @@
       "nearest_hub_airport": "ORD",
       "anchor_metro": "Chicago-Naperville-Elgin",
       "scores": {
-        "economic_gravity": 66.0,
+        "economic_gravity": 86.0,
         "connectivity": 90.2,
         "civic_floor": 84.1,
         "climate_risk": 24.4,
@@ -16910,7 +16910,7 @@
       "nearest_hub_airport": "ORD",
       "anchor_metro": "Chicago-Naperville-Elgin",
       "scores": {
-        "economic_gravity": 66.0,
+        "economic_gravity": 84.1,
         "connectivity": 84.9,
         "civic_floor": 80.6,
         "climate_risk": 25.0,
@@ -17026,7 +17026,7 @@
       "nearest_hub_airport": "CLE",
       "anchor_metro": "Cleveland-Elyria",
       "scores": {
-        "economic_gravity": 52.0,
+        "economic_gravity": 61.0,
         "connectivity": 66.2,
         "civic_floor": 52.1,
         "climate_risk": 43.3,
@@ -17141,7 +17141,7 @@
       "nearest_hub_airport": "MSP",
       "anchor_metro": "Minneapolis-St. Paul-Bloomington",
       "scores": {
-        "economic_gravity": 57.6,
+        "economic_gravity": 74.3,
         "connectivity": 70.8,
         "civic_floor": 57.5,
         "climate_risk": 22.2,
@@ -17256,7 +17256,7 @@
       "nearest_hub_airport": "DTW",
       "anchor_metro": "Detroit-Warren-Dearborn",
       "scores": {
-        "economic_gravity": 59.5,
+        "economic_gravity": 75.7,
         "connectivity": 61.8,
         "civic_floor": 43.7,
         "climate_risk": 23.7,
@@ -17371,7 +17371,7 @@
       "nearest_hub_airport": "LAX",
       "anchor_metro": "Los Angeles-Long Beach-Anaheim",
       "scores": {
-        "economic_gravity": 71.1,
+        "economic_gravity": 90.1,
         "connectivity": 86.8,
         "civic_floor": 51.5,
         "climate_risk": 37.3,
@@ -17486,7 +17486,7 @@
       "nearest_hub_airport": "LAX",
       "anchor_metro": "Los Angeles-Long Beach-Anaheim",
       "scores": {
-        "economic_gravity": 71.1,
+        "economic_gravity": 91.2,
         "connectivity": 87.0,
         "civic_floor": 45.6,
         "climate_risk": 37.5,
@@ -17602,7 +17602,7 @@
       "nearest_hub_airport": "SFO",
       "anchor_metro": "San Francisco-Oakland-Berkeley",
       "scores": {
-        "economic_gravity": 75.6,
+        "economic_gravity": 94.7,
         "connectivity": 77.9,
         "civic_floor": 68.9,
         "climate_risk": 42.4,
@@ -17719,7 +17719,7 @@
       "nearest_hub_airport": "SFO",
       "anchor_metro": "San Francisco-Oakland-Berkeley",
       "scores": {
-        "economic_gravity": 75.6,
+        "economic_gravity": 97.0,
         "connectivity": 78.5,
         "civic_floor": 55.2,
         "climate_risk": 57.4,
@@ -17836,7 +17836,7 @@
       "nearest_hub_airport": "SEA",
       "anchor_metro": "Seattle-Tacoma-Bellevue",
       "scores": {
-        "economic_gravity": 75.8,
+        "economic_gravity": 87.7,
         "connectivity": 77.3,
         "civic_floor": 67.6,
         "climate_risk": 33.4,
@@ -17951,7 +17951,7 @@
       "nearest_hub_airport": "MSP",
       "anchor_metro": "Minneapolis-St. Paul-Bloomington",
       "scores": {
-        "economic_gravity": 57.6,
+        "economic_gravity": 74.3,
         "connectivity": 82.1,
         "civic_floor": 40.1,
         "climate_risk": 23.6,
@@ -18066,7 +18066,7 @@
       "nearest_hub_airport": "SEA",
       "anchor_metro": "Seattle-Tacoma-Bellevue",
       "scores": {
-        "economic_gravity": 76.7,
+        "economic_gravity": 84.6,
         "connectivity": 74.9,
         "civic_floor": 24.2,
         "climate_risk": 34.9,
@@ -18181,7 +18181,7 @@
       "nearest_hub_airport": "GEG",
       "anchor_metro": "Spokane-Spokane Valley",
       "scores": {
-        "economic_gravity": 48.7,
+        "economic_gravity": 40.6,
         "connectivity": 28.3,
         "civic_floor": 25.2,
         "climate_risk": 29.1,
@@ -18294,7 +18294,7 @@
       "nearest_hub_airport": "EUG",
       "anchor_metro": "Eugene-Springfield",
       "scores": {
-        "economic_gravity": 40.9,
+        "economic_gravity": 30.1,
         "connectivity": 29.3,
         "civic_floor": 42.7,
         "climate_risk": 28.0,
@@ -18407,7 +18407,7 @@
       "nearest_hub_airport": "RNO",
       "anchor_metro": "Reno",
       "scores": {
-        "economic_gravity": 51.1,
+        "economic_gravity": 43.6,
         "connectivity": 29.6,
         "civic_floor": 29.9,
         "climate_risk": 38.7,
@@ -18520,7 +18520,7 @@
       "nearest_hub_airport": "LAS",
       "anchor_metro": "Las Vegas-Henderson-Paradise",
       "scores": {
-        "economic_gravity": 54.2,
+        "economic_gravity": 60.4,
         "connectivity": 50.7,
         "civic_floor": 20.7,
         "climate_risk": 35.1,
@@ -18635,7 +18635,7 @@
       "nearest_hub_airport": "ABQ",
       "anchor_metro": "Albuquerque",
       "scores": {
-        "economic_gravity": 47.7,
+        "economic_gravity": 43.3,
         "connectivity": 49.3,
         "civic_floor": 16.8,
         "climate_risk": 32.4,
@@ -18750,7 +18750,7 @@
       "nearest_hub_airport": "SAT",
       "anchor_metro": "San Antonio-New Braunfels",
       "scores": {
-        "economic_gravity": 59.7,
+        "economic_gravity": 59.8,
         "connectivity": 44.2,
         "civic_floor": 16.4,
         "climate_risk": 32.4,
@@ -18865,7 +18865,7 @@
       "nearest_hub_airport": "DFW",
       "anchor_metro": "Dallas-Fort Worth-Arlington",
       "scores": {
-        "economic_gravity": 77.3,
+        "economic_gravity": 84.4,
         "connectivity": 83.2,
         "civic_floor": 19.9,
         "climate_risk": 29.5,
@@ -18981,7 +18981,7 @@
       "nearest_hub_airport": "OKC",
       "anchor_metro": "Oklahoma City",
       "scores": {
-        "economic_gravity": 52.8,
+        "economic_gravity": 51.8,
         "connectivity": 51.6,
         "civic_floor": 13.9,
         "climate_risk": 27.6,
@@ -19096,7 +19096,7 @@
       "nearest_hub_airport": "TUL",
       "anchor_metro": "Tulsa",
       "scores": {
-        "economic_gravity": 46.8,
+        "economic_gravity": 47.1,
         "connectivity": 25.6,
         "civic_floor": 14.3,
         "climate_risk": 29.3,
@@ -19211,7 +19211,7 @@
       "nearest_hub_airport": "MEM",
       "anchor_metro": "Memphis",
       "scores": {
-        "economic_gravity": 39.1,
+        "economic_gravity": 53.9,
         "connectivity": 52.4,
         "civic_floor": 3.8,
         "climate_risk": 28.9,
@@ -19326,7 +19326,7 @@
       "nearest_hub_airport": "TYS",
       "anchor_metro": "Knoxville",
       "scores": {
-        "economic_gravity": 51.5,
+        "economic_gravity": 43.8,
         "connectivity": 25.7,
         "civic_floor": 22.3,
         "climate_risk": 31.5,
@@ -19441,7 +19441,7 @@
       "nearest_hub_airport": "LEX",
       "anchor_metro": "Lexington-Fayette",
       "scores": {
-        "economic_gravity": 45.8,
+        "economic_gravity": 36.1,
         "connectivity": 21.9,
         "civic_floor": 32.5,
         "climate_risk": 38.8,
@@ -19554,7 +19554,7 @@
       "nearest_hub_airport": "BHM",
       "anchor_metro": "Birmingham-Hoover",
       "scores": {
-        "economic_gravity": 51.4,
+        "economic_gravity": 53.3,
         "connectivity": 34.1,
         "civic_floor": 8.2,
         "climate_risk": 26.1,
@@ -19669,7 +19669,7 @@
       "nearest_hub_airport": "MCO",
       "anchor_metro": "Orlando-Kissimmee-Sanford",
       "scores": {
-        "economic_gravity": 63.5,
+        "economic_gravity": 66.0,
         "connectivity": 76.9,
         "civic_floor": 22.6,
         "climate_risk": 27.7,
@@ -19785,7 +19785,7 @@
       "nearest_hub_airport": "JAX",
       "anchor_metro": "Jacksonville",
       "scores": {
-        "economic_gravity": 60.5,
+        "economic_gravity": 58.7,
         "connectivity": 50.1,
         "civic_floor": 22.0,
         "climate_risk": 28.4,
@@ -19900,7 +19900,7 @@
       "nearest_hub_airport": "SRQ",
       "anchor_metro": "North Port-Sarasota-Bradenton",
       "scores": {
-        "economic_gravity": 53.6,
+        "economic_gravity": 38.0,
         "connectivity": 14.5,
         "civic_floor": 38.4,
         "climate_risk": 33.2,
@@ -20013,7 +20013,7 @@
       "nearest_hub_airport": "FLL",
       "anchor_metro": "Miami-Fort Lauderdale-Pompano Beach",
       "scores": {
-        "economic_gravity": 73.8,
+        "economic_gravity": 82.5,
         "connectivity": 82.5,
         "civic_floor": 27.0,
         "climate_risk": 32.3,
@@ -20130,7 +20130,7 @@
       "nearest_hub_airport": "ORF",
       "anchor_metro": "Virginia Beach-Norfolk-Newport News",
       "scores": {
-        "economic_gravity": 49.3,
+        "economic_gravity": 46.3,
         "connectivity": 56.4,
         "civic_floor": 20.9,
         "climate_risk": 37.7,
@@ -20245,7 +20245,7 @@
       "nearest_hub_airport": "BDL",
       "anchor_metro": "Hartford-East Hartford-Middletown",
       "scores": {
-        "economic_gravity": 48.9,
+        "economic_gravity": 58.5,
         "connectivity": 53.8,
         "civic_floor": 18.3,
         "climate_risk": 50.9,
@@ -20360,7 +20360,7 @@
       "nearest_hub_airport": "BOS",
       "anchor_metro": "Worcester",
       "scores": {
-        "economic_gravity": 41.9,
+        "economic_gravity": 47.1,
         "connectivity": 67.9,
         "civic_floor": 29.3,
         "climate_risk": 37.3,
@@ -20475,7 +20475,7 @@
       "nearest_hub_airport": "ALB",
       "anchor_metro": "Albany-Schenectady-Troy",
       "scores": {
-        "economic_gravity": 49.2,
+        "economic_gravity": 49.3,
         "connectivity": 46.1,
         "civic_floor": 23.4,
         "climate_risk": 37.8,
@@ -20590,7 +20590,7 @@
       "nearest_hub_airport": "SYR",
       "anchor_metro": "Syracuse",
       "scores": {
-        "economic_gravity": 38.4,
+        "economic_gravity": 40.5,
         "connectivity": 37.6,
         "civic_floor": 18.8,
         "climate_risk": 39.4,
@@ -20705,7 +20705,7 @@
       "nearest_hub_airport": "FSD",
       "anchor_metro": "Sioux Falls",
       "scores": {
-        "economic_gravity": 45.2,
+        "economic_gravity": 34.9,
         "connectivity": 17.4,
         "civic_floor": 39.1,
         "climate_risk": 34.4,
@@ -20818,7 +20818,7 @@
       "nearest_hub_airport": "ANC",
       "anchor_metro": "Anchorage",
       "scores": {
-        "economic_gravity": 29.7,
+        "economic_gravity": 33.5,
         "connectivity": 43.3,
         "civic_floor": 33.4,
         "climate_risk": 21.9,
@@ -20933,7 +20933,7 @@
       "nearest_hub_airport": "DEN",
       "anchor_metro": "Fort Collins",
       "scores": {
-        "economic_gravity": 50.7,
+        "economic_gravity": 38.7,
         "connectivity": 51.7,
         "civic_floor": 57.9,
         "climate_risk": 24.3,
@@ -21048,7 +21048,7 @@
       "nearest_hub_airport": "DRO",
       "anchor_metro": "Durango",
       "scores": {
-        "economic_gravity": 28.0,
+        "economic_gravity": 8.8,
         "connectivity": 6.3,
         "civic_floor": 58.8,
         "climate_risk": 34.8,
@@ -21161,7 +21161,7 @@
       "nearest_hub_airport": "HDN",
       "anchor_metro": "Steamboat Springs",
       "scores": {
-        "economic_gravity": 25.7,
+        "economic_gravity": 9.0,
         "connectivity": 1.0,
         "civic_floor": 68.7,
         "climate_risk": 45.2,
@@ -21274,7 +21274,7 @@
       "nearest_hub_airport": "FLG",
       "anchor_metro": "Flagstaff",
       "scores": {
-        "economic_gravity": 18.6,
+        "economic_gravity": 8.0,
         "connectivity": 7.5,
         "civic_floor": 47.4,
         "climate_risk": 36.6,
@@ -21387,7 +21387,7 @@
       "nearest_hub_airport": "JAC",
       "anchor_metro": "Jackson",
       "scores": {
-        "economic_gravity": 25.8,
+        "economic_gravity": 8.0,
         "connectivity": 1.0,
         "civic_floor": 67.8,
         "climate_risk": 38.8,
@@ -21500,7 +21500,7 @@
       "nearest_hub_airport": "FCA",
       "anchor_metro": "Kalispell",
       "scores": {
-        "economic_gravity": 46.4,
+        "economic_gravity": 16.3,
         "connectivity": 16.1,
         "civic_floor": 64.7,
         "climate_risk": 29.4,
@@ -21613,7 +21613,7 @@
       "nearest_hub_airport": "MFR",
       "anchor_metro": "Medford",
       "scores": {
-        "economic_gravity": 36.4,
+        "economic_gravity": 22.4,
         "connectivity": 14.1,
         "civic_floor": 62.1,
         "climate_risk": 29.4,
@@ -21726,7 +21726,7 @@
       "nearest_hub_airport": "SEA",
       "anchor_metro": "Olympia-Lacey-Tumwater",
       "scores": {
-        "economic_gravity": 41.8,
+        "economic_gravity": 28.6,
         "connectivity": 58.3,
         "civic_floor": 45.5,
         "climate_risk": 33.6,
@@ -21841,7 +21841,7 @@
       "nearest_hub_airport": "SJC",
       "anchor_metro": "Santa Cruz-Watsonville",
       "scores": {
-        "economic_gravity": 33.9,
+        "economic_gravity": 23.8,
         "connectivity": 33.5,
         "civic_floor": 49.0,
         "climate_risk": 52.1,
@@ -21956,7 +21956,7 @@
       "nearest_hub_airport": "MRY",
       "anchor_metro": "Salinas",
       "scores": {
-        "economic_gravity": 24.9,
+        "economic_gravity": 23.5,
         "connectivity": 13.5,
         "civic_floor": 52.5,
         "climate_risk": 52.9,
@@ -22069,7 +22069,7 @@
       "nearest_hub_airport": "SMF",
       "anchor_metro": "Sacramento-Roseville-Folsom",
       "scores": {
-        "economic_gravity": 56.4,
+        "economic_gravity": 60.4,
         "connectivity": 52.7,
         "civic_floor": 69.3,
         "climate_risk": 23.0,
@@ -22184,7 +22184,7 @@
       "nearest_hub_airport": "SNA",
       "anchor_metro": "Los Angeles-Long Beach-Anaheim",
       "scores": {
-        "economic_gravity": 71.1,
+        "economic_gravity": 83.6,
         "connectivity": 32.8,
         "civic_floor": 72.9,
         "climate_risk": 52.2,
@@ -22299,7 +22299,7 @@
       "nearest_hub_airport": "ATL",
       "anchor_metro": "Athens-Clarke County",
       "scores": {
-        "economic_gravity": 24.0,
+        "economic_gravity": 14.5,
         "connectivity": 57.7,
         "civic_floor": 29.2,
         "climate_risk": 44.9,
@@ -22414,7 +22414,7 @@
       "nearest_hub_airport": "GNV",
       "anchor_metro": "Gainesville",
       "scores": {
-        "economic_gravity": 38.5,
+        "economic_gravity": 26.5,
         "connectivity": 13.0,
         "civic_floor": 32.0,
         "climate_risk": 34.7,
@@ -22527,7 +22527,7 @@
       "nearest_hub_airport": "IND",
       "anchor_metro": "Bloomington",
       "scores": {
-        "economic_gravity": 38.9,
+        "economic_gravity": 16.9,
         "connectivity": 32.0,
         "civic_floor": 45.6,
         "climate_risk": 43.2,
@@ -22642,7 +22642,7 @@
       "nearest_hub_airport": "CID",
       "anchor_metro": "Iowa City",
       "scores": {
-        "economic_gravity": 25.7,
+        "economic_gravity": 15.6,
         "connectivity": 19.9,
         "civic_floor": 55.5,
         "climate_risk": 35.9,
@@ -22755,7 +22755,7 @@
       "nearest_hub_airport": "MCI",
       "anchor_metro": "Lawrence",
       "scores": {
-        "economic_gravity": 34.3,
+        "economic_gravity": 10.6,
         "connectivity": 42.2,
         "civic_floor": 44.5,
         "climate_risk": 37.3,
@@ -22870,7 +22870,7 @@
       "nearest_hub_airport": "SCE",
       "anchor_metro": "State College",
       "scores": {
-        "economic_gravity": 26.9,
+        "economic_gravity": 12.4,
         "connectivity": 8.1,
         "civic_floor": 67.0,
         "climate_risk": 44.3,
@@ -22983,7 +22983,7 @@
       "nearest_hub_airport": "PVD",
       "anchor_metro": "Providence-Warwick",
       "scores": {
-        "economic_gravity": 51.3,
+        "economic_gravity": 74.5,
         "connectivity": 27.8,
         "civic_floor": 50.0,
         "climate_risk": 60.1,
@@ -23098,7 +23098,7 @@
       "nearest_hub_airport": "TVC",
       "anchor_metro": "Traverse City",
       "scores": {
-        "economic_gravity": 31.2,
+        "economic_gravity": 15.8,
         "connectivity": 6.3,
         "civic_floor": 58.3,
         "climate_risk": 47.8,
