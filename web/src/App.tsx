@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, LayoutGrid, Map as MapIcon, ScatterChart } from 'lucide-react';
+import { BookOpen, LayoutGrid, Map as MapIcon, ScatterChart, Train } from 'lucide-react';
 import { CityDrawer } from './components/CityDrawer';
 import { CityTable } from './components/CityTable';
 import { CompareModal } from './components/CompareModal';
 import { FieldGuideModal } from './components/FieldGuideModal';
 import { FrontierChart } from './components/FrontierChart';
 import { InfoTooltip } from './components/InfoTooltip';
+import { NjPaCorridorView } from './components/NjPaCorridorView';
 import { USMap } from './components/USMap';
 import { WeightSliders } from './components/WeightSliders';
 import { CORE_CONCEPTS } from './lib/definitions';
@@ -25,6 +26,7 @@ import {
 
 type ArchetypeFilter = 'all' | Archetype;
 type VizView = 'both' | 'frontier' | 'map';
+type SectionMode = 'national' | 'njpa';
 
 const INCOME_TIERS: IncomeTier[] = [150000, 300000, 500000];
 
@@ -32,6 +34,7 @@ export function App() {
   const [dataset, setDataset] = useState<CitiesDataset | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const [sectionMode, setSectionMode] = useState<SectionMode>('national');
   const [archetypeFilter, setArchetypeFilter] = useState<ArchetypeFilter>('all');
   const [incomeTier, setIncomeTier] = useState<IncomeTier>(300000);
   const [mortgageRate, setMortgageRate] = useState<number>(0.065);
@@ -159,6 +162,39 @@ export function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            {/* Section Switcher: National Index vs NJ & PA Corridor Deep-Dive */}
+            <div
+              role="group"
+              aria-label="App section"
+              className="inline-flex border border-[#C9C3B8] rounded-[2px] overflow-hidden bg-[#F9F7F2]"
+            >
+              <button
+                id="tab-national-index"
+                type="button"
+                onClick={() => setSectionMode('national')}
+                className={`px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                  sectionMode === 'national'
+                    ? 'bg-[#141413] text-[#F9F7F2] font-semibold'
+                    : 'text-[#57534E] hover:text-[#141413] hover:bg-[#EFECE5]'
+                }`}
+              >
+                Top {evaluation.cities.length} Index
+              </button>
+              <button
+                id="tab-njpa-corridor"
+                type="button"
+                onClick={() => setSectionMode('njpa')}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer border-l border-[#C9C3B8] ${
+                  sectionMode === 'njpa'
+                    ? 'bg-[#1E40AF] text-white font-semibold'
+                    : 'text-[#1E40AF] hover:bg-[#EFF6FF]'
+                }`}
+              >
+                <Train className="w-3 h-3" />
+                NJ &amp; PA Corridor
+              </button>
+            </div>
+
             <span
               className="hidden xl:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase px-2 py-0.5 bg-[#F2EFE8] border border-[#DDD8CE] text-[#57534E] rounded-[2px]"
               title="Structured Vibe scoring source"
@@ -212,7 +248,8 @@ export function App() {
           </div>
         </div>
 
-        {/* Row 2: Archetype Filter Pills + Weight Presets */}
+        {/* Row 2: Archetype Filter Pills + Weight Presets (National Index mode only) */}
+        {sectionMode === 'national' && (
         <div className="px-4 lg:px-5 py-2 bg-[#FCFBF8] flex flex-wrap items-center justify-between gap-2.5">
           {/* Archetype Filters */}
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Archetype filter">
@@ -279,9 +316,17 @@ export function App() {
             })}
           </div>
         </div>
+        )}
       </header>
 
-      {/* Main Split Workspace: Left Slider Rail + Right Analytical Desk */}
+      {sectionMode === 'njpa' ? (
+        <NjPaCorridorView
+          allCities={evaluation.cities}
+          incomeTier={incomeTier}
+          selectedCityId={selectedCityId}
+          onSelectCity={(c) => setSelectedCityId(c.city_id)}
+        />
+      ) : (
       <div className="flex-1 flex flex-col lg:flex-row">
         <WeightSliders
           sliders={sliders}
@@ -465,6 +510,7 @@ export function App() {
           />
         </main>
       </div>
+      )}
 
       {/* City Dossier Slide-Over Drawer */}
       <CityDrawer
