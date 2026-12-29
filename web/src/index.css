@@ -122,6 +122,27 @@ input[type="range"].desk-slider::-moz-range-thumb:hover {
   animation: modal-fade-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@keyframes map-radar-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.map-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-radar-pulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 /* Subtle dark scrollbars for dense data rails */
 ::-webkit-scrollbar {
   width: 7px;
