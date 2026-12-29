@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
-import { ArrowUpRight, MapPin, Train } from 'lucide-react';
-import type { IncomeTier, ScoredCity } from '../lib/scoring';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, MapPin, Search, Train } from 'lucide-react';
+import { calculateMonthlyCost, type IncomeTier, type ScoredCity } from '../lib/scoring';
 
 interface NjPaCorridorViewProps {
   allCities: ScoredCity[];
@@ -19,16 +19,20 @@ interface TownProfile {
   tags: string[];
 }
 
-const MIDTOWN_NYC = { lat: 40.758, lon: -73.9855 };
-
-function haversineMiles(lat1: number, lon1: number, lat2: number, lon2: number): number {
-  const r = 3958.76;
-  const p1 = (lat1 * Math.PI) / 180;
-  const p2 = (lat2 * Math.PI) / 180;
-  const dp = ((lat2 - lat1) * Math.PI) / 180;
-  const dl = ((lon2 - lon1) * Math.PI) / 180;
-  const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
-  return 2 * r * Math.asin(Math.sqrt(a));
+interface CorridorRawTown {
+  city_id: string;
+  name: string;
+  state: 'NJ' | 'PA';
+  lat: number;
+  lon: number;
+  dist_nyc_miles: number;
+  in_top_200: boolean;
+  quality: number;
+  young_kids: number;
+  streetscape: number;
+  beach_access: number;
+  cost_inputs: ScoredCity['cost_inputs'];
+  profile?: TownProfile;
 }
 
 const TOWN_PROFILES: Record<string, TownProfile> = {
@@ -58,7 +62,7 @@ const TOWN_PROFILES: Record<string, TownProfile> = {
     subRegion: 'Essex County',
     tagline: 'Brooklyn-adjacent arts, indie bookshops, and grand Victorians on First Mountain.',
     summary:
-      'The cultural heavyweight of northern NJ suburbs: six train stations,Watchung Plaza & Upper Montclair village nodes, serious independent restaurants, and a diverse, creative parent community.',
+      'The cultural heavyweight of northern NJ suburbs: six train stations, Watchung Plaza & Upper Montclair village nodes, serious independent restaurants, and a diverse, creative parent community.',
     tradeoff: 'Effective property tax rates (~2.45%) are among the highest in the corridor, and weekend train service is sparser than Morris & Essex.',
     tags: ['Arts & Dining', 'Walkable Village', 'Top Quality'],
   },
@@ -254,7 +258,7 @@ const TOWN_PROFILES: Record<string, TownProfile> = {
   },
 };
 
-type CorridorSort = 'fit' | 'distance' | 'quality' | 'cost' | 'family' | 'alpha';
+type CorridorSort = 'fit' | 'distance' | 'quality' | 'cost' | 'family' | 'beach';
 type NycWeightLevel = 'light' | 'moderate' | 'heavy';
 
 const NYC_WEIGHT_MAP: Record<NycWeightLevel, number> = {
@@ -269,40 +273,85 @@ export function NjPaCorridorView({
   selectedCityId,
   onSelectCity,
 }: NjPaCorridorViewProps) {
+  const [rawTowns, setRawTowns] = useState<CorridorRawTown[] | null>(null);
   const [stateFilter, setStateFilter] = useState<'ALL' | 'NJ' | 'PA'>('ALL');
   const [maxDistance, setMaxDistance] = useState<number>(95);
   const [nycWeight, setNycWeight] = useState<NycWeightLevel>('moderate');
   const [sortBy, setSortBy] = useState<CorridorSort>('fit');
+  const [query, setQuery] = useState<string>('');
+
+  useEffect(() => {
+    let mounted = true;
+    fetch('/data/njpa_corridor.json')
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Failed to load njpa_corridor.json'))))
+      .then((data: { towns: CorridorRawTown[] }) => {
+        if (mounted) setRawTowns(data.towns);
+      })
+      .catch(() => {
+        if (mounted) setRawTowns([]);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const top200Map = useMemo(() => {
+    const m = new Map<string, ScoredCity>();
+    for (const c of allCities) m.set(c.city_id, c);
+    return m;
+  }, [allCities]);
 
   const corridorTowns = useMemo(() => {
     const wNyc = NYC_WEIGHT_MAP[nycWeight];
-    return allCities
-      .filter((c) => c.state === 'NJ' || c.state === 'PA')
-      .map((c) => {
-        const distMi = haversineMiles(c.lat, c.lon, MIDTOWN_NYC.lat, MIDTOWN_NYC.lon);
+    const q = query.trim().toLowerCase();
+    const list = rawTowns ?? [];
+
+    return list
+      .map((t) => {
+        const live = top200Map.get(t.city_id);
+        const quality = live ? live.quality : t.quality;
+        const youngKids = live ? live.scores.family_raising : t.young_kids;
+        const beach = live ? live.scores.beach_access : t.beach_access;
+        const cost = live ? live.cost : calculateMonthlyCost(t.cost_inputs, incomeTier);
+        const profile = t.profile ?? TOWN_PROFILES[t.city_id];
+
         // NYC proximity score: 100 at 0 mi -> ~75 at 15 mi -> ~55 at 30 mi -> ~20 at 85 mi
-        const nycProximity = Math.max(8, Math.min(100, 100 * Math.exp(-distMi / 52)));
-        // Geometric blend of overall Quality Q and NYC Proximity
-        const corridorFit = Math.pow(Math.max(c.quality, 1), 1 - wNyc) * Math.pow(nycProximity, wNyc);
+        const nycProximity = Math.max(8, Math.min(100, 100 * Math.exp(-t.dist_nyc_miles / 52)));
+        const corridorFit = Math.pow(Math.max(quality, 1), 1 - wNyc) * Math.pow(nycProximity, wNyc);
+
         return {
-          city: c,
-          distMi: Number(distMi.toFixed(1)),
+          ...t,
+          liveCity: live ?? null,
+          quality,
+          youngKids,
+          beach,
+          cost,
           nycProximity: Number(nycProximity.toFixed(1)),
           corridorFit: Number(corridorFit.toFixed(1)),
-          profile: TOWN_PROFILES[c.city_id],
+          profile,
         };
       })
-      .filter((item) => item.distMi <= maxDistance)
-      .filter((item) => stateFilter === 'ALL' || item.city.state === stateFilter)
+      .filter((item) => item.dist_nyc_miles <= maxDistance)
+      .filter((item) => stateFilter === 'ALL' || item.state === stateFilter)
+      .filter((item) => {
+        if (!q) return true;
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.state.toLowerCase().includes(q) ||
+          (item.profile?.subRegion.toLowerCase().includes(q) ?? false) ||
+          (item.profile?.railLine.toLowerCase().includes(q) ?? false) ||
+          (item.profile?.tagline.toLowerCase().includes(q) ?? false)
+        );
+      })
       .sort((a, b) => {
         if (sortBy === 'fit') return b.corridorFit - a.corridorFit;
-        if (sortBy === 'distance') return a.distMi - b.distMi;
-        if (sortBy === 'quality') return b.city.quality - a.city.quality;
-        if (sortBy === 'cost') return a.city.cost.monthlyTotal - b.city.cost.monthlyTotal;
-        if (sortBy === 'family') return b.city.scores.family_raising - a.city.scores.family_raising;
-        return b.city.valueAlpha - a.city.valueAlpha;
+        if (sortBy === 'distance') return a.dist_nyc_miles - b.dist_nyc_miles;
+        if (sortBy === 'quality') return b.quality - a.quality;
+        if (sortBy === 'cost') return a.cost.monthlyTotal - b.cost.monthlyTotal;
+        if (sortBy === 'family') return b.youngKids - a.youngKids;
+        return b.beach - a.beach;
       });
-  }, [allCities, maxDistance, stateFilter, nycWeight, sortBy]);
+  }, [rawTowns, top200Map, incomeTier, maxDistance, stateFilter, nycWeight, sortBy, query]);
 
   return (
     <div id="nj-pa-corridor-view" className="flex-1 p-4 lg:p-6 max-w-[1440px] w-full mx-auto space-y-4">
@@ -315,21 +364,34 @@ export function NjPaCorridorView({
                 Regional Deep-Dive
               </span>
               <span className="text-[11px] font-mono text-[#57534E]">
-                {corridorTowns.length} towns within {maxDistance} mi of Midtown Manhattan
+                {corridorTowns.length} of {rawTowns?.length ?? 57} NJ &amp; PA towns shown (≤ {maxDistance} mi from Midtown)
               </span>
             </div>
             <h2 className="font-serif text-[22px] font-bold text-[#141413] tracking-[-0.01em]">
               NJ &amp; PA — NYC Corridor Field Guide
             </h2>
             <p className="text-[12.5px] text-[#57534E] mt-0.5 max-w-3xl">
-              Focused comparison of New Jersey commuter towns, Hudson Gold Coast cities, Princeton,
-              and Greater Philadelphia / Main Line PA boroughs—explicitly factoring{' '}
-              <span className="text-[#141413] font-medium">distance to Midtown NYC</span> alongside
-              quality, carry (${incomeTier / 1000}k tier), and raising young kids.
+              Comprehensive explorer of <span className="text-[#141413] font-medium">57 NJ &amp; PA towns</span> worth
+              considering—spanning Hudson Gold Coast, Essex/Bergen/Union/Morris rail suburbs, Monmouth Shore &amp; ferry
+              towns, Princeton/Delaware River, Bucks/Chester/Montco, Main Line PA, and Lehigh Valley—with live Zillow
+              carry (${incomeTier / 1000}k tier) and <span className="text-[#141413] font-medium">distance to Midtown NYC</span>.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Search */}
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-[#78716C] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                id="njp-search-input"
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search town, county, rail..."
+                className="pl-8 pr-3 py-1 text-[11.5px] bg-[#F9F7F2] border border-[#C9C3B8] focus:border-[#141413] rounded-[2px] outline-none w-48 sm:w-56"
+              />
+            </div>
+
             {/* State Toggle */}
             <div className="inline-flex border border-[#C9C3B8] rounded-[2px] overflow-hidden bg-[#F9F7F2]">
               {(['ALL', 'NJ', 'PA'] as const).map((st) => (
@@ -365,7 +427,7 @@ export function NjPaCorridorView({
                 <option value="quality">Overall Quality (Q)</option>
                 <option value="cost">Lowest Monthly Carry</option>
                 <option value="family">Raising Young Kids (0–5)</option>
-                <option value="alpha">Best Value Alpha (α)</option>
+                <option value="beach">Beach Access</option>
               </select>
             </div>
           </div>
@@ -395,8 +457,8 @@ export function NjPaCorridorView({
             <div className="flex justify-between text-[10px] font-mono text-[#78716C] mt-1">
               <span>10 mi (Gold Coast)</span>
               <span>30 mi (Direct NJT)</span>
-              <span>50 mi (Princeton)</span>
-              <span>95 mi (+ Main Line PA)</span>
+              <span>50 mi (Princeton / Shore)</span>
+              <span>95 mi (+ Bucks / Main Line)</span>
             </div>
           </div>
 
@@ -432,13 +494,16 @@ export function NjPaCorridorView({
 
       {/* Lightweight Editorial Town Deep-Dive Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-        {corridorTowns.map(({ city, distMi, nycProximity, corridorFit, profile }, idx) => {
-          const isSelected = city.city_id === selectedCityId;
+        {corridorTowns.map((item, idx) => {
+          const isSelected = item.city_id === selectedCityId;
+          const profile = item.profile;
           return (
             <article
-              key={city.city_id}
-              onClick={() => onSelectCity(city)}
-              className={`bg-white border rounded-[2px] p-4 flex flex-col justify-between cursor-pointer transition-all hover:border-[#141413] ${
+              key={item.city_id}
+              onClick={() => item.liveCity && onSelectCity(item.liveCity)}
+              className={`bg-white border rounded-[2px] p-4 flex flex-col justify-between transition-all ${
+                item.liveCity ? 'cursor-pointer hover:border-[#141413]' : ''
+              } ${
                 isSelected ? 'border-[#1E40AF] ring-1 ring-[#1E40AF]' : 'border-[#DDD8CE]'
               }`}
             >
@@ -451,11 +516,11 @@ export function NjPaCorridorView({
                         #{idx + 1}
                       </span>
                       <span className="text-[10px] font-mono uppercase tracking-[0.06em] text-[#57534E]">
-                        {profile?.subRegion ?? city.anchor_metro}
+                        {profile?.subRegion ?? item.state}
                       </span>
                     </div>
                     <h3 className="font-serif text-[18px] font-bold text-[#141413] leading-snug">
-                      {city.name}, {city.state}
+                      {item.name}, {item.state}
                     </h3>
                   </div>
 
@@ -464,7 +529,7 @@ export function NjPaCorridorView({
                       Corridor Fit
                     </div>
                     <div className="font-mono text-[19px] font-bold text-[#1E40AF] leading-none mt-0.5">
-                      {corridorFit.toFixed(1)}
+                      {item.corridorFit.toFixed(1)}
                     </div>
                   </div>
                 </div>
@@ -473,11 +538,11 @@ export function NjPaCorridorView({
                 <div className="py-2 border-b border-[#F5F2EB] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#44403C]">
                   <span className="inline-flex items-center gap-1 font-mono font-medium num text-[#141413]">
                     <MapPin className="w-3 h-3 text-[#1E40AF]" />
-                    {distMi} mi to Midtown
+                    {item.dist_nyc_miles} mi to Midtown
                   </span>
                   <span className="inline-flex items-center gap-1 text-[10.5px] text-[#57534E]">
                     <Train className="w-3 h-3 text-[#0F766E]" />
-                    {profile?.commuteLabel ?? `${city.metrics.daily_rail_departures} rail/day`}
+                    {profile?.commuteLabel ?? 'Regional Rail'}
                   </span>
                 </div>
 
@@ -485,24 +550,24 @@ export function NjPaCorridorView({
                 <div className="grid grid-cols-4 gap-2 py-2.5 border-b border-[#F0ECE3] num font-mono">
                   <div>
                     <div className="text-[9px] uppercase text-[#78716C]">Quality</div>
-                    <div className="text-[13px] font-bold text-[#141413]">{city.quality.toFixed(1)}</div>
+                    <div className="text-[13px] font-bold text-[#141413]">{item.quality.toFixed(1)}</div>
                   </div>
                   <div>
                     <div className="text-[9px] uppercase text-[#78716C]">Carry/mo</div>
                     <div className="text-[13px] font-semibold text-[#141413]">
-                      ${city.cost.monthlyTotal.toLocaleString()}
+                      ${item.cost.monthlyTotal.toLocaleString()}
                     </div>
                   </div>
                   <div>
                     <div className="text-[9px] uppercase text-[#78716C]">Yng Kids</div>
                     <div className="text-[13px] font-semibold text-[#0F766E]">
-                      {city.scores.family_raising.toFixed(0)}
+                      {item.youngKids.toFixed(0)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[9px] uppercase text-[#78716C]">NYC Prox</div>
-                    <div className="text-[13px] font-semibold text-[#1E40AF]">
-                      {nycProximity.toFixed(0)}
+                    <div className="text-[9px] uppercase text-[#78716C]">Home Med</div>
+                    <div className="text-[12px] font-semibold text-[#44403C]">
+                      ${Math.round(item.cost_inputs.median_home_value / 1000)}k
                     </div>
                   </div>
                 </div>
@@ -536,9 +601,15 @@ export function NjPaCorridorView({
                     </span>
                   ))}
                 </div>
-                <span className="inline-flex items-center gap-0.5 text-[10.5px] font-medium text-[#1E40AF] shrink-0">
-                  Dossier <ArrowUpRight className="w-3 h-3" />
-                </span>
+                {item.liveCity ? (
+                  <span className="inline-flex items-center gap-0.5 text-[10.5px] font-medium text-[#1E40AF] shrink-0">
+                    Full Dossier <ArrowUpRight className="w-3 h-3" />
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-mono text-[#78716C] shrink-0">
+                    Corridor Town
+                  </span>
+                )}
               </div>
             </article>
           );
