@@ -75,6 +75,7 @@ export function CityDrawer({
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        if (document.getElementById('city-photo-lightbox')) return;
         onClose();
       } else if (e.key === 'ArrowLeft' && prevCity) {
         onSelectCity(prevCity);
