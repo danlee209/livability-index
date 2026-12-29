@@ -24,6 +24,7 @@ from export_json import compute_beach_access_score
 BASE_DIR = Path(__file__).resolve().parent
 CACHE_DIR = BASE_DIR / "data" / "cache"
 CITIES_JSON = BASE_DIR.parent / "web" / "public" / "data" / "cities.json"
+NJPA_ELO_JSON = BASE_DIR / "data" / "elo_njpa_results.json"
 OUT_JSON = BASE_DIR.parent / "web" / "public" / "data" / "njpa_corridor.json"
 
 MIDTOWN_LAT, MIDTOWN_LON = 40.7580, -73.9855
@@ -444,12 +445,21 @@ def main() -> None:
     wtot = sum(sl.values())
     w = {k: v / wtot for k, v in sl.items()}
 
+    elo_doc = json.loads(NJPA_ELO_JSON.read_text()) if NJPA_ELO_JSON.exists() else {}
+    elo_ratings: dict[str, dict[str, float]] = elo_doc.get("ratings", {})
+    elo_matchups: dict[str, list[dict[str, Any]]] = elo_doc.get("city_matchups", {})
+
     out_towns: list[dict[str, Any]] = []
     for c in existing_njpa:
-        q = math.exp(sum(w[k] * math.log(max(c["scores"][k], 1.0)) for k in w))
+        cid = c["city_id"]
+        scores = dict(c["scores"])
+        if cid in elo_ratings:
+            for k, v in elo_ratings[cid].items():
+                scores[k] = v
+        q = math.exp(sum(w[k] * math.log(max(scores[k], 1.0)) for k in w))
         dist = haversine_miles(c["lat"], c["lon"], MIDTOWN_LAT, MIDTOWN_LON)
         out_towns.append({
-            "city_id": c["city_id"],
+            "city_id": cid,
             "name": c["name"],
             "state": c["state"],
             "lat": c["lat"],
@@ -457,11 +467,13 @@ def main() -> None:
             "dist_nyc_miles": round(dist, 1),
             "in_top_200": True,
             "quality": round(q, 1),
-            "scores": c["scores"],
+            "scores": scores,
             "cost_inputs": c["cost_inputs"],
+            "elo_matchups": elo_matchups.get(cid, []),
         })
 
     for t in EXTRA_NJPA_TOWNS:
+        cid = t["city_id"]
         hv = zmap.get((t["name"].lower(), t["state"]))
         assert hv is not None, f"Missing Zillow ZHVI for {t['name']}, {t['state']}"
         st150, st300, st500 = STATE_TAX[t["state"]]
@@ -469,7 +481,6 @@ def main() -> None:
         dist = haversine_miles(t["lat"], t["lon"], MIDTOWN_LAT, MIDTOWN_LON)
         beach = compute_beach_access_score(t["lat"], t["lon"])
         # Derive clean sub-pillar estimates anchored around est_quality/est_young_kids/est_streetscape
-        q_est = float(t["est_quality"])
         yk_est = float(t["est_young_kids"])
         st_est = float(t["est_streetscape"])
         econ_est = round(max(35.0, min(98.0, 98.0 - (dist * 0.45))), 1)
@@ -481,28 +492,34 @@ def main() -> None:
         grd_est = round(max(24.0, min(86.0, 84.0 - max(0.0, (hv - 650000) / 35000.0))), 1)
         nat_est = round(max(45.0, min(86.0, 54.0 + (beach - 20.0) * 0.22)), 1)
 
+        scores = {
+            "economic_gravity": econ_est,
+            "connectivity": conn_est,
+            "family_raising": yk_est,
+            "civic_floor": civic_est,
+            "climate_risk": clim_est,
+            "streetscape": st_est,
+            "culinary_craft": cul_est,
+            "ambient_energy": eng_est,
+            "groundedness": grd_est,
+            "nature_integration": nat_est,
+            "beach_access": beach,
+        }
+        if cid in elo_ratings:
+            for k, v in elo_ratings[cid].items():
+                scores[k] = v
+        q_val = math.exp(sum(w[k] * math.log(max(scores[k], 1.0)) for k in w))
+
         out_towns.append({
-            "city_id": t["city_id"],
+            "city_id": cid,
             "name": t["name"],
             "state": t["state"],
             "lat": t["lat"],
             "lon": t["lon"],
             "dist_nyc_miles": round(dist, 1),
             "in_top_200": False,
-            "quality": q_est,
-            "scores": {
-                "economic_gravity": econ_est,
-                "connectivity": conn_est,
-                "family_raising": yk_est,
-                "civic_floor": civic_est,
-                "climate_risk": clim_est,
-                "streetscape": st_est,
-                "culinary_craft": cul_est,
-                "ambient_energy": eng_est,
-                "groundedness": grd_est,
-                "nature_integration": nat_est,
-                "beach_access": beach,
-            },
+            "quality": round(q_val, 1),
+            "scores": scores,
             "cost_inputs": {
                 "median_home_value": round(hv),
                 "property_tax_rate": t["prop_tax"],
@@ -512,6 +529,7 @@ def main() -> None:
                 "local_income_tax_addon": loc,
                 "home_value_source": "live_zillow_zhvi_sfr",
             },
+            "elo_matchups": elo_matchups.get(cid, []),
             "profile": {
                 "railLine": t["rail_line"],
                 "commuteLabel": t["commute_label"],

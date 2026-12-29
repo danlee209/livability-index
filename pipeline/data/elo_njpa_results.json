@@ -1,0 +1,3578 @@
+{
+  "generated_at_utc": "2026-12-29T02:25:34.162734+00:00",
+  "cohort": "nj_pa_corridor",
+  "provider": "simulate",
+  "model": "simulated-rubric",
+  "cities_count": 58,
+  "matchups_per_pillar": 175,
+  "position_swapped": true,
+  "stats": {
+    "api_calls": 0,
+    "cache_hits": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_cost_usd": 0.0
+  },
+  "diagnostics": {
+    "streetscape": {
+      "pairs_evaluated": 175,
+      "position_swap_consistency_pct": 100.0,
+      "top_3": [
+        [
+          "new-hope-pa",
+          86.9
+        ],
+        [
+          "doylestown-pa",
+          82.7
+        ],
+        [
+          "chatham-nj",
+          80.6
+        ]
+      ],
+      "bottom_3": [
+        [
+          "metuchen-nj",
+          12.7
+        ],
+        [
+          "wayne-pa",
+          17.9
+        ],
+        [
+          "morristown-nj",
+          19.3
+        ]
+      ]
+    },
+    "culinary_craft": {
+      "pairs_evaluated": 175,
+      "position_swap_consistency_pct": 100.0,
+      "top_3": [
+        [
+          "new-hope-pa",
+          89.0
+        ],
+        [
+          "lambertville-nj",
+          84.4
+        ],
+        [
+          "hoboken-nj",
+          81.1
+        ]
+      ],
+      "bottom_3": [
+        [
+          "haddonfield-nj",
+          15.1
+        ],
+        [
+          "maplewood-nj",
+          16.3
+        ],
+        [
+          "swarthmore-pa",
+          16.8
+        ]
+      ]
+    },
+    "ambient_energy": {
+      "pairs_evaluated": 175,
+      "position_swap_consistency_pct": 100.0,
+      "top_3": [
+        [
+          "philadelphia-pa",
+          87.7
+        ],
+        [
+          "kennett-square-pa",
+          81.5
+        ],
+        [
+          "montclair-nj",
+          81.5
+        ]
+      ],
+      "bottom_3": [
+        [
+          "maplewood-nj",
+          14.9
+        ],
+        [
+          "south-orange-nj",
+          15.3
+        ],
+        [
+          "swarthmore-pa",
+          15.6
+        ]
+      ]
+    },
+    "groundedness": {
+      "pairs_evaluated": 175,
+      "position_swap_consistency_pct": 100.0,
+      "top_3": [
+        [
+          "philadelphia-pa",
+          85.3
+        ],
+        [
+          "jenkintown-pa",
+          81.8
+        ],
+        [
+          "havertown-pa",
+          81.5
+        ]
+      ],
+      "bottom_3": [
+        [
+          "south-orange-nj",
+          13.4
+        ],
+        [
+          "rumson-nj",
+          13.5
+        ],
+        [
+          "westfield-nj",
+          14.3
+        ]
+      ]
+    },
+    "nature_integration": {
+      "pairs_evaluated": 175,
+      "position_swap_consistency_pct": 100.0,
+      "top_3": [
+        [
+          "asbury-park-nj",
+          90.8
+        ],
+        [
+          "spring-lake-nj",
+          85.1
+        ],
+        [
+          "tenafly-nj",
+          84.9
+        ]
+      ],
+      "bottom_3": [
+        [
+          "metuchen-nj",
+          16.5
+        ],
+        [
+          "narberth-pa",
+          17.9
+        ],
+        [
+          "madison-nj",
+          18.1
+        ]
+      ]
+    },
+    "family_raising": {
+      "pairs_evaluated": 175,
+      "position_swap_consistency_pct": 100.0,
+      "top_3": [
+        [
+          "princeton-nj",
+          88.7
+        ],
+        [
+          "fair-haven-nj",
+          81.8
+        ],
+        [
+          "glen-rock-nj",
+          81.6
+        ]
+      ],
+      "bottom_3": [
+        [
+          "asbury-park-nj",
+          14.5
+        ],
+        [
+          "collingswood-nj",
+          16.1
+        ],
+        [
+          "media-pa",
+          18.3
+        ]
+      ]
+    }
+  },
+  "ratings": {
+    "ambler-pa": {
+      "streetscape": 67.4,
+      "culinary_craft": 71.2,
+      "ambient_energy": 56.8,
+      "groundedness": 65.8,
+      "nature_integration": 42.9,
+      "family_raising": 71.7
+    },
+    "ardmore-pa": {
+      "streetscape": 20.2,
+      "culinary_craft": 35.9,
+      "ambient_energy": 32.9,
+      "groundedness": 49.2,
+      "nature_integration": 24.9,
+      "family_raising": 36.9
+    },
+    "asbury-park-nj": {
+      "streetscape": 59.0,
+      "culinary_craft": 74.8,
+      "ambient_energy": 60.6,
+      "groundedness": 69.6,
+      "nature_integration": 90.8,
+      "family_raising": 14.5
+    },
+    "bethlehem-pa": {
+      "streetscape": 70.9,
+      "culinary_craft": 76.3,
+      "ambient_energy": 70.0,
+      "groundedness": 66.7,
+      "nature_integration": 44.0,
+      "family_raising": 34.5
+    },
+    "boonton-nj": {
+      "streetscape": 49.8,
+      "culinary_craft": 49.1,
+      "ambient_energy": 44.6,
+      "groundedness": 73.5,
+      "nature_integration": 63.0,
+      "family_raising": 27.9
+    },
+    "bryn-mawr-pa": {
+      "streetscape": 35.1,
+      "culinary_craft": 17.3,
+      "ambient_energy": 33.2,
+      "groundedness": 38.7,
+      "nature_integration": 27.4,
+      "family_raising": 46.0
+    },
+    "chatham-nj": {
+      "streetscape": 80.6,
+      "culinary_craft": 52.5,
+      "ambient_energy": 50.0,
+      "groundedness": 46.9,
+      "nature_integration": 66.7,
+      "family_raising": 78.6
+    },
+    "collingswood-nj": {
+      "streetscape": 24.9,
+      "culinary_craft": 25.2,
+      "ambient_energy": 35.0,
+      "groundedness": 36.3,
+      "nature_integration": 18.9,
+      "family_raising": 16.1
+    },
+    "conshohocken-pa": {
+      "streetscape": 50.2,
+      "culinary_craft": 48.8,
+      "ambient_energy": 39.1,
+      "groundedness": 73.1,
+      "nature_integration": 41.7,
+      "family_raising": 28.1
+    },
+    "cranford-nj": {
+      "streetscape": 55.2,
+      "culinary_craft": 41.4,
+      "ambient_energy": 60.2,
+      "groundedness": 68.9,
+      "nature_integration": 71.4,
+      "family_raising": 70.4
+    },
+    "denville-nj": {
+      "streetscape": 22.4,
+      "culinary_craft": 48.6,
+      "ambient_energy": 33.4,
+      "groundedness": 78.3,
+      "nature_integration": 57.2,
+      "family_raising": 50.2
+    },
+    "doylestown-pa": {
+      "streetscape": 82.7,
+      "culinary_craft": 78.5,
+      "ambient_energy": 79.2,
+      "groundedness": 65.0,
+      "nature_integration": 50.2,
+      "family_raising": 78.6
+    },
+    "easton-pa": {
+      "streetscape": 58.7,
+      "culinary_craft": 64.1,
+      "ambient_energy": 57.9,
+      "groundedness": 75.5,
+      "nature_integration": 56.1,
+      "family_raising": 21.0
+    },
+    "englewood-nj": {
+      "streetscape": 44.6,
+      "culinary_craft": 36.8,
+      "ambient_energy": 40.8,
+      "groundedness": 74.4,
+      "nature_integration": 81.8,
+      "family_raising": 25.1
+    },
+    "fair-haven-nj": {
+      "streetscape": 45.5,
+      "culinary_craft": 58.5,
+      "ambient_energy": 64.3,
+      "groundedness": 48.4,
+      "nature_integration": 75.7,
+      "family_raising": 81.8
+    },
+    "glen-ridge-nj": {
+      "streetscape": 67.8,
+      "culinary_craft": 65.8,
+      "ambient_energy": 77.7,
+      "groundedness": 38.1,
+      "nature_integration": 72.0,
+      "family_raising": 81.1
+    },
+    "glen-rock-nj": {
+      "streetscape": 59.9,
+      "culinary_craft": 66.1,
+      "ambient_energy": 42.1,
+      "groundedness": 39.6,
+      "nature_integration": 59.7,
+      "family_raising": 81.6
+    },
+    "haddonfield-nj": {
+      "streetscape": 30.9,
+      "culinary_craft": 15.1,
+      "ambient_energy": 23.4,
+      "groundedness": 25.5,
+      "nature_integration": 27.3,
+      "family_raising": 48.1
+    },
+    "haverford-pa": {
+      "streetscape": 77.3,
+      "culinary_craft": 79.8,
+      "ambient_energy": 69.1,
+      "groundedness": 38.7,
+      "nature_integration": 38.8,
+      "family_raising": 79.1
+    },
+    "havertown-pa": {
+      "streetscape": 37.3,
+      "culinary_craft": 37.1,
+      "ambient_energy": 29.4,
+      "groundedness": 81.5,
+      "nature_integration": 54.0,
+      "family_raising": 62.5
+    },
+    "highland-park-nj": {
+      "streetscape": 41.4,
+      "culinary_craft": 62.4,
+      "ambient_energy": 44.0,
+      "groundedness": 73.5,
+      "nature_integration": 72.2,
+      "family_raising": 29.9
+    },
+    "hoboken-nj": {
+      "streetscape": 64.6,
+      "culinary_craft": 81.1,
+      "ambient_energy": 77.4,
+      "groundedness": 30.8,
+      "nature_integration": 39.5,
+      "family_raising": 80.3
+    },
+    "hopewell-nj": {
+      "streetscape": 80.2,
+      "culinary_craft": 67.5,
+      "ambient_energy": 61.3,
+      "groundedness": 73.4,
+      "nature_integration": 62.5,
+      "family_raising": 63.6
+    },
+    "jenkintown-pa": {
+      "streetscape": 55.1,
+      "culinary_craft": 55.7,
+      "ambient_energy": 62.0,
+      "groundedness": 81.8,
+      "nature_integration": 70.2,
+      "family_raising": 34.7
+    },
+    "jersey-city-nj": {
+      "streetscape": 20.8,
+      "culinary_craft": 48.2,
+      "ambient_energy": 71.4,
+      "groundedness": 44.6,
+      "nature_integration": 35.5,
+      "family_raising": 49.1
+    },
+    "kennett-square-pa": {
+      "streetscape": 78.7,
+      "culinary_craft": 55.9,
+      "ambient_energy": 81.5,
+      "groundedness": 67.6,
+      "nature_integration": 44.4,
+      "family_raising": 62.3
+    },
+    "lambertville-nj": {
+      "streetscape": 79.8,
+      "culinary_craft": 84.4,
+      "ambient_energy": 77.3,
+      "groundedness": 80.1,
+      "nature_integration": 46.0,
+      "family_raising": 38.4
+    },
+    "madison-nj": {
+      "streetscape": 24.3,
+      "culinary_craft": 24.6,
+      "ambient_energy": 44.2,
+      "groundedness": 21.5,
+      "nature_integration": 18.1,
+      "family_raising": 72.2
+    },
+    "malvern-pa": {
+      "streetscape": 60.1,
+      "culinary_craft": 63.0,
+      "ambient_energy": 29.2,
+      "groundedness": 49.7,
+      "nature_integration": 46.7,
+      "family_raising": 53.2
+    },
+    "maplewood-nj": {
+      "streetscape": 44.3,
+      "culinary_craft": 16.3,
+      "ambient_energy": 14.9,
+      "groundedness": 48.2,
+      "nature_integration": 36.4,
+      "family_raising": 21.7
+    },
+    "media-pa": {
+      "streetscape": 24.4,
+      "culinary_craft": 39.8,
+      "ambient_energy": 58.5,
+      "groundedness": 24.6,
+      "nature_integration": 21.8,
+      "family_raising": 18.3
+    },
+    "metuchen-nj": {
+      "streetscape": 12.7,
+      "culinary_craft": 20.3,
+      "ambient_energy": 15.9,
+      "groundedness": 26.6,
+      "nature_integration": 16.5,
+      "family_raising": 30.0
+    },
+    "middletown-nj": {
+      "streetscape": 52.3,
+      "culinary_craft": 38.3,
+      "ambient_energy": 22.5,
+      "groundedness": 48.6,
+      "nature_integration": 76.9,
+      "family_raising": 51.9
+    },
+    "millburn-nj": {
+      "streetscape": 32.0,
+      "culinary_craft": 23.3,
+      "ambient_energy": 28.8,
+      "groundedness": 20.1,
+      "nature_integration": 44.8,
+      "family_raising": 80.2
+    },
+    "montclair-nj": {
+      "streetscape": 80.3,
+      "culinary_craft": 73.8,
+      "ambient_energy": 81.5,
+      "groundedness": 67.1,
+      "nature_integration": 55.3,
+      "family_raising": 78.2
+    },
+    "morristown-nj": {
+      "streetscape": 19.3,
+      "culinary_craft": 53.0,
+      "ambient_energy": 32.7,
+      "groundedness": 32.5,
+      "nature_integration": 24.1,
+      "family_raising": 47.5
+    },
+    "narberth-pa": {
+      "streetscape": 36.1,
+      "culinary_craft": 28.6,
+      "ambient_energy": 34.8,
+      "groundedness": 37.2,
+      "nature_integration": 17.9,
+      "family_raising": 39.3
+    },
+    "new-hope-pa": {
+      "streetscape": 86.9,
+      "culinary_craft": 89.0,
+      "ambient_energy": 77.4,
+      "groundedness": 43.8,
+      "nature_integration": 72.7,
+      "family_raising": 40.3
+    },
+    "newtown-pa": {
+      "streetscape": 55.3,
+      "culinary_craft": 55.4,
+      "ambient_energy": 61.7,
+      "groundedness": 65.4,
+      "nature_integration": 59.8,
+      "family_raising": 53.5
+    },
+    "pennington-nj": {
+      "streetscape": 72.3,
+      "culinary_craft": 73.5,
+      "ambient_energy": 59.0,
+      "groundedness": 51.6,
+      "nature_integration": 61.7,
+      "family_raising": 60.4
+    },
+    "philadelphia-pa": {
+      "streetscape": 44.0,
+      "culinary_craft": 78.0,
+      "ambient_energy": 87.7,
+      "groundedness": 85.3,
+      "nature_integration": 34.6,
+      "family_raising": 21.3
+    },
+    "phoenixville-pa": {
+      "streetscape": 61.0,
+      "culinary_craft": 56.0,
+      "ambient_energy": 44.1,
+      "groundedness": 68.1,
+      "nature_integration": 44.6,
+      "family_raising": 37.7
+    },
+    "princeton-nj": {
+      "streetscape": 65.8,
+      "culinary_craft": 35.5,
+      "ambient_energy": 77.9,
+      "groundedness": 51.9,
+      "nature_integration": 59.3,
+      "family_raising": 88.7
+    },
+    "red-bank-nj": {
+      "streetscape": 69.1,
+      "culinary_craft": 70.9,
+      "ambient_energy": 76.6,
+      "groundedness": 65.9,
+      "nature_integration": 78.1,
+      "family_raising": 48.5
+    },
+    "ridgewood-nj": {
+      "streetscape": 30.7,
+      "culinary_craft": 27.5,
+      "ambient_energy": 43.5,
+      "groundedness": 21.1,
+      "nature_integration": 31.7,
+      "family_raising": 46.1
+    },
+    "rumson-nj": {
+      "streetscape": 55.0,
+      "culinary_craft": 64.9,
+      "ambient_energy": 60.1,
+      "groundedness": 13.5,
+      "nature_integration": 78.2,
+      "family_raising": 68.6
+    },
+    "rutherford-nj": {
+      "streetscape": 70.2,
+      "culinary_craft": 43.3,
+      "ambient_energy": 63.7,
+      "groundedness": 58.2,
+      "nature_integration": 77.8,
+      "family_raising": 64.3
+    },
+    "somerville-nj": {
+      "streetscape": 52.2,
+      "culinary_craft": 42.0,
+      "ambient_energy": 54.3,
+      "groundedness": 74.1,
+      "nature_integration": 57.2,
+      "family_raising": 29.4
+    },
+    "south-orange-nj": {
+      "streetscape": 35.9,
+      "culinary_craft": 26.6,
+      "ambient_energy": 15.3,
+      "groundedness": 13.4,
+      "nature_integration": 38.3,
+      "family_raising": 27.6
+    },
+    "spring-lake-nj": {
+      "streetscape": 78.9,
+      "culinary_craft": 78.9,
+      "ambient_energy": 78.2,
+      "groundedness": 40.1,
+      "nature_integration": 85.1,
+      "family_raising": 62.0
+    },
+    "summit-nj": {
+      "streetscape": 35.5,
+      "culinary_craft": 24.0,
+      "ambient_energy": 22.9,
+      "groundedness": 30.6,
+      "nature_integration": 29.2,
+      "family_raising": 47.1
+    },
+    "swarthmore-pa": {
+      "streetscape": 26.7,
+      "culinary_craft": 16.8,
+      "ambient_energy": 15.6,
+      "groundedness": 25.7,
+      "nature_integration": 38.5,
+      "family_raising": 39.5
+    },
+    "tenafly-nj": {
+      "streetscape": 30.8,
+      "culinary_craft": 43.8,
+      "ambient_energy": 46.7,
+      "groundedness": 65.5,
+      "nature_integration": 84.9,
+      "family_raising": 68.5
+    },
+    "villanova-pa": {
+      "streetscape": 54.8,
+      "culinary_craft": 55.9,
+      "ambient_energy": 51.0,
+      "groundedness": 28.2,
+      "nature_integration": 43.0,
+      "family_raising": 67.2
+    },
+    "wayne-pa": {
+      "streetscape": 17.9,
+      "culinary_craft": 28.3,
+      "ambient_energy": 26.4,
+      "groundedness": 24.0,
+      "nature_integration": 20.6,
+      "family_raising": 22.2
+    },
+    "west-chester-pa": {
+      "streetscape": 78.7,
+      "culinary_craft": 73.5,
+      "ambient_energy": 73.4,
+      "groundedness": 69.1,
+      "nature_integration": 43.4,
+      "family_raising": 51.7
+    },
+    "westfield-nj": {
+      "streetscape": 21.3,
+      "culinary_craft": 32.3,
+      "ambient_energy": 23.8,
+      "groundedness": 14.3,
+      "nature_integration": 19.7,
+      "family_raising": 35.8
+    },
+    "yardley-pa": {
+      "streetscape": 41.0,
+      "culinary_craft": 34.9,
+      "ambient_energy": 35.9,
+      "groundedness": 53.6,
+      "nature_integration": 68.2,
+      "family_raising": 58.7
+    }
+  },
+  "city_matchups": {
+    "ambler-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "easton-pa",
+        "opponent_name": "Easton, PA",
+        "outcome": "WIN",
+        "reason": "Ambler, PA offers a more cohesive, walkable main-street fabric (block density 155) than Easton, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "haverford-pa",
+        "opponent_name": "Haverford, PA",
+        "outcome": "LOSS",
+        "reason": "Haverford, PA leads on independent dining & coffee craft (91% indie) over Ambler, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA generates stronger weekend foot traffic (114 core POIs) than Ambler, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "havertown-pa",
+        "opponent_name": "Havertown, PA",
+        "outcome": "LOSS",
+        "reason": "Havertown, PA shows broader socioeconomic mix (2.72x price spread) vs. Ambler, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "narberth-pa",
+        "opponent_name": "Narberth, PA",
+        "outcome": "WIN",
+        "reason": "Ambler, PA integrates parks, trails, or waterfront access (ParkScore 46) more directly than Narberth, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Ambler, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "ardmore-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "havertown-pa",
+        "opponent_name": "Havertown, PA",
+        "outcome": "LOSS",
+        "reason": "Havertown, PA offers a more cohesive, walkable main-street fabric (block density 124) than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA leads on independent dining & coffee craft (88% indie) over Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "kennett-square-pa",
+        "opponent_name": "Kennett Square, PA",
+        "outcome": "LOSS",
+        "reason": "Kennett Square, PA generates stronger weekend foot traffic (117 core POIs) than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "conshohocken-pa",
+        "opponent_name": "Conshohocken, PA",
+        "outcome": "LOSS",
+        "reason": "Conshohocken, PA shows broader socioeconomic mix (2.75x price spread) vs. Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "jenkintown-pa",
+        "opponent_name": "Jenkintown, PA",
+        "outcome": "LOSS",
+        "reason": "Jenkintown, PA integrates parks, trails, or waterfront access (ParkScore 49) more directly than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "asbury-park-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "fair-haven-nj",
+        "opponent_name": "Fair Haven, NJ",
+        "outcome": "WIN",
+        "reason": "Asbury Park, NJ offers a more cohesive, walkable main-street fabric (block density 147) than Fair Haven, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Asbury Park, NJ leads on independent dining & coffee craft (88% indie) over Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "WIN",
+        "reason": "Asbury Park, NJ generates stronger weekend foot traffic (107 core POIs) than Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "haddonfield-nj",
+        "opponent_name": "Haddonfield, NJ",
+        "outcome": "WIN",
+        "reason": "Asbury Park, NJ shows broader socioeconomic mix (2.55x price spread) vs. Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "WIN",
+        "reason": "Asbury Park, NJ integrates parks, trails, or waterfront access (ParkScore 91) more directly than Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Asbury Park, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "bethlehem-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "doylestown-pa",
+        "opponent_name": "Doylestown, PA",
+        "outcome": "LOSS",
+        "reason": "Doylestown, PA offers a more cohesive, walkable main-street fabric (block density 178) than Bethlehem, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Bethlehem, PA leads on independent dining & coffee craft (88% indie) over Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "WIN",
+        "reason": "Bethlehem, PA generates stronger weekend foot traffic (114 core POIs) than Ambler, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "new-hope-pa",
+        "opponent_name": "New Hope, PA",
+        "outcome": "WIN",
+        "reason": "Bethlehem, PA shows broader socioeconomic mix (2.84x price spread) vs. New Hope, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "Bethlehem, PA integrates parks, trails, or waterfront access (ParkScore 45) more directly than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "easton-pa",
+        "opponent_name": "Easton, PA",
+        "outcome": "WIN",
+        "reason": "Bethlehem, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Easton, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "boonton-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Boonton, NJ offers a more cohesive, walkable main-street fabric (block density 123) than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ leads on independent dining & coffee craft (88% indie) over Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "WIN",
+        "reason": "Boonton, NJ generates stronger weekend foot traffic (91 core POIs) than Denville, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Boonton, NJ shows broader socioeconomic mix (2.62x price spread) vs. Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ integrates parks, trails, or waterfront access (ParkScore 68) more directly than Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "WIN",
+        "reason": "Boonton, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Asbury Park, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "bryn-mawr-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "jenkintown-pa",
+        "opponent_name": "Jenkintown, PA",
+        "outcome": "LOSS",
+        "reason": "Jenkintown, PA offers a more cohesive, walkable main-street fabric (block density 135) than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "doylestown-pa",
+        "opponent_name": "Doylestown, PA",
+        "outcome": "LOSS",
+        "reason": "Doylestown, PA leads on independent dining & coffee craft (91% indie) over Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "easton-pa",
+        "opponent_name": "Easton, PA",
+        "outcome": "LOSS",
+        "reason": "Easton, PA generates stronger weekend foot traffic (101 core POIs) than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "conshohocken-pa",
+        "opponent_name": "Conshohocken, PA",
+        "outcome": "LOSS",
+        "reason": "Conshohocken, PA shows broader socioeconomic mix (2.75x price spread) vs. Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA integrates parks, trails, or waterfront access (ParkScore 45) more directly than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "chatham-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "glen-rock-nj",
+        "opponent_name": "Glen Rock, NJ",
+        "outcome": "WIN",
+        "reason": "Chatham, NJ offers a more cohesive, walkable main-street fabric (block density 150) than Glen Rock, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ leads on independent dining & coffee craft (88% indie) over Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ generates stronger weekend foot traffic (107 core POIs) than Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "haddonfield-nj",
+        "opponent_name": "Haddonfield, NJ",
+        "outcome": "WIN",
+        "reason": "Chatham, NJ shows broader socioeconomic mix (2.1x price spread) vs. Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ integrates parks, trails, or waterfront access (ParkScore 91) more directly than Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Chatham, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "collingswood-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ offers a more cohesive, walkable main-street fabric (block density 123) than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "LOSS",
+        "reason": "Cranford, NJ leads on independent dining & coffee craft (78% indie) over Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "LOSS",
+        "reason": "Cranford, NJ generates stronger weekend foot traffic (101 core POIs) than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ shows broader socioeconomic mix (2.62x price spread) vs. Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "LOSS",
+        "reason": "Englewood, NJ integrates parks, trails, or waterfront access (ParkScore 82) more directly than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "conshohocken-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "havertown-pa",
+        "opponent_name": "Havertown, PA",
+        "outcome": "WIN",
+        "reason": "Conshohocken, PA offers a more cohesive, walkable main-street fabric (block density 127) than Havertown, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA leads on independent dining & coffee craft (88% indie) over Conshohocken, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA generates stronger weekend foot traffic (111 core POIs) than Conshohocken, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Conshohocken, PA shows broader socioeconomic mix (2.75x price spread) vs. Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "havertown-pa",
+        "opponent_name": "Havertown, PA",
+        "outcome": "LOSS",
+        "reason": "Havertown, PA integrates parks, trails, or waterfront access (ParkScore 49) more directly than Conshohocken, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "LOSS",
+        "reason": "Bryn Mawr, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Conshohocken, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "cranford-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "WIN",
+        "reason": "Cranford, NJ offers a more cohesive, walkable main-street fabric (block density 135) than Englewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Cranford, NJ leads on independent dining & coffee craft (78% indie) over Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Cranford, NJ generates stronger weekend foot traffic (101 core POIs) than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "glen-rock-nj",
+        "opponent_name": "Glen Rock, NJ",
+        "outcome": "WIN",
+        "reason": "Cranford, NJ shows broader socioeconomic mix (2.55x price spread) vs. Glen Rock, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "WIN",
+        "reason": "Cranford, NJ integrates parks, trails, or waterfront access (ParkScore 75) more directly than Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Cranford, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "denville-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "fair-haven-nj",
+        "opponent_name": "Fair Haven, NJ",
+        "outcome": "LOSS",
+        "reason": "Fair Haven, NJ offers a more cohesive, walkable main-street fabric (block density 133) than Denville, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Denville, NJ leads on independent dining & coffee craft (75% indie) over Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ generates stronger weekend foot traffic (91 core POIs) than Denville, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Denville, NJ shows broader socioeconomic mix (2.62x price spread) vs. Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "haddonfield-nj",
+        "opponent_name": "Haddonfield, NJ",
+        "outcome": "WIN",
+        "reason": "Denville, NJ integrates parks, trails, or waterfront access (ParkScore 58) more directly than Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "glen-ridge-nj",
+        "opponent_name": "Glen Ridge, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Ridge, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Denville, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "doylestown-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "WIN",
+        "reason": "Doylestown, PA offers a more cohesive, walkable main-street fabric (block density 178) than Bethlehem, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "Doylestown, PA leads on independent dining & coffee craft (91% indie) over Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "WIN",
+        "reason": "Doylestown, PA generates stronger weekend foot traffic (128 core POIs) than Ambler, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Doylestown, PA shows broader socioeconomic mix (2.56x price spread) vs. Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "haverford-pa",
+        "opponent_name": "Haverford, PA",
+        "outcome": "WIN",
+        "reason": "Doylestown, PA integrates parks, trails, or waterfront access (ParkScore 47) more directly than Haverford, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "havertown-pa",
+        "opponent_name": "Havertown, PA",
+        "outcome": "WIN",
+        "reason": "Doylestown, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Havertown, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "easton-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA offers a more cohesive, walkable main-street fabric (block density 155) than Easton, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Easton, PA leads on independent dining & coffee craft (84% indie) over Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "Easton, PA generates stronger weekend foot traffic (101 core POIs) than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Easton, PA shows broader socioeconomic mix (2.83x price spread) vs. Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "Easton, PA integrates parks, trails, or waterfront access (ParkScore 48) more directly than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Easton, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "englewood-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Englewood, NJ offers a more cohesive, walkable main-street fabric (block density 124) than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ leads on independent dining & coffee craft (77% indie) over Englewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "glen-ridge-nj",
+        "opponent_name": "Glen Ridge, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Ridge, NJ generates stronger weekend foot traffic (119 core POIs) than Englewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "tenafly-nj",
+        "opponent_name": "Tenafly, NJ",
+        "outcome": "WIN",
+        "reason": "Englewood, NJ shows broader socioeconomic mix (2.61x price spread) vs. Tenafly, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ integrates parks, trails, or waterfront access (ParkScore 91) more directly than Englewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "WIN",
+        "reason": "Englewood, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Asbury Park, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "fair-haven-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ offers a more cohesive, walkable main-street fabric (block density 147) than Fair Haven, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "WIN",
+        "reason": "Fair Haven, NJ leads on independent dining & coffee craft (82% indie) over Englewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "WIN",
+        "reason": "Fair Haven, NJ generates stronger weekend foot traffic (103 core POIs) than Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "hoboken-nj",
+        "opponent_name": "Hoboken, NJ",
+        "outcome": "WIN",
+        "reason": "Fair Haven, NJ shows broader socioeconomic mix (1.9x price spread) vs. Hoboken, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "hoboken-nj",
+        "opponent_name": "Hoboken, NJ",
+        "outcome": "WIN",
+        "reason": "Fair Haven, NJ integrates parks, trails, or waterfront access (ParkScore 77) more directly than Hoboken, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "haddonfield-nj",
+        "opponent_name": "Haddonfield, NJ",
+        "outcome": "WIN",
+        "reason": "Fair Haven, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "glen-ridge-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Glen Ridge, NJ offers a more cohesive, walkable main-street fabric (block density 164) than Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "WIN",
+        "reason": "Glen Ridge, NJ leads on independent dining & coffee craft (86% indie) over Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "WIN",
+        "reason": "Glen Ridge, NJ generates stronger weekend foot traffic (119 core POIs) than Asbury Park, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "LOSS",
+        "reason": "Denville, NJ shows broader socioeconomic mix (2.62x price spread) vs. Glen Ridge, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "madison-nj",
+        "opponent_name": "Madison, NJ",
+        "outcome": "WIN",
+        "reason": "Glen Ridge, NJ integrates parks, trails, or waterfront access (ParkScore 73) more directly than Madison, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "WIN",
+        "reason": "Glen Ridge, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Denville, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "glen-rock-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ offers a more cohesive, walkable main-street fabric (block density 150) than Glen Rock, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Glen Rock, NJ leads on independent dining & coffee craft (80% indie) over Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ generates stronger weekend foot traffic (107 core POIs) than Glen Rock, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "LOSS",
+        "reason": "Cranford, NJ shows broader socioeconomic mix (2.55x price spread) vs. Glen Rock, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ integrates parks, trails, or waterfront access (ParkScore 91) more directly than Glen Rock, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "highland-park-nj",
+        "opponent_name": "Highland Park, NJ",
+        "outcome": "WIN",
+        "reason": "Glen Rock, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Highland Park, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "haddonfield-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "hoboken-nj",
+        "opponent_name": "Hoboken, NJ",
+        "outcome": "LOSS",
+        "reason": "Hoboken, NJ offers a more cohesive, walkable main-street fabric (block density 213) than Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "LOSS",
+        "reason": "Collingswood, NJ leads on independent dining & coffee craft (80% indie) over Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "LOSS",
+        "reason": "Denville, NJ generates stronger weekend foot traffic (76 core POIs) than Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ shows broader socioeconomic mix (2.55x price spread) vs. Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ integrates parks, trails, or waterfront access (ParkScore 91) more directly than Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Haddonfield, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "haverford-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "malvern-pa",
+        "opponent_name": "Malvern, PA",
+        "outcome": "WIN",
+        "reason": "Haverford, PA offers a more cohesive, walkable main-street fabric (block density 171) than Malvern, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "WIN",
+        "reason": "Haverford, PA leads on independent dining & coffee craft (91% indie) over Ambler, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "malvern-pa",
+        "opponent_name": "Malvern, PA",
+        "outcome": "WIN",
+        "reason": "Haverford, PA generates stronger weekend foot traffic (117 core POIs) than Malvern, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "LOSS",
+        "reason": "Ardmore, PA shows broader socioeconomic mix (2.45x price spread) vs. Haverford, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "doylestown-pa",
+        "opponent_name": "Doylestown, PA",
+        "outcome": "LOSS",
+        "reason": "Doylestown, PA integrates parks, trails, or waterfront access (ParkScore 47) more directly than Haverford, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "jenkintown-pa",
+        "opponent_name": "Jenkintown, PA",
+        "outcome": "WIN",
+        "reason": "Haverford, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Jenkintown, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "havertown-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Havertown, PA offers a more cohesive, walkable main-street fabric (block density 124) than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA leads on independent dining & coffee craft (88% indie) over Havertown, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA generates stronger weekend foot traffic (114 core POIs) than Havertown, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "WIN",
+        "reason": "Havertown, PA shows broader socioeconomic mix (2.72x price spread) vs. Ambler, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "conshohocken-pa",
+        "opponent_name": "Conshohocken, PA",
+        "outcome": "WIN",
+        "reason": "Havertown, PA integrates parks, trails, or waterfront access (ParkScore 49) more directly than Conshohocken, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "doylestown-pa",
+        "opponent_name": "Doylestown, PA",
+        "outcome": "LOSS",
+        "reason": "Doylestown, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Havertown, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "highland-park-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ offers a more cohesive, walkable main-street fabric (block density 147) than Highland Park, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ leads on independent dining & coffee craft (88% indie) over Highland Park, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "hoboken-nj",
+        "opponent_name": "Hoboken, NJ",
+        "outcome": "LOSS",
+        "reason": "Hoboken, NJ generates stronger weekend foot traffic (232 core POIs) than Highland Park, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "WIN",
+        "reason": "Highland Park, NJ shows broader socioeconomic mix (2.68x price spread) vs. Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "LOSS",
+        "reason": "Englewood, NJ integrates parks, trails, or waterfront access (ParkScore 82) more directly than Highland Park, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "glen-rock-nj",
+        "opponent_name": "Glen Rock, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Rock, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Highland Park, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "hoboken-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "WIN",
+        "reason": "Hoboken, NJ offers a more cohesive, walkable main-street fabric (block density 213) than Cranford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "WIN",
+        "reason": "Hoboken, NJ leads on independent dining & coffee craft (82% indie) over Cranford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "WIN",
+        "reason": "Hoboken, NJ generates stronger weekend foot traffic (232 core POIs) than Asbury Park, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "fair-haven-nj",
+        "opponent_name": "Fair Haven, NJ",
+        "outcome": "LOSS",
+        "reason": "Fair Haven, NJ shows broader socioeconomic mix (1.9x price spread) vs. Hoboken, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Hoboken, NJ integrates parks, trails, or waterfront access (ParkScore 78) more directly than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "WIN",
+        "reason": "Hoboken, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Englewood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "hopewell-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Hopewell, NJ offers a more cohesive, walkable main-street fabric (block density 165) than Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Hopewell, NJ leads on independent dining & coffee craft (86% indie) over Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Hopewell, NJ generates stronger weekend foot traffic (116 core POIs) than Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "WIN",
+        "reason": "Hopewell, NJ shows broader socioeconomic mix (2.63x price spread) vs. Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "highland-park-nj",
+        "opponent_name": "Highland Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Highland Park, NJ integrates parks, trails, or waterfront access (ParkScore 73) more directly than Hopewell, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "WIN",
+        "reason": "Hopewell, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Asbury Park, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "jenkintown-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "Jenkintown, PA offers a more cohesive, walkable main-street fabric (block density 135) than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA leads on independent dining & coffee craft (87% indie) over Jenkintown, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "Jenkintown, PA generates stronger weekend foot traffic (102 core POIs) than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "doylestown-pa",
+        "opponent_name": "Doylestown, PA",
+        "outcome": "WIN",
+        "reason": "Jenkintown, PA shows broader socioeconomic mix (2.71x price spread) vs. Doylestown, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Jenkintown, PA integrates parks, trails, or waterfront access (ParkScore 49) more directly than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "haverford-pa",
+        "opponent_name": "Haverford, PA",
+        "outcome": "LOSS",
+        "reason": "Haverford, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Jenkintown, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "jersey-city-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "glen-ridge-nj",
+        "opponent_name": "Glen Ridge, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Ridge, NJ offers a more cohesive, walkable main-street fabric (block density 164) than Jersey City, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Jersey City, NJ leads on independent dining & coffee craft (82% indie) over Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "glen-rock-nj",
+        "opponent_name": "Glen Rock, NJ",
+        "outcome": "WIN",
+        "reason": "Jersey City, NJ generates stronger weekend foot traffic (212 core POIs) than Glen Rock, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ shows broader socioeconomic mix (2.62x price spread) vs. Jersey City, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "haddonfield-nj",
+        "opponent_name": "Haddonfield, NJ",
+        "outcome": "WIN",
+        "reason": "Jersey City, NJ integrates parks, trails, or waterfront access (ParkScore 74) more directly than Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Jersey City, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "kennett-square-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "WIN",
+        "reason": "Kennett Square, PA offers a more cohesive, walkable main-street fabric (block density 158) than Ambler, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "haverford-pa",
+        "opponent_name": "Haverford, PA",
+        "outcome": "LOSS",
+        "reason": "Haverford, PA leads on independent dining & coffee craft (91% indie) over Kennett Square, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Kennett Square, PA generates stronger weekend foot traffic (117 core POIs) than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "jenkintown-pa",
+        "opponent_name": "Jenkintown, PA",
+        "outcome": "LOSS",
+        "reason": "Jenkintown, PA shows broader socioeconomic mix (2.71x price spread) vs. Kennett Square, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "media-pa",
+        "opponent_name": "Media, PA",
+        "outcome": "WIN",
+        "reason": "Kennett Square, PA integrates parks, trails, or waterfront access (ParkScore 46) more directly than Media, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Kennett Square, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "lambertville-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "WIN",
+        "reason": "Lambertville, NJ offers a more cohesive, walkable main-street fabric (block density 174) than Cranford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "WIN",
+        "reason": "Lambertville, NJ leads on independent dining & coffee craft (93% indie) over Cranford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "WIN",
+        "reason": "Lambertville, NJ generates stronger weekend foot traffic (123 core POIs) than Cranford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "fair-haven-nj",
+        "opponent_name": "Fair Haven, NJ",
+        "outcome": "WIN",
+        "reason": "Lambertville, NJ shows broader socioeconomic mix (2.65x price spread) vs. Fair Haven, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ integrates parks, trails, or waterfront access (ParkScore 68) more directly than Lambertville, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Lambertville, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "madison-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ offers a more cohesive, walkable main-street fabric (block density 150) than Madison, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ leads on independent dining & coffee craft (77% indie) over Madison, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "fair-haven-nj",
+        "opponent_name": "Fair Haven, NJ",
+        "outcome": "LOSS",
+        "reason": "Fair Haven, NJ generates stronger weekend foot traffic (103 core POIs) than Madison, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ shows broader socioeconomic mix (2.55x price spread) vs. Madison, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "LOSS",
+        "reason": "Cranford, NJ integrates parks, trails, or waterfront access (ParkScore 75) more directly than Madison, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "WIN",
+        "reason": "Madison, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Asbury Park, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "malvern-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA offers a more cohesive, walkable main-street fabric (block density 161) than Malvern, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA leads on independent dining & coffee craft (88% indie) over Malvern, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "doylestown-pa",
+        "opponent_name": "Doylestown, PA",
+        "outcome": "LOSS",
+        "reason": "Doylestown, PA generates stronger weekend foot traffic (128 core POIs) than Malvern, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA shows broader socioeconomic mix (2.59x price spread) vs. Malvern, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Malvern, PA integrates parks, trails, or waterfront access (ParkScore 46) more directly than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "haverford-pa",
+        "opponent_name": "Haverford, PA",
+        "outcome": "LOSS",
+        "reason": "Haverford, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Malvern, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "maplewood-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ offers a more cohesive, walkable main-street fabric (block density 123) than Maplewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ leads on independent dining & coffee craft (79% indie) over Maplewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ generates stronger weekend foot traffic (91 core POIs) than Maplewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "highland-park-nj",
+        "opponent_name": "Highland Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Highland Park, NJ shows broader socioeconomic mix (2.68x price spread) vs. Maplewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ integrates parks, trails, or waterfront access (ParkScore 68) more directly than Maplewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "middletown-nj",
+        "opponent_name": "Middletown, NJ",
+        "outcome": "LOSS",
+        "reason": "Middletown, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Maplewood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "media-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "conshohocken-pa",
+        "opponent_name": "Conshohocken, PA",
+        "outcome": "LOSS",
+        "reason": "Conshohocken, PA offers a more cohesive, walkable main-street fabric (block density 127) than Media, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "conshohocken-pa",
+        "opponent_name": "Conshohocken, PA",
+        "outcome": "LOSS",
+        "reason": "Conshohocken, PA leads on independent dining & coffee craft (77% indie) over Media, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "kennett-square-pa",
+        "opponent_name": "Kennett Square, PA",
+        "outcome": "LOSS",
+        "reason": "Kennett Square, PA generates stronger weekend foot traffic (117 core POIs) than Media, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA shows broader socioeconomic mix (2.59x price spread) vs. Media, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "kennett-square-pa",
+        "opponent_name": "Kennett Square, PA",
+        "outcome": "LOSS",
+        "reason": "Kennett Square, PA integrates parks, trails, or waterfront access (ParkScore 46) more directly than Media, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "LOSS",
+        "reason": "Ardmore, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Media, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "metuchen-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ offers a more cohesive, walkable main-street fabric (block density 147) than Metuchen, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "LOSS",
+        "reason": "Denville, NJ leads on independent dining & coffee craft (75% indie) over Metuchen, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "LOSS",
+        "reason": "Collingswood, NJ generates stronger weekend foot traffic (164 core POIs) than Metuchen, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "hopewell-nj",
+        "opponent_name": "Hopewell, NJ",
+        "outcome": "LOSS",
+        "reason": "Hopewell, NJ shows broader socioeconomic mix (2.63x price spread) vs. Metuchen, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ integrates parks, trails, or waterfront access (ParkScore 63) more directly than Metuchen, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "WIN",
+        "reason": "Metuchen, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Asbury Park, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "middletown-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "haddonfield-nj",
+        "opponent_name": "Haddonfield, NJ",
+        "outcome": "WIN",
+        "reason": "Middletown, NJ offers a more cohesive, walkable main-street fabric (block density 117) than Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "highland-park-nj",
+        "opponent_name": "Highland Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Highland Park, NJ leads on independent dining & coffee craft (80% indie) over Middletown, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "LOSS",
+        "reason": "Englewood, NJ generates stronger weekend foot traffic (84 core POIs) than Middletown, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "glen-ridge-nj",
+        "opponent_name": "Glen Ridge, NJ",
+        "outcome": "WIN",
+        "reason": "Middletown, NJ shows broader socioeconomic mix (2.53x price spread) vs. Glen Ridge, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "glen-rock-nj",
+        "opponent_name": "Glen Rock, NJ",
+        "outcome": "WIN",
+        "reason": "Middletown, NJ integrates parks, trails, or waterfront access (ParkScore 78) more directly than Glen Rock, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "glen-ridge-nj",
+        "opponent_name": "Glen Ridge, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Ridge, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Middletown, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "millburn-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "glen-rock-nj",
+        "opponent_name": "Glen Rock, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Rock, NJ offers a more cohesive, walkable main-street fabric (block density 134) than Millburn, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "glen-ridge-nj",
+        "opponent_name": "Glen Ridge, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Ridge, NJ leads on independent dining & coffee craft (86% indie) over Millburn, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ generates stronger weekend foot traffic (100 core POIs) than Millburn, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "LOSS",
+        "reason": "Collingswood, NJ shows broader socioeconomic mix (1.705x price spread) vs. Millburn, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "fair-haven-nj",
+        "opponent_name": "Fair Haven, NJ",
+        "outcome": "LOSS",
+        "reason": "Fair Haven, NJ integrates parks, trails, or waterfront access (ParkScore 77) more directly than Millburn, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "WIN",
+        "reason": "Millburn, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Cranford, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "montclair-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "middletown-nj",
+        "opponent_name": "Middletown, NJ",
+        "outcome": "WIN",
+        "reason": "Montclair, NJ offers a more cohesive, walkable main-street fabric (block density 340) than Middletown, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "hoboken-nj",
+        "opponent_name": "Hoboken, NJ",
+        "outcome": "LOSS",
+        "reason": "Hoboken, NJ leads on independent dining & coffee craft (82% indie) over Montclair, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Montclair, NJ generates stronger weekend foot traffic (125 core POIs) than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Montclair, NJ shows broader socioeconomic mix (2.856x price spread) vs. Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "haddonfield-nj",
+        "opponent_name": "Haddonfield, NJ",
+        "outcome": "WIN",
+        "reason": "Montclair, NJ integrates parks, trails, or waterfront access (ParkScore 78) more directly than Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "hopewell-nj",
+        "opponent_name": "Hopewell, NJ",
+        "outcome": "WIN",
+        "reason": "Montclair, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Hopewell, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "morristown-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "LOSS",
+        "reason": "Cranford, NJ offers a more cohesive, walkable main-street fabric (block density 135) than Morristown, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "haddonfield-nj",
+        "opponent_name": "Haddonfield, NJ",
+        "outcome": "WIN",
+        "reason": "Morristown, NJ leads on independent dining & coffee craft (77% indie) over Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "LOSS",
+        "reason": "Englewood, NJ generates stronger weekend foot traffic (84 core POIs) than Morristown, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ shows broader socioeconomic mix (2.55x price spread) vs. Morristown, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "LOSS",
+        "reason": "Denville, NJ integrates parks, trails, or waterfront access (ParkScore 58) more directly than Morristown, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Morristown, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "narberth-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Narberth, PA offers a more cohesive, walkable main-street fabric (block density 204) than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "doylestown-pa",
+        "opponent_name": "Doylestown, PA",
+        "outcome": "LOSS",
+        "reason": "Doylestown, PA leads on independent dining & coffee craft (91% indie) over Narberth, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA generates stronger weekend foot traffic (114 core POIs) than Narberth, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA shows broader socioeconomic mix (2.59x price spread) vs. Narberth, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA integrates parks, trails, or waterfront access (ParkScore 46) more directly than Narberth, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "conshohocken-pa",
+        "opponent_name": "Conshohocken, PA",
+        "outcome": "WIN",
+        "reason": "Narberth, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Conshohocken, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "new-hope-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "New Hope, PA offers a more cohesive, walkable main-street fabric (block density 184) than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "conshohocken-pa",
+        "opponent_name": "Conshohocken, PA",
+        "outcome": "WIN",
+        "reason": "New Hope, PA leads on independent dining & coffee craft (95% indie) over Conshohocken, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "New Hope, PA generates stronger weekend foot traffic (124 core POIs) than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA shows broader socioeconomic mix (2.84x price spread) vs. New Hope, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "WIN",
+        "reason": "New Hope, PA integrates parks, trails, or waterfront access (ParkScore 59) more directly than Bethlehem, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than New Hope, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "newtown-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Newtown, PA offers a more cohesive, walkable main-street fabric (block density 136) than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA leads on independent dining & coffee craft (87% indie) over Newtown, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Newtown, PA generates stronger weekend foot traffic (109 core POIs) than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Newtown, PA shows broader socioeconomic mix (2.54x price spread) vs. Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "havertown-pa",
+        "opponent_name": "Havertown, PA",
+        "outcome": "WIN",
+        "reason": "Newtown, PA integrates parks, trails, or waterfront access (ParkScore 59) more directly than Havertown, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Newtown, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "pennington-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "WIN",
+        "reason": "Pennington, NJ offers a more cohesive, walkable main-street fabric (block density 161) than Cranford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Pennington, NJ leads on independent dining & coffee craft (88% indie) over Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "maplewood-nj",
+        "opponent_name": "Maplewood, NJ",
+        "outcome": "WIN",
+        "reason": "Pennington, NJ generates stronger weekend foot traffic (110 core POIs) than Maplewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "glen-ridge-nj",
+        "opponent_name": "Glen Ridge, NJ",
+        "outcome": "WIN",
+        "reason": "Pennington, NJ shows broader socioeconomic mix (2.61x price spread) vs. Glen Ridge, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Pennington, NJ integrates parks, trails, or waterfront access (ParkScore 65) more directly than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Pennington, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "philadelphia-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Philadelphia, PA offers a more cohesive, walkable main-street fabric (block density 213) than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "easton-pa",
+        "opponent_name": "Easton, PA",
+        "outcome": "WIN",
+        "reason": "Philadelphia, PA leads on independent dining & coffee craft (89% indie) over Easton, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "conshohocken-pa",
+        "opponent_name": "Conshohocken, PA",
+        "outcome": "WIN",
+        "reason": "Philadelphia, PA generates stronger weekend foot traffic (216 core POIs) than Conshohocken, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "WIN",
+        "reason": "Philadelphia, PA shows broader socioeconomic mix (3.213x price spread) vs. Bethlehem, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Philadelphia, PA integrates parks, trails, or waterfront access (ParkScore 78) more directly than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "doylestown-pa",
+        "opponent_name": "Doylestown, PA",
+        "outcome": "LOSS",
+        "reason": "Doylestown, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Philadelphia, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "phoenixville-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "doylestown-pa",
+        "opponent_name": "Doylestown, PA",
+        "outcome": "LOSS",
+        "reason": "Doylestown, PA offers a more cohesive, walkable main-street fabric (block density 178) than Phoenixville, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA leads on independent dining & coffee craft (87% indie) over Phoenixville, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA generates stronger weekend foot traffic (111 core POIs) than Phoenixville, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "Phoenixville, PA shows broader socioeconomic mix (2.72x price spread) vs. Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Phoenixville, PA integrates parks, trails, or waterfront access (ParkScore 47) more directly than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "havertown-pa",
+        "opponent_name": "Havertown, PA",
+        "outcome": "LOSS",
+        "reason": "Havertown, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Phoenixville, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "princeton-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Princeton, NJ offers a more cohesive, walkable main-street fabric (block density 228) than Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "haddonfield-nj",
+        "opponent_name": "Haddonfield, NJ",
+        "outcome": "WIN",
+        "reason": "Princeton, NJ leads on independent dining & coffee craft (80% indie) over Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "WIN",
+        "reason": "Princeton, NJ generates stronger weekend foot traffic (184 core POIs) than Chatham, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ shows broader socioeconomic mix (2.55x price spread) vs. Princeton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "glen-ridge-nj",
+        "opponent_name": "Glen Ridge, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Ridge, NJ integrates parks, trails, or waterfront access (ParkScore 73) more directly than Princeton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "millburn-nj",
+        "opponent_name": "Millburn, NJ",
+        "outcome": "WIN",
+        "reason": "Princeton, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Millburn, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "red-bank-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "WIN",
+        "reason": "Red Bank, NJ offers a more cohesive, walkable main-street fabric (block density 159) than Asbury Park, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "fair-haven-nj",
+        "opponent_name": "Fair Haven, NJ",
+        "outcome": "WIN",
+        "reason": "Red Bank, NJ leads on independent dining & coffee craft (87% indie) over Fair Haven, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "glen-rock-nj",
+        "opponent_name": "Glen Rock, NJ",
+        "outcome": "WIN",
+        "reason": "Red Bank, NJ generates stronger weekend foot traffic (122 core POIs) than Glen Rock, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "LOSS",
+        "reason": "Denville, NJ shows broader socioeconomic mix (2.62x price spread) vs. Red Bank, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Red Bank, NJ integrates parks, trails, or waterfront access (ParkScore 79) more directly than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Red Bank, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "ridgewood-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "hopewell-nj",
+        "opponent_name": "Hopewell, NJ",
+        "outcome": "LOSS",
+        "reason": "Hopewell, NJ offers a more cohesive, walkable main-street fabric (block density 165) than Ridgewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "LOSS",
+        "reason": "Englewood, NJ leads on independent dining & coffee craft (76% indie) over Ridgewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "maplewood-nj",
+        "opponent_name": "Maplewood, NJ",
+        "outcome": "WIN",
+        "reason": "Ridgewood, NJ generates stronger weekend foot traffic (156 core POIs) than Maplewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "maplewood-nj",
+        "opponent_name": "Maplewood, NJ",
+        "outcome": "LOSS",
+        "reason": "Maplewood, NJ shows broader socioeconomic mix (2.408x price spread) vs. Ridgewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "LOSS",
+        "reason": "Denville, NJ integrates parks, trails, or waterfront access (ParkScore 58) more directly than Ridgewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Ridgewood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "rumson-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Rumson, NJ offers a more cohesive, walkable main-street fabric (block density 152) than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "WIN",
+        "reason": "Rumson, NJ leads on independent dining & coffee craft (86% indie) over Cranford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "WIN",
+        "reason": "Rumson, NJ generates stronger weekend foot traffic (108 core POIs) than Denville, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "hoboken-nj",
+        "opponent_name": "Hoboken, NJ",
+        "outcome": "LOSS",
+        "reason": "Hoboken, NJ shows broader socioeconomic mix (2.445x price spread) vs. Rumson, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "glen-rock-nj",
+        "opponent_name": "Glen Rock, NJ",
+        "outcome": "WIN",
+        "reason": "Rumson, NJ integrates parks, trails, or waterfront access (ParkScore 79) more directly than Glen Rock, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "WIN",
+        "reason": "Rumson, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Englewood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "rutherford-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ offers a more cohesive, walkable main-street fabric (block density 150) than Rutherford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "hopewell-nj",
+        "opponent_name": "Hopewell, NJ",
+        "outcome": "LOSS",
+        "reason": "Hopewell, NJ leads on independent dining & coffee craft (86% indie) over Rutherford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "WIN",
+        "reason": "Rutherford, NJ generates stronger weekend foot traffic (101 core POIs) than Englewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "LOSS",
+        "reason": "Cranford, NJ shows broader socioeconomic mix (2.55x price spread) vs. Rutherford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "WIN",
+        "reason": "Rutherford, NJ integrates parks, trails, or waterfront access (ParkScore 78) more directly than Denville, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Rutherford, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "somerville-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ offers a more cohesive, walkable main-street fabric (block density 150) than Somerville, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Somerville, NJ leads on independent dining & coffee craft (74% indie) over Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "highland-park-nj",
+        "opponent_name": "Highland Park, NJ",
+        "outcome": "WIN",
+        "reason": "Somerville, NJ generates stronger weekend foot traffic (97 core POIs) than Highland Park, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "hoboken-nj",
+        "opponent_name": "Hoboken, NJ",
+        "outcome": "WIN",
+        "reason": "Somerville, NJ shows broader socioeconomic mix (2.72x price spread) vs. Hoboken, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "haddonfield-nj",
+        "opponent_name": "Haddonfield, NJ",
+        "outcome": "WIN",
+        "reason": "Somerville, NJ integrates parks, trails, or waterfront access (ParkScore 58) more directly than Haddonfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "Somerville, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "south-orange-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "LOSS",
+        "reason": "Englewood, NJ offers a more cohesive, walkable main-street fabric (block density 124) than South Orange, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "glen-ridge-nj",
+        "opponent_name": "Glen Ridge, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Ridge, NJ leads on independent dining & coffee craft (86% indie) over South Orange, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "glen-rock-nj",
+        "opponent_name": "Glen Rock, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Rock, NJ generates stronger weekend foot traffic (86 core POIs) than South Orange, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "fair-haven-nj",
+        "opponent_name": "Fair Haven, NJ",
+        "outcome": "LOSS",
+        "reason": "Fair Haven, NJ shows broader socioeconomic mix (1.9x price spread) vs. South Orange, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ integrates parks, trails, or waterfront access (ParkScore 63) more directly than South Orange, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "collingswood-nj",
+        "opponent_name": "Collingswood, NJ",
+        "outcome": "WIN",
+        "reason": "South Orange, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Collingswood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "spring-lake-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "WIN",
+        "reason": "Spring Lake, NJ offers a more cohesive, walkable main-street fabric (block density 176) than Denville, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "WIN",
+        "reason": "Spring Lake, NJ leads on independent dining & coffee craft (91% indie) over Englewood, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "WIN",
+        "reason": "Spring Lake, NJ generates stronger weekend foot traffic (127 core POIs) than Cranford, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "lambertville-nj",
+        "opponent_name": "Lambertville, NJ",
+        "outcome": "LOSS",
+        "reason": "Lambertville, NJ shows broader socioeconomic mix (2.65x price spread) vs. Spring Lake, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ integrates parks, trails, or waterfront access (ParkScore 91) more directly than Spring Lake, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Spring Lake, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "summit-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ offers a more cohesive, walkable main-street fabric (block density 147) than Summit, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ leads on independent dining & coffee craft (79% indie) over Summit, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ generates stronger weekend foot traffic (107 core POIs) than Summit, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "LOSS",
+        "reason": "Cranford, NJ shows broader socioeconomic mix (2.55x price spread) vs. Summit, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "LOSS",
+        "reason": "Boonton, NJ integrates parks, trails, or waterfront access (ParkScore 63) more directly than Summit, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "cranford-nj",
+        "opponent_name": "Cranford, NJ",
+        "outcome": "LOSS",
+        "reason": "Cranford, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Summit, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "swarthmore-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "LOSS",
+        "reason": "Bryn Mawr, PA offers a more cohesive, walkable main-street fabric (block density 204) than Swarthmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA leads on independent dining & coffee craft (87% indie) over Swarthmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "LOSS",
+        "reason": "Ardmore, PA generates stronger weekend foot traffic (172 core POIs) than Swarthmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "LOSS",
+        "reason": "Ardmore, PA shows broader socioeconomic mix (2.45x price spread) vs. Swarthmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "easton-pa",
+        "opponent_name": "Easton, PA",
+        "outcome": "LOSS",
+        "reason": "Easton, PA integrates parks, trails, or waterfront access (ParkScore 48) more directly than Swarthmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "conshohocken-pa",
+        "opponent_name": "Conshohocken, PA",
+        "outcome": "WIN",
+        "reason": "Swarthmore, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Conshohocken, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "tenafly-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "denville-nj",
+        "opponent_name": "Denville, NJ",
+        "outcome": "WIN",
+        "reason": "Tenafly, NJ offers a more cohesive, walkable main-street fabric (block density 117) than Denville, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ leads on independent dining & coffee craft (79% indie) over Tenafly, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "chatham-nj",
+        "opponent_name": "Chatham, NJ",
+        "outcome": "LOSS",
+        "reason": "Chatham, NJ generates stronger weekend foot traffic (100 core POIs) than Tenafly, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "LOSS",
+        "reason": "Englewood, NJ shows broader socioeconomic mix (2.61x price spread) vs. Tenafly, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "boonton-nj",
+        "opponent_name": "Boonton, NJ",
+        "outcome": "WIN",
+        "reason": "Tenafly, NJ integrates parks, trails, or waterfront access (ParkScore 77) more directly than Boonton, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "glen-rock-nj",
+        "opponent_name": "Glen Rock, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Rock, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Tenafly, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "villanova-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA offers a more cohesive, walkable main-street fabric (block density 161) than Villanova, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Villanova, PA leads on independent dining & coffee craft (80% indie) over Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "Villanova, PA generates stronger weekend foot traffic (96 core POIs) than Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA shows broader socioeconomic mix (2.84x price spread) vs. Villanova, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "Villanova, PA integrates parks, trails, or waterfront access (ParkScore 46) more directly than Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "WIN",
+        "reason": "Villanova, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Bethlehem, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "wayne-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "malvern-pa",
+        "opponent_name": "Malvern, PA",
+        "outcome": "LOSS",
+        "reason": "Malvern, PA offers a more cohesive, walkable main-street fabric (block density 146) than Wayne, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "jenkintown-pa",
+        "opponent_name": "Jenkintown, PA",
+        "outcome": "LOSS",
+        "reason": "Jenkintown, PA leads on independent dining & coffee craft (81% indie) over Wayne, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA generates stronger weekend foot traffic (111 core POIs) than Wayne, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA shows broader socioeconomic mix (2.59x price spread) vs. Wayne, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "LOSS",
+        "reason": "Bethlehem, PA integrates parks, trails, or waterfront access (ParkScore 45) more directly than Wayne, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "LOSS",
+        "reason": "Bryn Mawr, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Wayne, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "west-chester-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "WIN",
+        "reason": "West Chester, PA offers a more cohesive, walkable main-street fabric (block density 172) than Ambler, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "ardmore-pa",
+        "opponent_name": "Ardmore, PA",
+        "outcome": "WIN",
+        "reason": "West Chester, PA leads on independent dining & coffee craft (88% indie) over Ardmore, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "WIN",
+        "reason": "West Chester, PA generates stronger weekend foot traffic (123 core POIs) than Ambler, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "media-pa",
+        "opponent_name": "Media, PA",
+        "outcome": "WIN",
+        "reason": "West Chester, PA shows broader socioeconomic mix (2.62x price spread) vs. Media, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "narberth-pa",
+        "opponent_name": "Narberth, PA",
+        "outcome": "WIN",
+        "reason": "West Chester, PA integrates parks, trails, or waterfront access (ParkScore 46) more directly than Narberth, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than West Chester, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "westfield-nj": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ offers a more cohesive, walkable main-street fabric (block density 147) than Westfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ leads on independent dining & coffee craft (88% indie) over Westfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "glen-ridge-nj",
+        "opponent_name": "Glen Ridge, NJ",
+        "outcome": "LOSS",
+        "reason": "Glen Ridge, NJ generates stronger weekend foot traffic (119 core POIs) than Westfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "asbury-park-nj",
+        "opponent_name": "Asbury Park, NJ",
+        "outcome": "LOSS",
+        "reason": "Asbury Park, NJ shows broader socioeconomic mix (2.55x price spread) vs. Westfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "fair-haven-nj",
+        "opponent_name": "Fair Haven, NJ",
+        "outcome": "LOSS",
+        "reason": "Fair Haven, NJ integrates parks, trails, or waterfront access (ParkScore 77) more directly than Westfield, NJ.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "englewood-nj",
+        "opponent_name": "Englewood, NJ",
+        "outcome": "WIN",
+        "reason": "Westfield, NJ pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Englewood, NJ.",
+        "source": "elo_cohort_simulate"
+      }
+    ],
+    "yardley-pa": [
+      {
+        "pillar": "streetscape",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA offers a more cohesive, walkable main-street fabric (block density 155) than Yardley, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "culinary_craft",
+        "opponent_id": "ambler-pa",
+        "opponent_name": "Ambler, PA",
+        "outcome": "LOSS",
+        "reason": "Ambler, PA leads on independent dining & coffee craft (87% indie) over Yardley, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "ambient_energy",
+        "opponent_id": "havertown-pa",
+        "opponent_name": "Havertown, PA",
+        "outcome": "WIN",
+        "reason": "Yardley, PA generates stronger weekend foot traffic (89 core POIs) than Havertown, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "groundedness",
+        "opponent_id": "bryn-mawr-pa",
+        "opponent_name": "Bryn Mawr, PA",
+        "outcome": "WIN",
+        "reason": "Yardley, PA shows broader socioeconomic mix (2.57x price spread) vs. Bryn Mawr, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "nature_integration",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "WIN",
+        "reason": "Yardley, PA integrates parks, trails, or waterfront access (ParkScore 70) more directly than Bethlehem, PA.",
+        "source": "elo_cohort_simulate"
+      },
+      {
+        "pillar": "family_raising",
+        "opponent_id": "bethlehem-pa",
+        "opponent_name": "Bethlehem, PA",
+        "outcome": "WIN",
+        "reason": "Yardley, PA pairs stronger early-childhood parks, daycare/Pre-K walkability, and civic safety than Bethlehem, PA.",
+        "source": "elo_cohort_simulate"
+      }
+    ]
+  }
+}

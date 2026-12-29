@@ -35,6 +35,7 @@ import {
   calculateMonthlyCost,
   fitOlsLogCost,
   type CostBreakdown,
+  type EloMatchup,
   type IncomeTier,
   type PillarKey,
   type ScoredCity,
@@ -68,6 +69,7 @@ interface CorridorRawTown {
   quality: number;
   scores: Record<PillarKey, number>;
   cost_inputs: ScoredCity['cost_inputs'];
+  elo_matchups?: EloMatchup[];
   profile?: TownProfile;
 }
 
@@ -506,12 +508,7 @@ export function NjPaCorridorView({
   };
 
   const handleSelectTown = (town: EnrichedCorridorTown) => {
-    if (town.liveCity) {
-      setCorridorDrawerTown(null);
-      onSelectCity(town.liveCity);
-    } else {
-      setCorridorDrawerTown(town);
-    }
+    setCorridorDrawerTown(town);
   };
 
   const bounds = useMemo(() => {
@@ -1429,6 +1426,19 @@ export function NjPaCorridorView({
                   <span className="text-[10.5px] font-mono text-[#57534E]">
                     {corridorDrawerTown.resolvedProfile?.subRegion}
                   </span>
+                  {corridorDrawerTown.liveCity && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const lc = corridorDrawerTown.liveCity;
+                        setCorridorDrawerTown(null);
+                        if (lc) onSelectCity(lc);
+                      }}
+                      className="text-[10px] font-mono font-semibold text-[#B45309] hover:underline cursor-pointer"
+                    >
+                      Top-200 Dossier →
+                    </button>
+                  )}
                 </div>
                 <h2 className="font-serif text-[24px] font-bold text-[#141413] leading-tight">
                   {corridorDrawerTown.name}, {corridorDrawerTown.state}
@@ -1500,7 +1510,7 @@ export function NjPaCorridorView({
 
               <div className="bg-white border border-[#DDD8CE] rounded-[2px] p-4 space-y-2">
                 <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#57534E] mb-2">
-                  All 11 Pillar Scores
+                  All 11 Pillar Scores (Cohort-Calibrated)
                 </div>
                 {ALL_PILLARS.map((pk) => {
                   const val = corridorDrawerTown.scores[pk];
@@ -1520,6 +1530,50 @@ export function NjPaCorridorView({
                   );
                 })}
               </div>
+
+              {corridorDrawerTown.elo_matchups && corridorDrawerTown.elo_matchups.length > 0 && (
+                <div className="bg-white border border-[#DDD8CE] rounded-[2px] p-4 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#57534E]">
+                      Pairwise Elo Matchups (NJ &amp; PA Cohort)
+                    </div>
+                    <span className="font-mono text-[9.5px] uppercase text-[#78716C]">
+                      Bradley-Terry Cohort
+                    </span>
+                  </div>
+                  <div className="space-y-2">
+                    {corridorDrawerTown.elo_matchups.map((m, idx) => (
+                      <div
+                        key={`${m.pillar}-${m.opponent_id}-${idx}`}
+                        className="p-2.5 bg-[#F9F7F2] border border-[#E5E0D5] rounded-[2px]"
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-[2px] ${
+                                m.outcome === 'WIN'
+                                  ? 'bg-[#DCFCE7] text-[#166534]'
+                                  : m.outcome === 'LOSS'
+                                    ? 'bg-[#FEE2E2] text-[#991B1B]'
+                                    : 'bg-[#E7E5E4] text-[#44403C]'
+                              }`}
+                            >
+                              {m.outcome}
+                            </span>
+                            <span className="text-[11px] font-semibold text-[#141413]">
+                              vs. {m.opponent_name}
+                            </span>
+                          </div>
+                          <span className="text-[10px] font-mono text-[#57534E]">
+                            {PILLAR_LABELS[m.pillar]?.short ?? m.pillar}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-[#44403C] leading-snug">{m.reason}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="bg-white border border-[#DDD8CE] rounded-[2px] p-4 text-[12px] num space-y-1.5">
                 <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#57534E] mb-1">
