@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { ArrowUpRight, BookOpen, LayoutGrid, Map as MapIcon, ScatterChart } from 'lucide-react';
+import { ArrowUpRight, BookOpen, LayoutGrid, Map as MapIcon, ScatterChart, Train } from 'lucide-react';
 import { CityDrawer } from './components/CityDrawer';
 import { CityTable } from './components/CityTable';
 import { CompareModal } from './components/CompareModal';
 import { FieldGuideModal } from './components/FieldGuideModal';
 import { FrontierChart } from './components/FrontierChart';
 import { InfoTooltip } from './components/InfoTooltip';
+import { NjPaCorridorView } from './components/NjPaCorridorView';
 import { USMap } from './components/USMap';
 import { WeightSliders } from './components/WeightSliders';
 import { CORE_CONCEPTS } from './lib/definitions';
@@ -25,6 +26,7 @@ import {
 
 type ArchetypeFilter = 'all' | Archetype;
 type VizView = 'both' | 'frontier' | 'map';
+type SectionMode = 'national' | 'njpa';
 
 const INCOME_TIERS: IncomeTier[] = [150000, 300000, 500000];
 
@@ -34,6 +36,7 @@ export function App() {
   );
   const [error, setError] = useState<string | null>(null);
 
+  const [sectionMode, setSectionMode] = useState<SectionMode>('national');
   const [archetypeFilter, setArchetypeFilter] = useState<ArchetypeFilter>('all');
   const [paretoOnly, setParetoOnly] = useState<boolean>(false);
   const [incomeTier, setIncomeTier] = useState<IncomeTier>(300000);
@@ -194,6 +197,38 @@ export function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            {/* Section Switcher: National Index vs NJ & PA Corridor Deep-Dive */}
+            <div
+              role="group"
+              aria-label="App section"
+              className="inline-flex border border-[#2A3444] rounded-[2px] overflow-hidden bg-[#0B0E11]"
+            >
+              <button
+                id="tab-national-index"
+                type="button"
+                onClick={() => setSectionMode('national')}
+                className={`px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                  sectionMode === 'national'
+                    ? 'bg-[#F1F5F9] text-[#0B0E11] font-semibold'
+                    : 'text-[#8B98A9] hover:text-[#F1F5F9] hover:bg-[#181F29]'
+                }`}
+              >
+                Top {evaluation.cities.length} Index
+              </button>
+              <button
+                id="tab-njpa-corridor"
+                type="button"
+                onClick={() => setSectionMode('njpa')}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer border-l border-[#2A3444] ${
+                  sectionMode === 'njpa'
+                    ? 'bg-[#38BDF8] text-[#0B0E11] font-semibold'
+                    : 'text-[#38BDF8] hover:bg-[#181F29]'
+                }`}
+              >
+                <Train className="w-3 h-3" />
+                NJ &amp; PA Corridor
+              </button>
+            </div>
             <button
               id="btn-open-field-guide"
               type="button"
@@ -237,7 +272,8 @@ export function App() {
           </div>
         </div>
 
-        {/* Row 2: Archetype Filter Pills + Weight Presets */}
+        {/* Row 2: Archetype Filter Pills + Weight Presets (National Index mode only) */}
+        {sectionMode === 'national' && (
         <div className="px-4 lg:px-5 py-1.5 bg-[#0F1318] flex flex-wrap items-center justify-between gap-2">
           {/* Archetype Filters */}
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Archetype filter">
@@ -304,9 +340,18 @@ export function App() {
             })}
           </div>
         </div>
+        )}
       </header>
 
       {/* Main Split Workspace: Sticky Left Slider Rail + Right Analytical Desk */}
+      {sectionMode === 'njpa' ? (
+        <NjPaCorridorView
+          allCities={evaluation.cities}
+          incomeTier={incomeTier}
+          selectedCityId={selectedCityId}
+          onSelectCity={(c) => setSelectedCityId(c.city_id)}
+        />
+      ) : (
       <div className="flex-1 flex flex-col lg:flex-row items-stretch">
         <WeightSliders
           sliders={sliders}
@@ -571,6 +616,7 @@ export function App() {
           </footer>
         </main>
       </div>
+      )}
 
       {/* City Dossier Slide-Over Drawer */}
       <CityDrawer
