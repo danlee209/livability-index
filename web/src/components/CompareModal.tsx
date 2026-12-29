@@ -69,7 +69,7 @@ export function CompareModal({ cities, incomeTier, onClose }: CompareModalProps)
               Head-to-Head Comparison
             </h2>
             <p className="text-[11.5px] text-[#57534E]">
-              10-Pillar Radar Profile &amp; All-In Monthly Carry at ${(incomeTier / 1000).toFixed(0)}k household tier
+              11-Pillar Radar Profile &amp; All-In Monthly Carry at ${(incomeTier / 1000).toFixed(0)}k household tier
             </p>
           </div>
           <button
@@ -142,7 +142,7 @@ export function CompareModal({ cities, incomeTier, onClose }: CompareModalProps)
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-white border border-[#DDD8CE] rounded-[2px] p-4">
               <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#57534E] mb-2">
-                10-Pillar Shape Overlay
+                11-Pillar Shape Overlay
               </h3>
               <div className="h-[290px]">
                 <ResponsiveContainer width="100%" height="100%">

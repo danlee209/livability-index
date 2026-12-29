@@ -310,6 +310,22 @@ export const PILLAR_DEFINITIONS: Record<PillarKey, PillarDefinition> = {
       low: 'Greensboro NC',
     },
   },
+  beach_access: {
+    key: 'beach_access',
+    title: 'Beach Access',
+    shortLabel: 'Beach',
+    group: 'vibe',
+    defaultWeightPct: 3,
+    oneLiner: 'Proximity to swimmable ocean, gulf, bay, or Great Lakes beaches (light 2/10 default weight).',
+    description:
+      'Measures distance to the nearest major sandy ocean, gulf, bay, or Great Lakes beach weighted by coastline swimmability. Intentionally weighted lightly (2/10 default, ~2.8%) so inland gems are not penalized heavily, while coastal towns get a clean tiebreaker boost.',
+    inputs: [
+      'Great-circle distance to nearest major U.S. ocean, gulf, or Great Lakes beach (exponential decay)',
+      'Coastline swimmability & beach quality tier (warm ocean/gulf vs. cool Atlantic/Pacific/Great Lakes)',
+    ],
+    highVsLow:
+      'High: Walk-to-sand coastal towns (Laguna Beach, Encinitas, Santa Monica, Honolulu, Miami). Low: Landlocked inland metros.',
+  },
 };
 
 export const TELEMETRY_DEFINITIONS: Record<string, TelemetryDefinition> = {

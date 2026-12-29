@@ -49,8 +49,9 @@ def test_exported_cities_json_schema():
     assert doc["metadata"]["universe_size"] == 200
     assert len(doc["cities"]) == 200
     sample = doc["cities"][0]
-    assert len(sample["scores"]) == 10
+    assert len(sample["scores"]) == 11
     assert "family_raising" in sample["scores"]
+    assert "beach_access" in sample["scores"]
     assert all(1.0 <= v <= 100.0 for v in sample["scores"].values())
     assert sample["cost_inputs"]["median_home_value"] > 50_000
     assert all(

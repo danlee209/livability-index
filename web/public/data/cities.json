@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at_utc": "2026-12-28T19:47:32.215859+00:00",
+    "generated_at_utc": "2026-12-29T02:12:56.411391+00:00",
     "universe_size": 200,
     "vibe_mode": "elo_full_tournament",
     "default_mortgage_rate": 0.065,
@@ -51,16 +51,16 @@
         "label": "Streetscape & Cohesion",
         "shortLabel": "Street",
         "group": "vibe",
-        "defaultWeight": 11,
-        "defaultSlider": 8
+        "defaultWeight": 10,
+        "defaultSlider": 7
       },
       {
         "key": "culinary_craft",
         "label": "Culinary & Third-Place",
         "shortLabel": "Culinary",
         "group": "vibe",
-        "defaultWeight": 11,
-        "defaultSlider": 8
+        "defaultWeight": 10,
+        "defaultSlider": 7
       },
       {
         "key": "ambient_energy",
@@ -85,6 +85,14 @@
         "group": "vibe",
         "defaultWeight": 8,
         "defaultSlider": 6
+      },
+      {
+        "key": "beach_access",
+        "label": "Beach Access",
+        "shortLabel": "Beach",
+        "group": "vibe",
+        "defaultWeight": 3,
+        "defaultSlider": 2
       }
     ],
     "data_sources": {
@@ -171,7 +179,8 @@
         "culinary_craft": 74.0,
         "ambient_energy": 82.3,
         "groundedness": 76.5,
-        "nature_integration": 51.0
+        "nature_integration": 51.0,
+        "beach_access": 58.9
       },
       "cost_inputs": {
         "median_home_value": 1245028,
@@ -298,7 +307,8 @@
         "culinary_craft": 33.7,
         "ambient_energy": 46.9,
         "groundedness": 53.4,
-        "nature_integration": 28.5
+        "nature_integration": 28.5,
+        "beach_access": 61.4
       },
       "cost_inputs": {
         "median_home_value": 992201,
@@ -425,7 +435,8 @@
         "culinary_craft": 72.4,
         "ambient_energy": 82.2,
         "groundedness": 44.0,
-        "nature_integration": 56.4
+        "nature_integration": 56.4,
+        "beach_access": 78.9
       },
       "cost_inputs": {
         "median_home_value": 1767564,
@@ -549,7 +560,8 @@
         "culinary_craft": 51.9,
         "ambient_energy": 54.7,
         "groundedness": 65.8,
-        "nature_integration": 33.2
+        "nature_integration": 33.2,
+        "beach_access": 29.5
       },
       "cost_inputs": {
         "median_home_value": 526845,
@@ -673,7 +685,8 @@
         "culinary_craft": 57.1,
         "ambient_energy": 53.9,
         "groundedness": 40.5,
-        "nature_integration": 49.2
+        "nature_integration": 49.2,
+        "beach_access": 41.3
       },
       "cost_inputs": {
         "median_home_value": 1274218,
@@ -799,7 +812,8 @@
         "culinary_craft": 14.4,
         "ambient_energy": 36.7,
         "groundedness": 22.3,
-        "nature_integration": 20.4
+        "nature_integration": 20.4,
+        "beach_access": 59.0
       },
       "cost_inputs": {
         "median_home_value": 1383191,
@@ -924,7 +938,8 @@
         "culinary_craft": 68.8,
         "ambient_energy": 72.0,
         "groundedness": 17.6,
-        "nature_integration": 79.9
+        "nature_integration": 79.9,
+        "beach_access": 80.5
       },
       "cost_inputs": {
         "median_home_value": 2328345,
@@ -1049,7 +1064,8 @@
         "culinary_craft": 60.9,
         "ambient_energy": 60.2,
         "groundedness": 28.4,
-        "nature_integration": 36.8
+        "nature_integration": 36.8,
+        "beach_access": 82.1
       },
       "cost_inputs": {
         "median_home_value": 1966273,
@@ -1176,7 +1192,8 @@
         "culinary_craft": 29.8,
         "ambient_energy": 59.8,
         "groundedness": 34.9,
-        "nature_integration": 27.7
+        "nature_integration": 27.7,
+        "beach_access": 53.3
       },
       "cost_inputs": {
         "median_home_value": 1098277,
@@ -1302,7 +1319,8 @@
         "culinary_craft": 25.2,
         "ambient_energy": 41.4,
         "groundedness": 42.5,
-        "nature_integration": 19.2
+        "nature_integration": 19.2,
+        "beach_access": 59.6
       },
       "cost_inputs": {
         "median_home_value": 696580,
@@ -1428,7 +1446,8 @@
         "culinary_craft": 43.1,
         "ambient_energy": 67.0,
         "groundedness": 53.4,
-        "nature_integration": 32.8
+        "nature_integration": 32.8,
+        "beach_access": 29.5
       },
       "cost_inputs": {
         "median_home_value": 637490,
@@ -1552,7 +1571,8 @@
         "culinary_craft": 49.1,
         "ambient_energy": 58.4,
         "groundedness": 50.5,
-        "nature_integration": 24.0
+        "nature_integration": 24.0,
+        "beach_access": 35.5
       },
       "cost_inputs": {
         "median_home_value": 453714,
@@ -1676,7 +1696,8 @@
         "culinary_craft": 64.9,
         "ambient_energy": 78.6,
         "groundedness": 71.4,
-        "nature_integration": 51.8
+        "nature_integration": 51.8,
+        "beach_access": 81.5
       },
       "cost_inputs": {
         "median_home_value": 710701,
@@ -1801,7 +1822,8 @@
         "culinary_craft": 16.5,
         "ambient_energy": 35.6,
         "groundedness": 64.8,
-        "nature_integration": 31.5
+        "nature_integration": 31.5,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 508247,
@@ -1925,7 +1947,8 @@
         "culinary_craft": 73.2,
         "ambient_energy": 69.2,
         "groundedness": 77.7,
-        "nature_integration": 36.9
+        "nature_integration": 36.9,
+        "beach_access": 12.3
       },
       "cost_inputs": {
         "median_home_value": 281169,
@@ -2049,7 +2072,8 @@
         "culinary_craft": 38.9,
         "ambient_energy": 48.4,
         "groundedness": 41.0,
-        "nature_integration": 33.0
+        "nature_integration": 33.0,
+        "beach_access": 57.3
       },
       "cost_inputs": {
         "median_home_value": 1508052,
@@ -2175,7 +2199,8 @@
         "culinary_craft": 55.3,
         "ambient_energy": 56.5,
         "groundedness": 36.3,
-        "nature_integration": 30.5
+        "nature_integration": 30.5,
+        "beach_access": 57.8
       },
       "cost_inputs": {
         "median_home_value": 1252896,
@@ -2302,7 +2327,8 @@
         "culinary_craft": 77.4,
         "ambient_energy": 77.8,
         "groundedness": 42.7,
-        "nature_integration": 46.0
+        "nature_integration": 46.0,
+        "beach_access": 70.5
       },
       "cost_inputs": {
         "median_home_value": 1151849,
@@ -2429,7 +2455,8 @@
         "culinary_craft": 47.0,
         "ambient_energy": 58.6,
         "groundedness": 28.6,
-        "nature_integration": 34.5
+        "nature_integration": 34.5,
+        "beach_access": 77.4
       },
       "cost_inputs": {
         "median_home_value": 1665387,
@@ -2556,7 +2583,8 @@
         "culinary_craft": 37.8,
         "ambient_energy": 60.7,
         "groundedness": 42.1,
-        "nature_integration": 66.1
+        "nature_integration": 66.1,
+        "beach_access": 65.6
       },
       "cost_inputs": {
         "median_home_value": 1009895,
@@ -2683,7 +2711,8 @@
         "culinary_craft": 33.8,
         "ambient_energy": 47.2,
         "groundedness": 27.8,
-        "nature_integration": 43.1
+        "nature_integration": 43.1,
+        "beach_access": 74.2
       },
       "cost_inputs": {
         "median_home_value": 2579057,
@@ -2810,7 +2839,8 @@
         "culinary_craft": 57.5,
         "ambient_energy": 35.5,
         "groundedness": 15.9,
-        "nature_integration": 48.0
+        "nature_integration": 48.0,
+        "beach_access": 82.9
       },
       "cost_inputs": {
         "median_home_value": 2170662,
@@ -2935,7 +2965,8 @@
         "culinary_craft": 76.4,
         "ambient_energy": 87.6,
         "groundedness": 48.0,
-        "nature_integration": 58.7
+        "nature_integration": 58.7,
+        "beach_access": 78.4
       },
       "cost_inputs": {
         "median_home_value": 1661150,
@@ -3059,7 +3090,8 @@
         "culinary_craft": 85.7,
         "ambient_energy": 81.4,
         "groundedness": 58.3,
-        "nature_integration": 44.5
+        "nature_integration": 44.5,
+        "beach_access": 78.1
       },
       "cost_inputs": {
         "median_home_value": 1107993,
@@ -3183,7 +3215,8 @@
         "culinary_craft": 38.6,
         "ambient_energy": 50.9,
         "groundedness": 22.7,
-        "nature_integration": 51.1
+        "nature_integration": 51.1,
+        "beach_access": 72.1
       },
       "cost_inputs": {
         "median_home_value": 1633305,
@@ -3307,7 +3340,8 @@
         "culinary_craft": 33.9,
         "ambient_energy": 54.3,
         "groundedness": 59.9,
-        "nature_integration": 30.8
+        "nature_integration": 30.8,
+        "beach_access": 29.9
       },
       "cost_inputs": {
         "median_home_value": 1018092,
@@ -3431,7 +3465,8 @@
         "culinary_craft": 18.2,
         "ambient_energy": 37.1,
         "groundedness": 57.2,
-        "nature_integration": 52.7
+        "nature_integration": 52.7,
+        "beach_access": 30.4
       },
       "cost_inputs": {
         "median_home_value": 495673,
@@ -3555,7 +3590,8 @@
         "culinary_craft": 34.0,
         "ambient_energy": 58.1,
         "groundedness": 59.1,
-        "nature_integration": 51.7
+        "nature_integration": 51.7,
+        "beach_access": 44.7
       },
       "cost_inputs": {
         "median_home_value": 714924,
@@ -3681,7 +3717,8 @@
         "culinary_craft": 72.1,
         "ambient_energy": 79.0,
         "groundedness": 59.8,
-        "nature_integration": 59.7
+        "nature_integration": 59.7,
+        "beach_access": 41.6
       },
       "cost_inputs": {
         "median_home_value": 771990,
@@ -3807,7 +3844,8 @@
         "culinary_craft": 56.6,
         "ambient_energy": 75.9,
         "groundedness": 40.4,
-        "nature_integration": 58.5
+        "nature_integration": 58.5,
+        "beach_access": 41.0
       },
       "cost_inputs": {
         "median_home_value": 1098157,
@@ -3933,7 +3971,8 @@
         "culinary_craft": 53.3,
         "ambient_energy": 70.1,
         "groundedness": 82.1,
-        "nature_integration": 34.8
+        "nature_integration": 34.8,
+        "beach_access": 70.3
       },
       "cost_inputs": {
         "median_home_value": 607446,
@@ -4058,7 +4097,8 @@
         "culinary_craft": 27.1,
         "ambient_energy": 48.0,
         "groundedness": 58.9,
-        "nature_integration": 27.0
+        "nature_integration": 27.0,
+        "beach_access": 62.4
       },
       "cost_inputs": {
         "median_home_value": 763247,
@@ -4183,7 +4223,8 @@
         "culinary_craft": 18.3,
         "ambient_energy": 36.3,
         "groundedness": 32.2,
-        "nature_integration": 34.8
+        "nature_integration": 34.8,
+        "beach_access": 47.4
       },
       "cost_inputs": {
         "median_home_value": 646416,
@@ -4308,7 +4349,8 @@
         "culinary_craft": 14.2,
         "ambient_energy": 24.0,
         "groundedness": 78.7,
-        "nature_integration": 46.9
+        "nature_integration": 46.9,
+        "beach_access": 62.4
       },
       "cost_inputs": {
         "median_home_value": 386208,
@@ -4432,7 +4474,8 @@
         "culinary_craft": 33.0,
         "ambient_energy": 43.1,
         "groundedness": 52.6,
-        "nature_integration": 18.5
+        "nature_integration": 18.5,
+        "beach_access": 18.7
       },
       "cost_inputs": {
         "median_home_value": 327352,
@@ -4556,7 +4599,8 @@
         "culinary_craft": 80.0,
         "ambient_energy": 76.2,
         "groundedness": 45.9,
-        "nature_integration": 77.4
+        "nature_integration": 77.4,
+        "beach_access": 66.0
       },
       "cost_inputs": {
         "median_home_value": 1584100,
@@ -4682,7 +4726,8 @@
         "culinary_craft": 59.2,
         "ambient_energy": 58.1,
         "groundedness": 12.3,
-        "nature_integration": 44.4
+        "nature_integration": 44.4,
+        "beach_access": 65.7
       },
       "cost_inputs": {
         "median_home_value": 3049060,
@@ -4808,7 +4853,8 @@
         "culinary_craft": 62.7,
         "ambient_energy": 58.6,
         "groundedness": 11.4,
-        "nature_integration": 66.5
+        "nature_integration": 66.5,
+        "beach_access": 49.4
       },
       "cost_inputs": {
         "median_home_value": 3863266,
@@ -4934,7 +4980,8 @@
         "culinary_craft": 65.4,
         "ambient_energy": 68.4,
         "groundedness": 51.2,
-        "nature_integration": 72.5
+        "nature_integration": 72.5,
+        "beach_access": 61.4
       },
       "cost_inputs": {
         "median_home_value": 1314888,
@@ -5059,7 +5106,8 @@
         "culinary_craft": 31.4,
         "ambient_energy": 36.9,
         "groundedness": 29.9,
-        "nature_integration": 75.2
+        "nature_integration": 75.2,
+        "beach_access": 79.3
       },
       "cost_inputs": {
         "median_home_value": 922100,
@@ -5183,7 +5231,8 @@
         "culinary_craft": 31.0,
         "ambient_energy": 13.8,
         "groundedness": 41.4,
-        "nature_integration": 39.4
+        "nature_integration": 39.4,
+        "beach_access": 16.9
       },
       "cost_inputs": {
         "median_home_value": 429787,
@@ -5307,7 +5356,8 @@
         "culinary_craft": 78.9,
         "ambient_energy": 80.5,
         "groundedness": 78.1,
-        "nature_integration": 73.4
+        "nature_integration": 73.4,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 345710,
@@ -5431,7 +5481,8 @@
         "culinary_craft": 78.9,
         "ambient_energy": 68.9,
         "groundedness": 88.9,
-        "nature_integration": 64.4
+        "nature_integration": 64.4,
+        "beach_access": 20.7
       },
       "cost_inputs": {
         "median_home_value": 359990,
@@ -5555,7 +5606,8 @@
         "culinary_craft": 56.2,
         "ambient_energy": 59.1,
         "groundedness": 84.3,
-        "nature_integration": 54.9
+        "nature_integration": 54.9,
+        "beach_access": 16.1
       },
       "cost_inputs": {
         "median_home_value": 229788,
@@ -5679,7 +5731,8 @@
         "culinary_craft": 58.8,
         "ambient_energy": 53.8,
         "groundedness": 52.1,
-        "nature_integration": 80.1
+        "nature_integration": 80.1,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 553309,
@@ -5803,7 +5856,8 @@
         "culinary_craft": 71.9,
         "ambient_energy": 78.0,
         "groundedness": 48.8,
-        "nature_integration": 47.4
+        "nature_integration": 47.4,
+        "beach_access": 13.2
       },
       "cost_inputs": {
         "median_home_value": 512812,
@@ -5927,7 +5981,8 @@
         "culinary_craft": 38.1,
         "ambient_energy": 19.7,
         "groundedness": 41.9,
-        "nature_integration": 15.4
+        "nature_integration": 15.4,
+        "beach_access": 13.0
       },
       "cost_inputs": {
         "median_home_value": 391828,
@@ -6051,7 +6106,8 @@
         "culinary_craft": 65.3,
         "ambient_energy": 35.4,
         "groundedness": 54.4,
-        "nature_integration": 21.4
+        "nature_integration": 21.4,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 432502,
@@ -6175,7 +6231,8 @@
         "culinary_craft": 86.3,
         "ambient_energy": 81.8,
         "groundedness": 66.3,
-        "nature_integration": 65.9
+        "nature_integration": 65.9,
+        "beach_access": 72.6
       },
       "cost_inputs": {
         "median_home_value": 559530,
@@ -6297,7 +6354,8 @@
         "culinary_craft": 67.0,
         "ambient_energy": 73.3,
         "groundedness": 63.2,
-        "nature_integration": 71.3
+        "nature_integration": 71.3,
+        "beach_access": 23.3
       },
       "cost_inputs": {
         "median_home_value": 442564,
@@ -6419,7 +6477,8 @@
         "culinary_craft": 40.1,
         "ambient_energy": 35.1,
         "groundedness": 48.2,
-        "nature_integration": 70.5
+        "nature_integration": 70.5,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 591575,
@@ -6543,7 +6602,8 @@
         "culinary_craft": 36.4,
         "ambient_energy": 25.1,
         "groundedness": 64.7,
-        "nature_integration": 20.6
+        "nature_integration": 20.6,
+        "beach_access": 15.7
       },
       "cost_inputs": {
         "median_home_value": 261283,
@@ -6667,7 +6727,8 @@
         "culinary_craft": 16.0,
         "ambient_energy": 28.2,
         "groundedness": 71.1,
-        "nature_integration": 20.6
+        "nature_integration": 20.6,
+        "beach_access": 13.4
       },
       "cost_inputs": {
         "median_home_value": 265631,
@@ -6789,7 +6850,8 @@
         "culinary_craft": 27.2,
         "ambient_energy": 23.1,
         "groundedness": 48.5,
-        "nature_integration": 20.1
+        "nature_integration": 20.1,
+        "beach_access": 61.4
       },
       "cost_inputs": {
         "median_home_value": 391739,
@@ -6914,7 +6976,8 @@
         "culinary_craft": 16.3,
         "ambient_energy": 19.0,
         "groundedness": 54.6,
-        "nature_integration": 12.2
+        "nature_integration": 12.2,
+        "beach_access": 13.3
       },
       "cost_inputs": {
         "median_home_value": 227418,
@@ -7038,7 +7101,8 @@
         "culinary_craft": 48.6,
         "ambient_energy": 50.7,
         "groundedness": 79.3,
-        "nature_integration": 41.4
+        "nature_integration": 41.4,
+        "beach_access": 12.4
       },
       "cost_inputs": {
         "median_home_value": 247302,
@@ -7162,7 +7226,8 @@
         "culinary_craft": 81.7,
         "ambient_energy": 75.6,
         "groundedness": 70.7,
-        "nature_integration": 75.1
+        "nature_integration": 75.1,
+        "beach_access": 27.1
       },
       "cost_inputs": {
         "median_home_value": 538261,
@@ -7286,7 +7351,8 @@
         "culinary_craft": 58.7,
         "ambient_energy": 38.7,
         "groundedness": 58.9,
-        "nature_integration": 53.1
+        "nature_integration": 53.1,
+        "beach_access": 24.1
       },
       "cost_inputs": {
         "median_home_value": 472736,
@@ -7410,7 +7476,8 @@
         "culinary_craft": 22.1,
         "ambient_energy": 32.8,
         "groundedness": 31.8,
-        "nature_integration": 73.9
+        "nature_integration": 73.9,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 499359,
@@ -7534,7 +7601,8 @@
         "culinary_craft": 75.1,
         "ambient_energy": 77.2,
         "groundedness": 87.1,
-        "nature_integration": 49.0
+        "nature_integration": 49.0,
+        "beach_access": 51.8
       },
       "cost_inputs": {
         "median_home_value": 181356,
@@ -7659,7 +7727,8 @@
         "culinary_craft": 36.8,
         "ambient_energy": 28.4,
         "groundedness": 71.9,
-        "nature_integration": 24.5
+        "nature_integration": 24.5,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 250778,
@@ -7783,7 +7852,8 @@
         "culinary_craft": 50.8,
         "ambient_energy": 37.7,
         "groundedness": 82.4,
-        "nature_integration": 39.2
+        "nature_integration": 39.2,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 176595,
@@ -7907,7 +7977,8 @@
         "culinary_craft": 24.4,
         "ambient_energy": 20.1,
         "groundedness": 61.3,
-        "nature_integration": 22.8
+        "nature_integration": 22.8,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 291754,
@@ -8031,7 +8102,8 @@
         "culinary_craft": 21.7,
         "ambient_energy": 16.5,
         "groundedness": 59.1,
-        "nature_integration": 25.7
+        "nature_integration": 25.7,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 204678,
@@ -8155,7 +8227,8 @@
         "culinary_craft": 58.8,
         "ambient_energy": 49.1,
         "groundedness": 80.4,
-        "nature_integration": 50.5
+        "nature_integration": 50.5,
+        "beach_access": 79.2
       },
       "cost_inputs": {
         "median_home_value": 220973,
@@ -8279,7 +8352,8 @@
         "culinary_craft": 30.9,
         "ambient_energy": 19.9,
         "groundedness": 60.4,
-        "nature_integration": 38.4
+        "nature_integration": 38.4,
+        "beach_access": 49.7
       },
       "cost_inputs": {
         "median_home_value": 294206,
@@ -8403,7 +8477,8 @@
         "culinary_craft": 59.1,
         "ambient_energy": 28.4,
         "groundedness": 78.4,
-        "nature_integration": 34.6
+        "nature_integration": 34.6,
+        "beach_access": 73.2
       },
       "cost_inputs": {
         "median_home_value": 113597,
@@ -8527,7 +8602,8 @@
         "culinary_craft": 35.0,
         "ambient_energy": 39.9,
         "groundedness": 78.3,
-        "nature_integration": 39.8
+        "nature_integration": 39.8,
+        "beach_access": 78.6
       },
       "cost_inputs": {
         "median_home_value": 238115,
@@ -8651,7 +8727,8 @@
         "culinary_craft": 19.5,
         "ambient_energy": 16.6,
         "groundedness": 80.4,
-        "nature_integration": 46.1
+        "nature_integration": 46.1,
+        "beach_access": 70.6
       },
       "cost_inputs": {
         "median_home_value": 234106,
@@ -8775,7 +8852,8 @@
         "culinary_craft": 75.7,
         "ambient_energy": 73.5,
         "groundedness": 79.1,
-        "nature_integration": 47.2
+        "nature_integration": 47.2,
+        "beach_access": 56.5
       },
       "cost_inputs": {
         "median_home_value": 430618,
@@ -8899,7 +8977,8 @@
         "culinary_craft": 71.1,
         "ambient_energy": 67.7,
         "groundedness": 73.7,
-        "nature_integration": 41.1
+        "nature_integration": 41.1,
+        "beach_access": 51.6
       },
       "cost_inputs": {
         "median_home_value": 356068,
@@ -9023,7 +9102,8 @@
         "culinary_craft": 66.8,
         "ambient_energy": 36.3,
         "groundedness": 61.2,
-        "nature_integration": 33.7
+        "nature_integration": 33.7,
+        "beach_access": 15.1
       },
       "cost_inputs": {
         "median_home_value": 378550,
@@ -9147,7 +9227,8 @@
         "culinary_craft": 86.0,
         "ambient_energy": 70.3,
         "groundedness": 69.4,
-        "nature_integration": 36.5
+        "nature_integration": 36.5,
+        "beach_access": 79.5
       },
       "cost_inputs": {
         "median_home_value": 602671,
@@ -9271,7 +9352,8 @@
         "culinary_craft": 42.1,
         "ambient_energy": 36.9,
         "groundedness": 60.7,
-        "nature_integration": 53.8
+        "nature_integration": 53.8,
+        "beach_access": 12.6
       },
       "cost_inputs": {
         "median_home_value": 322138,
@@ -9395,7 +9477,8 @@
         "culinary_craft": 71.4,
         "ambient_energy": 77.4,
         "groundedness": 80.7,
-        "nature_integration": 38.6
+        "nature_integration": 38.6,
+        "beach_access": 68.4
       },
       "cost_inputs": {
         "median_home_value": 313017,
@@ -9517,7 +9600,8 @@
         "culinary_craft": 56.5,
         "ambient_energy": 52.8,
         "groundedness": 61.1,
-        "nature_integration": 53.5
+        "nature_integration": 53.5,
+        "beach_access": 66.6
       },
       "cost_inputs": {
         "median_home_value": 374462,
@@ -9642,7 +9726,8 @@
         "culinary_craft": 48.6,
         "ambient_energy": 37.2,
         "groundedness": 76.4,
-        "nature_integration": 30.8
+        "nature_integration": 30.8,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 262950,
@@ -9766,7 +9851,8 @@
         "culinary_craft": 31.2,
         "ambient_energy": 28.8,
         "groundedness": 69.2,
-        "nature_integration": 73.9
+        "nature_integration": 73.9,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 307114,
@@ -9888,7 +9974,8 @@
         "culinary_craft": 44.9,
         "ambient_energy": 24.3,
         "groundedness": 60.2,
-        "nature_integration": 56.4
+        "nature_integration": 56.4,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 323190,
@@ -10012,7 +10099,8 @@
         "culinary_craft": 17.4,
         "ambient_energy": 18.6,
         "groundedness": 37.1,
-        "nature_integration": 67.9
+        "nature_integration": 67.9,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 439814,
@@ -10134,7 +10222,8 @@
         "culinary_craft": 79.3,
         "ambient_energy": 68.5,
         "groundedness": 19.1,
-        "nature_integration": 85.7
+        "nature_integration": 85.7,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 1116679,
@@ -10258,7 +10347,8 @@
         "culinary_craft": 30.4,
         "ambient_energy": 38.0,
         "groundedness": 18.2,
-        "nature_integration": 83.3
+        "nature_integration": 83.3,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 854077,
@@ -10382,7 +10472,8 @@
         "culinary_craft": 51.8,
         "ambient_energy": 61.1,
         "groundedness": 53.8,
-        "nature_integration": 55.3
+        "nature_integration": 55.3,
+        "beach_access": 15.1
       },
       "cost_inputs": {
         "median_home_value": 648096,
@@ -10506,7 +10597,8 @@
         "culinary_craft": 63.8,
         "ambient_energy": 65.8,
         "groundedness": 67.7,
-        "nature_integration": 62.8
+        "nature_integration": 62.8,
+        "beach_access": 15.2
       },
       "cost_inputs": {
         "median_home_value": 531434,
@@ -10628,7 +10720,8 @@
         "culinary_craft": 70.8,
         "ambient_energy": 51.9,
         "groundedness": 11.7,
-        "nature_integration": 81.1
+        "nature_integration": 81.1,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 1978632,
@@ -10752,7 +10845,8 @@
         "culinary_craft": 69.1,
         "ambient_energy": 58.2,
         "groundedness": 16.0,
-        "nature_integration": 77.2
+        "nature_integration": 77.2,
+        "beach_access": 96.4
       },
       "cost_inputs": {
         "median_home_value": 2099380,
@@ -10876,7 +10970,8 @@
         "culinary_craft": 62.1,
         "ambient_energy": 47.2,
         "groundedness": 23.3,
-        "nature_integration": 89.0
+        "nature_integration": 89.0,
+        "beach_access": 14.7
       },
       "cost_inputs": {
         "median_home_value": 721336,
@@ -10998,7 +11093,8 @@
         "culinary_craft": 77.9,
         "ambient_energy": 84.5,
         "groundedness": 61.8,
-        "nature_integration": 72.5
+        "nature_integration": 72.5,
+        "beach_access": 16.5
       },
       "cost_inputs": {
         "median_home_value": 547045,
@@ -11122,7 +11218,8 @@
         "culinary_craft": 75.7,
         "ambient_energy": 71.3,
         "groundedness": 46.3,
-        "nature_integration": 84.3
+        "nature_integration": 84.3,
+        "beach_access": 78.1
       },
       "cost_inputs": {
         "median_home_value": 520436,
@@ -11244,7 +11341,8 @@
         "culinary_craft": 79.7,
         "ambient_energy": 70.5,
         "groundedness": 55.0,
-        "nature_integration": 75.5
+        "nature_integration": 75.5,
+        "beach_access": 12.2
       },
       "cost_inputs": {
         "median_home_value": 439511,
@@ -11366,7 +11464,8 @@
         "culinary_craft": 55.7,
         "ambient_energy": 39.0,
         "groundedness": 18.4,
-        "nature_integration": 83.9
+        "nature_integration": 83.9,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 795010,
@@ -11488,7 +11587,8 @@
         "culinary_craft": 82.8,
         "ambient_energy": 76.8,
         "groundedness": 18.2,
-        "nature_integration": 76.0
+        "nature_integration": 76.0,
+        "beach_access": 93.8
       },
       "cost_inputs": {
         "median_home_value": 1979280,
@@ -11610,7 +11710,8 @@
         "culinary_craft": 76.7,
         "ambient_energy": 74.8,
         "groundedness": 43.1,
-        "nature_integration": 63.7
+        "nature_integration": 63.7,
+        "beach_access": 81.3
       },
       "cost_inputs": {
         "median_home_value": 861163,
@@ -11734,7 +11835,8 @@
         "culinary_craft": 60.5,
         "ambient_energy": 66.3,
         "groundedness": 51.7,
-        "nature_integration": 69.7
+        "nature_integration": 69.7,
+        "beach_access": 18.1
       },
       "cost_inputs": {
         "median_home_value": 639173,
@@ -11858,7 +11960,8 @@
         "culinary_craft": 58.0,
         "ambient_energy": 63.6,
         "groundedness": 53.3,
-        "nature_integration": 76.1
+        "nature_integration": 76.1,
+        "beach_access": 22.5
       },
       "cost_inputs": {
         "median_home_value": 399410,
@@ -11982,7 +12085,8 @@
         "culinary_craft": 71.3,
         "ambient_energy": 76.5,
         "groundedness": 66.0,
-        "nature_integration": 70.8
+        "nature_integration": 70.8,
+        "beach_access": 22.5
       },
       "cost_inputs": {
         "median_home_value": 521184,
@@ -12106,7 +12210,8 @@
         "culinary_craft": 46.4,
         "ambient_energy": 49.5,
         "groundedness": 38.0,
-        "nature_integration": 79.8
+        "nature_integration": 79.8,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 557835,
@@ -12228,7 +12333,8 @@
         "culinary_craft": 76.3,
         "ambient_energy": 70.2,
         "groundedness": 59.8,
-        "nature_integration": 74.1
+        "nature_integration": 74.1,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 590135,
@@ -12352,7 +12458,8 @@
         "culinary_craft": 64.4,
         "ambient_energy": 68.0,
         "groundedness": 19.1,
-        "nature_integration": 84.8
+        "nature_integration": 84.8,
+        "beach_access": 76.5
       },
       "cost_inputs": {
         "median_home_value": 1165318,
@@ -12474,7 +12581,8 @@
         "culinary_craft": 58.1,
         "ambient_energy": 54.2,
         "groundedness": 51.3,
-        "nature_integration": 83.4
+        "nature_integration": 83.4,
+        "beach_access": 74.6
       },
       "cost_inputs": {
         "median_home_value": 667428,
@@ -12596,7 +12704,8 @@
         "culinary_craft": 83.5,
         "ambient_energy": 87.2,
         "groundedness": 76.8,
-        "nature_integration": 51.8
+        "nature_integration": 51.8,
+        "beach_access": 67.4
       },
       "cost_inputs": {
         "median_home_value": 1249462,
@@ -12723,7 +12832,8 @@
         "culinary_craft": 88.3,
         "ambient_energy": 89.2,
         "groundedness": 88.1,
-        "nature_integration": 56.1
+        "nature_integration": 56.1,
+        "beach_access": 77.6
       },
       "cost_inputs": {
         "median_home_value": 959960,
@@ -12850,7 +12960,8 @@
         "culinary_craft": 81.2,
         "ambient_energy": 75.1,
         "groundedness": 79.4,
-        "nature_integration": 34.3
+        "nature_integration": 34.3,
+        "beach_access": 73.7
       },
       "cost_inputs": {
         "median_home_value": 744885,
@@ -12977,7 +13088,8 @@
         "culinary_craft": 86.1,
         "ambient_energy": 82.9,
         "groundedness": 55.4,
-        "nature_integration": 75.8
+        "nature_integration": 75.8,
+        "beach_access": 80.2
       },
       "cost_inputs": {
         "median_home_value": 1671651,
@@ -13103,7 +13215,8 @@
         "culinary_craft": 83.9,
         "ambient_energy": 86.7,
         "groundedness": 73.0,
-        "nature_integration": 65.5
+        "nature_integration": 65.5,
+        "beach_access": 82.7
       },
       "cost_inputs": {
         "median_home_value": 835184,
@@ -13227,7 +13340,8 @@
         "culinary_craft": 83.2,
         "ambient_energy": 81.4,
         "groundedness": 84.7,
-        "nature_integration": 49.4
+        "nature_integration": 49.4,
+        "beach_access": 79.5
       },
       "cost_inputs": {
         "median_home_value": 326157,
@@ -13352,7 +13466,8 @@
         "culinary_craft": 72.0,
         "ambient_energy": 70.2,
         "groundedness": 72.0,
-        "nature_integration": 66.7
+        "nature_integration": 66.7,
+        "beach_access": 43.2
       },
       "cost_inputs": {
         "median_home_value": 715570,
@@ -13478,7 +13593,8 @@
         "culinary_craft": 80.7,
         "ambient_energy": 81.0,
         "groundedness": 57.1,
-        "nature_integration": 83.2
+        "nature_integration": 83.2,
+        "beach_access": 71.6
       },
       "cost_inputs": {
         "median_home_value": 874214,
@@ -13602,7 +13718,8 @@
         "culinary_craft": 80.1,
         "ambient_energy": 83.7,
         "groundedness": 87.7,
-        "nature_integration": 40.5
+        "nature_integration": 40.5,
+        "beach_access": 32.8
       },
       "cost_inputs": {
         "median_home_value": 219476,
@@ -13726,7 +13843,8 @@
         "culinary_craft": 78.6,
         "ambient_energy": 46.0,
         "groundedness": 64.4,
-        "nature_integration": 27.8
+        "nature_integration": 27.8,
+        "beach_access": 71.1
       },
       "cost_inputs": {
         "median_home_value": 993008,
@@ -13851,7 +13969,8 @@
         "culinary_craft": 74.6,
         "ambient_energy": 61.7,
         "groundedness": 51.7,
-        "nature_integration": 72.0
+        "nature_integration": 72.0,
+        "beach_access": 76.9
       },
       "cost_inputs": {
         "median_home_value": 1110448,
@@ -13975,7 +14094,8 @@
         "culinary_craft": 68.9,
         "ambient_energy": 54.0,
         "groundedness": 34.8,
-        "nature_integration": 25.5
+        "nature_integration": 25.5,
+        "beach_access": 89.4
       },
       "cost_inputs": {
         "median_home_value": 661403,
@@ -14100,7 +14220,8 @@
         "culinary_craft": 66.2,
         "ambient_energy": 38.4,
         "groundedness": 71.3,
-        "nature_integration": 26.7
+        "nature_integration": 26.7,
+        "beach_access": 12.3
       },
       "cost_inputs": {
         "median_home_value": 427981,
@@ -14224,7 +14345,8 @@
         "culinary_craft": 80.5,
         "ambient_energy": 59.5,
         "groundedness": 83.8,
-        "nature_integration": 71.2
+        "nature_integration": 71.2,
+        "beach_access": 68.0
       },
       "cost_inputs": {
         "median_home_value": 792557,
@@ -14350,7 +14472,8 @@
         "culinary_craft": 37.3,
         "ambient_energy": 18.9,
         "groundedness": 21.1,
-        "nature_integration": 48.8
+        "nature_integration": 48.8,
+        "beach_access": 54.3
       },
       "cost_inputs": {
         "median_home_value": 1453800,
@@ -14476,7 +14599,8 @@
         "culinary_craft": 51.2,
         "ambient_energy": 16.9,
         "groundedness": 61.7,
-        "nature_integration": 14.0
+        "nature_integration": 14.0,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 312524,
@@ -14601,7 +14725,8 @@
         "culinary_craft": 71.0,
         "ambient_energy": 20.3,
         "groundedness": 65.5,
-        "nature_integration": 12.5
+        "nature_integration": 12.5,
+        "beach_access": 36.1
       },
       "cost_inputs": {
         "median_home_value": 262289,
@@ -14726,7 +14851,8 @@
         "culinary_craft": 35.8,
         "ambient_energy": 14.2,
         "groundedness": 32.2,
-        "nature_integration": 26.8
+        "nature_integration": 26.8,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 408977,
@@ -14851,7 +14977,8 @@
         "culinary_craft": 54.9,
         "ambient_energy": 27.0,
         "groundedness": 79.9,
-        "nature_integration": 16.5
+        "nature_integration": 16.5,
+        "beach_access": 20.7
       },
       "cost_inputs": {
         "median_home_value": 71792,
@@ -14975,7 +15102,8 @@
         "culinary_craft": 87.9,
         "ambient_energy": 87.5,
         "groundedness": 89.2,
-        "nature_integration": 28.8
+        "nature_integration": 28.8,
+        "beach_access": 34.8
       },
       "cost_inputs": {
         "median_home_value": 233397,
@@ -15099,7 +15227,8 @@
         "culinary_craft": 65.8,
         "ambient_energy": 72.8,
         "groundedness": 56.1,
-        "nature_integration": 70.4
+        "nature_integration": 70.4,
+        "beach_access": 93.3
       },
       "cost_inputs": {
         "median_home_value": 1283800,
@@ -15223,7 +15352,8 @@
         "culinary_craft": 64.9,
         "ambient_energy": 78.7,
         "groundedness": 62.1,
-        "nature_integration": 37.1
+        "nature_integration": 37.1,
+        "beach_access": 72.7
       },
       "cost_inputs": {
         "median_home_value": 658743,
@@ -15350,7 +15480,8 @@
         "culinary_craft": 65.3,
         "ambient_energy": 69.8,
         "groundedness": 46.7,
-        "nature_integration": 54.5
+        "nature_integration": 54.5,
+        "beach_access": 45.5
       },
       "cost_inputs": {
         "median_home_value": 1029232,
@@ -15474,7 +15605,8 @@
         "culinary_craft": 35.0,
         "ambient_energy": 54.3,
         "groundedness": 24.5,
-        "nature_integration": 23.8
+        "nature_integration": 23.8,
+        "beach_access": 59.8
       },
       "cost_inputs": {
         "median_home_value": 1317508,
@@ -15600,7 +15732,8 @@
         "culinary_craft": 51.3,
         "ambient_energy": 59.3,
         "groundedness": 43.1,
-        "nature_integration": 35.5
+        "nature_integration": 35.5,
+        "beach_access": 49.4
       },
       "cost_inputs": {
         "median_home_value": 953207,
@@ -15726,7 +15859,8 @@
         "culinary_craft": 46.0,
         "ambient_energy": 54.9,
         "groundedness": 33.2,
-        "nature_integration": 49.8
+        "nature_integration": 49.8,
+        "beach_access": 61.1
       },
       "cost_inputs": {
         "median_home_value": 1098110,
@@ -15853,7 +15987,8 @@
         "culinary_craft": 36.4,
         "ambient_energy": 52.3,
         "groundedness": 27.3,
-        "nature_integration": 45.6
+        "nature_integration": 45.6,
+        "beach_access": 60.1
       },
       "cost_inputs": {
         "median_home_value": 1347468,
@@ -15980,7 +16115,8 @@
         "culinary_craft": 22.8,
         "ambient_energy": 29.8,
         "groundedness": 13.6,
-        "nature_integration": 30.8
+        "nature_integration": 30.8,
+        "beach_access": 73.6
       },
       "cost_inputs": {
         "median_home_value": 1818504,
@@ -16107,7 +16243,8 @@
         "culinary_craft": 30.8,
         "ambient_energy": 54.4,
         "groundedness": 27.6,
-        "nature_integration": 30.1
+        "nature_integration": 30.1,
+        "beach_access": 80.1
       },
       "cost_inputs": {
         "median_home_value": 1542142,
@@ -16234,7 +16371,8 @@
         "culinary_craft": 38.1,
         "ambient_energy": 33.3,
         "groundedness": 50.9,
-        "nature_integration": 39.3
+        "nature_integration": 39.3,
+        "beach_access": 69.3
       },
       "cost_inputs": {
         "median_home_value": 914482,
@@ -16360,7 +16498,8 @@
         "culinary_craft": 54.9,
         "ambient_energy": 50.7,
         "groundedness": 12.6,
-        "nature_integration": 49.2
+        "nature_integration": 49.2,
+        "beach_access": 68.2
       },
       "cost_inputs": {
         "median_home_value": 2819435,
@@ -16487,7 +16626,8 @@
         "culinary_craft": 36.0,
         "ambient_energy": 34.8,
         "groundedness": 41.1,
-        "nature_integration": 50.3
+        "nature_integration": 50.3,
+        "beach_access": 76.7
       },
       "cost_inputs": {
         "median_home_value": 1032553,
@@ -16612,7 +16752,8 @@
         "culinary_craft": 25.6,
         "ambient_energy": 30.9,
         "groundedness": 23.7,
-        "nature_integration": 56.3
+        "nature_integration": 56.3,
+        "beach_access": 67.3
       },
       "cost_inputs": {
         "median_home_value": 1597384,
@@ -16736,7 +16877,8 @@
         "culinary_craft": 34.1,
         "ambient_energy": 42.8,
         "groundedness": 17.8,
-        "nature_integration": 56.4
+        "nature_integration": 56.4,
+        "beach_access": 66.1
       },
       "cost_inputs": {
         "median_home_value": 2053731,
@@ -16861,7 +17003,8 @@
         "culinary_craft": 43.6,
         "ambient_energy": 57.5,
         "groundedness": 39.2,
-        "nature_integration": 59.3
+        "nature_integration": 59.3,
+        "beach_access": 72.9
       },
       "cost_inputs": {
         "median_home_value": 1157400,
@@ -16985,7 +17128,8 @@
         "culinary_craft": 65.4,
         "ambient_energy": 77.1,
         "groundedness": 63.9,
-        "nature_integration": 62.0
+        "nature_integration": 62.0,
+        "beach_access": 82.9
       },
       "cost_inputs": {
         "median_home_value": 665110,
@@ -17109,7 +17253,8 @@
         "culinary_craft": 48.5,
         "ambient_energy": 50.4,
         "groundedness": 24.1,
-        "nature_integration": 69.2
+        "nature_integration": 69.2,
+        "beach_access": 60.1
       },
       "cost_inputs": {
         "median_home_value": 1499610,
@@ -17233,7 +17378,8 @@
         "culinary_craft": 45.7,
         "ambient_energy": 54.0,
         "groundedness": 53.5,
-        "nature_integration": 33.5
+        "nature_integration": 33.5,
+        "beach_access": 28.8
       },
       "cost_inputs": {
         "median_home_value": 1052780,
@@ -17357,7 +17503,8 @@
         "culinary_craft": 33.5,
         "ambient_energy": 46.8,
         "groundedness": 51.5,
-        "nature_integration": 36.4
+        "nature_integration": 36.4,
+        "beach_access": 27.3
       },
       "cost_inputs": {
         "median_home_value": 1025993,
@@ -17481,7 +17628,8 @@
         "culinary_craft": 36.0,
         "ambient_energy": 47.1,
         "groundedness": 51.1,
-        "nature_integration": 30.0
+        "nature_integration": 30.0,
+        "beach_access": 37.0
       },
       "cost_inputs": {
         "median_home_value": 869210,
@@ -17605,7 +17753,8 @@
         "culinary_craft": 57.1,
         "ambient_energy": 48.5,
         "groundedness": 55.4,
-        "nature_integration": 42.6
+        "nature_integration": 42.6,
+        "beach_access": 38.2
       },
       "cost_inputs": {
         "median_home_value": 920830,
@@ -17731,7 +17880,8 @@
         "culinary_craft": 45.6,
         "ambient_energy": 54.6,
         "groundedness": 51.0,
-        "nature_integration": 48.3
+        "nature_integration": 48.3,
+        "beach_access": 43.9
       },
       "cost_inputs": {
         "median_home_value": 577442,
@@ -17857,7 +18007,8 @@
         "culinary_craft": 56.8,
         "ambient_energy": 76.8,
         "groundedness": 60.3,
-        "nature_integration": 54.0
+        "nature_integration": 54.0,
+        "beach_access": 75.3
       },
       "cost_inputs": {
         "median_home_value": 649151,
@@ -17982,7 +18133,8 @@
         "culinary_craft": 25.5,
         "ambient_energy": 25.3,
         "groundedness": 24.4,
-        "nature_integration": 54.9
+        "nature_integration": 54.9,
+        "beach_access": 74.8
       },
       "cost_inputs": {
         "median_home_value": 2027780,
@@ -18107,7 +18259,8 @@
         "culinary_craft": 35.3,
         "ambient_energy": 32.8,
         "groundedness": 34.5,
-        "nature_integration": 42.8
+        "nature_integration": 42.8,
+        "beach_access": 78.1
       },
       "cost_inputs": {
         "median_home_value": 1115258,
@@ -18232,7 +18385,8 @@
         "culinary_craft": 34.4,
         "ambient_energy": 46.6,
         "groundedness": 52.3,
-        "nature_integration": 55.5
+        "nature_integration": 55.5,
+        "beach_access": 81.0
       },
       "cost_inputs": {
         "median_home_value": 858767,
@@ -18357,7 +18511,8 @@
         "culinary_craft": 63.2,
         "ambient_energy": 69.7,
         "groundedness": 76.0,
-        "nature_integration": 49.7
+        "nature_integration": 49.7,
+        "beach_access": 79.8
       },
       "cost_inputs": {
         "median_home_value": 310884,
@@ -18481,7 +18636,8 @@
         "culinary_craft": 19.6,
         "ambient_energy": 33.7,
         "groundedness": 52.7,
-        "nature_integration": 62.9
+        "nature_integration": 62.9,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 399032,
@@ -18605,7 +18761,8 @@
         "culinary_craft": 53.0,
         "ambient_energy": 57.0,
         "groundedness": 57.7,
-        "nature_integration": 19.4
+        "nature_integration": 19.4,
+        "beach_access": 19.0
       },
       "cost_inputs": {
         "median_home_value": 240367,
@@ -18729,7 +18886,8 @@
         "culinary_craft": 79.8,
         "ambient_energy": 76.0,
         "groundedness": 24.1,
-        "nature_integration": 66.2
+        "nature_integration": 66.2,
+        "beach_access": 94.6
       },
       "cost_inputs": {
         "median_home_value": 2665074,
@@ -18853,7 +19011,8 @@
         "culinary_craft": 70.4,
         "ambient_energy": 55.5,
         "groundedness": 34.5,
-        "nature_integration": 32.1
+        "nature_integration": 32.1,
+        "beach_access": 85.2
       },
       "cost_inputs": {
         "median_home_value": 1583814,
@@ -18978,7 +19137,8 @@
         "culinary_craft": 49.2,
         "ambient_energy": 41.4,
         "groundedness": 14.5,
-        "nature_integration": 50.7
+        "nature_integration": 50.7,
+        "beach_access": 51.1
       },
       "cost_inputs": {
         "median_home_value": 3172883,
@@ -19104,7 +19264,8 @@
         "culinary_craft": 72.3,
         "ambient_energy": 50.5,
         "groundedness": 33.7,
-        "nature_integration": 49.9
+        "nature_integration": 49.9,
+        "beach_access": 62.7
       },
       "cost_inputs": {
         "median_home_value": 1937963,
@@ -19230,7 +19391,8 @@
         "culinary_craft": 39.3,
         "ambient_energy": 38.6,
         "groundedness": 24.4,
-        "nature_integration": 65.4
+        "nature_integration": 65.4,
+        "beach_access": 65.5
       },
       "cost_inputs": {
         "median_home_value": 1551321,
@@ -19354,7 +19516,8 @@
         "culinary_craft": 57.0,
         "ambient_energy": 56.4,
         "groundedness": 77.5,
-        "nature_integration": 67.9
+        "nature_integration": 67.9,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 290759,
@@ -19478,7 +19641,8 @@
         "culinary_craft": 40.4,
         "ambient_energy": 41.7,
         "groundedness": 59.7,
-        "nature_integration": 69.5
+        "nature_integration": 69.5,
+        "beach_access": 46.1
       },
       "cost_inputs": {
         "median_home_value": 474601,
@@ -19602,7 +19766,8 @@
         "culinary_craft": 12.7,
         "ambient_energy": 27.8,
         "groundedness": 54.5,
-        "nature_integration": 82.0
+        "nature_integration": 82.0,
+        "beach_access": 12.3
       },
       "cost_inputs": {
         "median_home_value": 384648,
@@ -19724,7 +19889,8 @@
         "culinary_craft": 44.9,
         "ambient_energy": 46.8,
         "groundedness": 52.4,
-        "nature_integration": 76.8
+        "nature_integration": 76.8,
+        "beach_access": 33.6
       },
       "cost_inputs": {
         "median_home_value": 464928,
@@ -19846,7 +20012,8 @@
         "culinary_craft": 23.7,
         "ambient_energy": 27.8,
         "groundedness": 42.6,
-        "nature_integration": 67.8
+        "nature_integration": 67.8,
+        "beach_access": 12.9
       },
       "cost_inputs": {
         "median_home_value": 585172,
@@ -19968,7 +20135,8 @@
         "culinary_craft": 44.8,
         "ambient_energy": 31.0,
         "groundedness": 31.5,
-        "nature_integration": 24.8
+        "nature_integration": 24.8,
+        "beach_access": 12.3
       },
       "cost_inputs": {
         "median_home_value": 433107,
@@ -20092,7 +20260,8 @@
         "culinary_craft": 34.0,
         "ambient_energy": 24.9,
         "groundedness": 62.1,
-        "nature_integration": 60.3
+        "nature_integration": 60.3,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 343407,
@@ -20216,7 +20385,8 @@
         "culinary_craft": 35.2,
         "ambient_energy": 26.7,
         "groundedness": 70.6,
-        "nature_integration": 25.4
+        "nature_integration": 25.4,
+        "beach_access": 14.6
       },
       "cost_inputs": {
         "median_home_value": 242637,
@@ -20340,7 +20510,8 @@
         "culinary_craft": 25.2,
         "ambient_energy": 22.9,
         "groundedness": 55.2,
-        "nature_integration": 17.3
+        "nature_integration": 17.3,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 289772,
@@ -20465,7 +20636,8 @@
         "culinary_craft": 31.3,
         "ambient_energy": 22.5,
         "groundedness": 63.4,
-        "nature_integration": 23.5
+        "nature_integration": 23.5,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 204544,
@@ -20589,7 +20761,8 @@
         "culinary_craft": 28.2,
         "ambient_energy": 14.7,
         "groundedness": 68.4,
-        "nature_integration": 19.5
+        "nature_integration": 19.5,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 220714,
@@ -20713,7 +20886,8 @@
         "culinary_craft": 34.2,
         "ambient_energy": 20.3,
         "groundedness": 73.4,
-        "nature_integration": 15.9
+        "nature_integration": 15.9,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 149853,
@@ -20837,7 +21011,8 @@
         "culinary_craft": 25.2,
         "ambient_energy": 23.0,
         "groundedness": 51.3,
-        "nature_integration": 51.9
+        "nature_integration": 51.9,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 368991,
@@ -20961,7 +21136,8 @@
         "culinary_craft": 24.3,
         "ambient_energy": 32.5,
         "groundedness": 57.4,
-        "nature_integration": 34.1
+        "nature_integration": 34.1,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 329233,
@@ -21083,7 +21259,8 @@
         "culinary_craft": 41.7,
         "ambient_energy": 20.7,
         "groundedness": 81.4,
-        "nature_integration": 25.5
+        "nature_integration": 25.5,
+        "beach_access": 12.1
       },
       "cost_inputs": {
         "median_home_value": 128662,
@@ -21207,7 +21384,8 @@
         "culinary_craft": 21.2,
         "ambient_energy": 23.4,
         "groundedness": 39.6,
-        "nature_integration": 16.0
+        "nature_integration": 16.0,
+        "beach_access": 20.6
       },
       "cost_inputs": {
         "median_home_value": 393280,
@@ -21332,7 +21510,8 @@
         "culinary_craft": 14.5,
         "ambient_energy": 16.9,
         "groundedness": 25.0,
-        "nature_integration": 18.8
+        "nature_integration": 18.8,
+        "beach_access": 68.2
       },
       "cost_inputs": {
         "median_home_value": 292917,
@@ -21456,7 +21635,8 @@
         "culinary_craft": 45.9,
         "ambient_energy": 42.4,
         "groundedness": 39.4,
-        "nature_integration": 48.0
+        "nature_integration": 48.0,
+        "beach_access": 88.3
       },
       "cost_inputs": {
         "median_home_value": 442930,
@@ -21578,7 +21758,8 @@
         "culinary_craft": 36.6,
         "ambient_energy": 26.7,
         "groundedness": 38.8,
-        "nature_integration": 27.8
+        "nature_integration": 27.8,
+        "beach_access": 93.3
       },
       "cost_inputs": {
         "median_home_value": 586768,
@@ -21704,7 +21885,8 @@
         "culinary_craft": 23.1,
         "ambient_energy": 28.3,
         "groundedness": 65.1,
-        "nature_integration": 31.6
+        "nature_integration": 31.6,
+        "beach_access": 65.5
       },
       "cost_inputs": {
         "median_home_value": 310406,
@@ -21828,7 +22010,8 @@
         "culinary_craft": 21.9,
         "ambient_energy": 23.1,
         "groundedness": 67.3,
-        "nature_integration": 33.9
+        "nature_integration": 33.9,
+        "beach_access": 30.9
       },
       "cost_inputs": {
         "median_home_value": 277947,
@@ -21952,7 +22135,8 @@
         "culinary_craft": 25.4,
         "ambient_energy": 27.4,
         "groundedness": 54.5,
-        "nature_integration": 32.4
+        "nature_integration": 32.4,
+        "beach_access": 41.0
       },
       "cost_inputs": {
         "median_home_value": 438527,
@@ -22076,7 +22260,8 @@
         "culinary_craft": 20.2,
         "ambient_energy": 27.8,
         "groundedness": 58.5,
-        "nature_integration": 43.4
+        "nature_integration": 43.4,
+        "beach_access": 17.6
       },
       "cost_inputs": {
         "median_home_value": 326679,
@@ -22200,7 +22385,8 @@
         "culinary_craft": 26.6,
         "ambient_energy": 17.0,
         "groundedness": 66.6,
-        "nature_integration": 27.1
+        "nature_integration": 27.1,
+        "beach_access": 23.7
       },
       "cost_inputs": {
         "median_home_value": 216171,
@@ -22324,7 +22510,8 @@
         "culinary_craft": 15.8,
         "ambient_energy": 17.5,
         "groundedness": 46.2,
-        "nature_integration": 46.3
+        "nature_integration": 46.3,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 327938,
@@ -22446,7 +22633,8 @@
         "culinary_craft": 17.9,
         "ambient_energy": 12.8,
         "groundedness": 37.5,
-        "nature_integration": 81.7
+        "nature_integration": 81.7,
+        "beach_access": 58.9
       },
       "cost_inputs": {
         "median_home_value": 455910,
@@ -22570,7 +22758,8 @@
         "culinary_craft": 50.2,
         "ambient_energy": 65.7,
         "groundedness": 33.7,
-        "nature_integration": 65.9
+        "nature_integration": 65.9,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 572932,
@@ -22694,7 +22883,8 @@
         "culinary_craft": 43.4,
         "ambient_energy": 57.2,
         "groundedness": 26.7,
-        "nature_integration": 89.4
+        "nature_integration": 89.4,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 794870,
@@ -22816,7 +23006,8 @@
         "culinary_craft": 38.7,
         "ambient_energy": 44.6,
         "groundedness": 27.0,
-        "nature_integration": 80.1
+        "nature_integration": 80.1,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 1670038,
@@ -22938,7 +23129,8 @@
         "culinary_craft": 44.4,
         "ambient_energy": 41.9,
         "groundedness": 37.6,
-        "nature_integration": 79.3
+        "nature_integration": 79.3,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 673273,
@@ -23060,7 +23252,8 @@
         "culinary_craft": 68.1,
         "ambient_energy": 62.8,
         "groundedness": 15.6,
-        "nature_integration": 73.1
+        "nature_integration": 73.1,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 2308457,
@@ -23182,7 +23375,8 @@
         "culinary_craft": 34.4,
         "ambient_energy": 43.9,
         "groundedness": 14.1,
-        "nature_integration": 78.6
+        "nature_integration": 78.6,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 920121,
@@ -23304,7 +23498,8 @@
         "culinary_craft": 76.2,
         "ambient_energy": 72.2,
         "groundedness": 33.3,
-        "nature_integration": 87.6
+        "nature_integration": 87.6,
+        "beach_access": 14.5
       },
       "cost_inputs": {
         "median_home_value": 544411,
@@ -23426,7 +23621,8 @@
         "culinary_craft": 35.3,
         "ambient_energy": 32.5,
         "groundedness": 43.8,
-        "nature_integration": 72.2
+        "nature_integration": 72.2,
+        "beach_access": 33.0
       },
       "cost_inputs": {
         "median_home_value": 517774,
@@ -23550,7 +23746,8 @@
         "culinary_craft": 67.5,
         "ambient_energy": 67.8,
         "groundedness": 30.6,
-        "nature_integration": 83.1
+        "nature_integration": 83.1,
+        "beach_access": 90.3
       },
       "cost_inputs": {
         "median_home_value": 1365648,
@@ -23674,7 +23871,8 @@
         "culinary_craft": 54.5,
         "ambient_energy": 58.7,
         "groundedness": 27.4,
-        "nature_integration": 82.7
+        "nature_integration": 82.7,
+        "beach_access": 92.2
       },
       "cost_inputs": {
         "median_home_value": 1241274,
@@ -23796,7 +23994,8 @@
         "culinary_craft": 47.5,
         "ambient_energy": 59.8,
         "groundedness": 30.5,
-        "nature_integration": 64.1
+        "nature_integration": 64.1,
+        "beach_access": 28.1
       },
       "cost_inputs": {
         "median_home_value": 839239,
@@ -23920,7 +24119,8 @@
         "culinary_craft": 68.9,
         "ambient_energy": 75.4,
         "groundedness": 11.8,
-        "nature_integration": 72.0
+        "nature_integration": 72.0,
+        "beach_access": 97.9
       },
       "cost_inputs": {
         "median_home_value": 3167933,
@@ -24044,7 +24244,8 @@
         "culinary_craft": 65.3,
         "ambient_energy": 60.3,
         "groundedness": 63.6,
-        "nature_integration": 42.1
+        "nature_integration": 42.1,
+        "beach_access": 12.7
       },
       "cost_inputs": {
         "median_home_value": 346827,
@@ -24168,7 +24369,8 @@
         "culinary_craft": 27.4,
         "ambient_energy": 27.9,
         "groundedness": 50.5,
-        "nature_integration": 37.3
+        "nature_integration": 37.3,
+        "beach_access": 27.1
       },
       "cost_inputs": {
         "median_home_value": 308503,
@@ -24290,7 +24492,8 @@
         "culinary_craft": 50.3,
         "ambient_energy": 63.5,
         "groundedness": 58.9,
-        "nature_integration": 47.9
+        "nature_integration": 47.9,
+        "beach_access": 12.6
       },
       "cost_inputs": {
         "median_home_value": 321333,
@@ -24414,7 +24617,8 @@
         "culinary_craft": 45.8,
         "ambient_energy": 60.6,
         "groundedness": 62.4,
-        "nature_integration": 54.4
+        "nature_integration": 54.4,
+        "beach_access": 12.7
       },
       "cost_inputs": {
         "median_home_value": 328927,
@@ -24536,7 +24740,8 @@
         "culinary_craft": 45.9,
         "ambient_energy": 55.7,
         "groundedness": 67.4,
-        "nature_integration": 41.1
+        "nature_integration": 41.1,
+        "beach_access": 12.0
       },
       "cost_inputs": {
         "median_home_value": 328098,
@@ -24660,7 +24865,8 @@
         "culinary_craft": 30.2,
         "ambient_energy": 46.8,
         "groundedness": 33.5,
-        "nature_integration": 60.9
+        "nature_integration": 60.9,
+        "beach_access": 14.1
       },
       "cost_inputs": {
         "median_home_value": 414713,
@@ -24782,7 +24988,8 @@
         "culinary_craft": 78.4,
         "ambient_energy": 73.7,
         "groundedness": 43.5,
-        "nature_integration": 77.0
+        "nature_integration": 77.0,
+        "beach_access": 90.1
       },
       "cost_inputs": {
         "median_home_value": 1080621,
@@ -24906,7 +25113,8 @@
         "culinary_craft": 64.9,
         "ambient_energy": 58.8,
         "groundedness": 53.6,
-        "nature_integration": 78.0
+        "nature_integration": 78.0,
+        "beach_access": 84.8
       },
       "cost_inputs": {
         "median_home_value": 449393,

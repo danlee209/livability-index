@@ -87,7 +87,12 @@ describe('scoring engine', () => {
     const hardSum =
       w.economic_gravity + w.connectivity + w.family_raising + w.civic_floor + w.climate_risk;
     const vibeSum =
-      w.streetscape + w.culinary_craft + w.ambient_energy + w.groundedness + w.nature_integration;
+      w.streetscape +
+      w.culinary_craft +
+      w.ambient_energy +
+      w.groundedness +
+      w.nature_integration +
+      w.beach_access;
     expect(hardSum).toBeCloseTo(0.5, 10);
     expect(vibeSum).toBeCloseTo(0.5, 10);
   });
@@ -104,6 +109,7 @@ describe('scoring engine', () => {
       ambient_energy: 5,
       groundedness: 5,
       nature_integration: 5,
+      beach_access: 5,
     });
 
     const balanced = makeMockCity('balanced', {
@@ -117,6 +123,7 @@ describe('scoring engine', () => {
       ambient_energy: 70,
       groundedness: 70,
       nature_integration: 70,
+      beach_access: 70,
     }, 500000);
 
     // Same arithmetic mean (70), but lopsided (95s and 20s)
@@ -131,6 +138,7 @@ describe('scoring engine', () => {
       ambient_energy: 20,
       groundedness: 20,
       nature_integration: 20,
+      beach_access: 20,
     }, 500000);
 
     const qBal = weightedGeometricMean(balanced.scores, equalWeights);

@@ -184,7 +184,7 @@ export function CityTable({
                 : 'bg-white text-[#57534E] border-[#D4CEC2] hover:border-[#141413] hover:text-[#141413]'
             }`}
           >
-            {showAllPillars ? 'Compact View' : 'Show All 10 Pillars'}
+            {showAllPillars ? 'Compact View' : 'Show All 11 Pillars'}
           </button>
 
           {compareIds.length > 0 && (
