@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at_utc": "2026-12-29T02:12:56.411391+00:00",
+    "generated_at_utc": "2026-12-29T02:14:24.712130+00:00",
     "universe_size": 200,
     "vibe_mode": "elo_full_tournament",
     "default_mortgage_rate": 0.065,
@@ -24,8 +24,8 @@
       },
       {
         "key": "family_raising",
-        "label": "Raising Kids",
-        "shortLabel": "Kids",
+        "label": "Raising Young Kids",
+        "shortLabel": "Young Kids",
         "group": "hard",
         "defaultWeight": 13,
         "defaultSlider": 9
@@ -172,7 +172,7 @@
       "scores": {
         "economic_gravity": 98.1,
         "connectivity": 85.5,
-        "family_raising": 71.6,
+        "family_raising": 85.4,
         "civic_floor": 54.8,
         "climate_risk": 31.1,
         "streetscape": 84.7,
@@ -271,7 +271,7 @@
           "opponent_id": "annapolis-md",
           "opponent_name": "Annapolis, MD",
           "outcome": "WIN",
-          "reason": "Montclair is a premier calibration anchor for raising kids, offering exceptional pedestrian infrastructure, top schools, and strong community enrichment.",
+          "reason": "Montclair offers superior pedestrian infrastructure, a high concentration of independent family amenities, and exceptional proximity to the New York metro area's childcare and cultural resources.",
           "source": "elo_gemini"
         }
       ],
@@ -300,7 +300,7 @@
       "scores": {
         "economic_gravity": 97.6,
         "connectivity": 87.2,
-        "family_raising": 62.8,
+        "family_raising": 65.1,
         "civic_floor": 53.6,
         "climate_risk": 27.0,
         "streetscape": 62.8,
@@ -399,7 +399,7 @@
           "opponent_id": "arlington-ma",
           "opponent_name": "Arlington, MA",
           "outcome": "LOSS",
-          "reason": "Arlington offers exceptional public schools, high pedestrian connectivity, dense park access, and a safe community well-suited for raising children.",
+          "reason": "Arlington offers much higher POI density, superior park access, and a more robust pedestrian-friendly environment ideal for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -428,7 +428,7 @@
       "scores": {
         "economic_gravity": 86.0,
         "connectivity": 82.7,
-        "family_raising": 86.4,
+        "family_raising": 87.2,
         "civic_floor": 83.3,
         "climate_risk": 31.8,
         "streetscape": 76.6,
@@ -524,7 +524,7 @@
           "opponent_id": "albany-ny",
           "opponent_name": "Albany, NY",
           "outcome": "WIN",
-          "reason": "Brookline is an explicit calibration anchor for this pillar, offering exceptional public schools, high pedestrian safety, and vast park access.",
+          "reason": "Brookline is an explicit calibration anchor for this pillar, offering exceptional pedestrian infrastructure, numerous parks, and unmatched early childhood livability.",
           "source": "elo_gemini"
         }
       ],
@@ -553,7 +553,7 @@
       "scores": {
         "economic_gravity": 73.9,
         "connectivity": 78.4,
-        "family_raising": 71.1,
+        "family_raising": 73.0,
         "civic_floor": 66.6,
         "climate_risk": 21.3,
         "streetscape": 60.4,
@@ -649,7 +649,7 @@
           "opponent_id": "columbus-oh",
           "opponent_name": "Columbus, OH",
           "outcome": "WIN",
-          "reason": "Ardmore offers exceptional suburban school quality, high pedestrian safety, and numerous family-friendly parks well-suited for raising children.",
+          "reason": "Ardmore offers superior pedestrian infrastructure, a higher density of walkable core POIs, and a dense Main Line community ideal for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -678,7 +678,7 @@
       "scores": {
         "economic_gravity": 80.8,
         "connectivity": 89.2,
-        "family_raising": 81.7,
+        "family_raising": 78.8,
         "civic_floor": 70.9,
         "climate_risk": 25.8,
         "streetscape": 52.8,
@@ -776,7 +776,7 @@
           "opponent_id": "arlington-va",
           "opponent_name": "Arlington, VA",
           "outcome": "LOSS",
-          "reason": "Arlington offers exceptional school quality, slightly superior park access, and extensive kid-friendly urban autonomy within a robust family-oriented community.",
+          "reason": "Arlington offers superior park access with a higher ParkScore of 92 and more neighborhood parks for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -805,7 +805,7 @@
       "scores": {
         "economic_gravity": 85.4,
         "connectivity": 85.8,
-        "family_raising": 84.2,
+        "family_raising": 74.3,
         "civic_floor": 83.5,
         "climate_risk": 23.4,
         "streetscape": 58.8,
@@ -902,7 +902,7 @@
           "opponent_id": "buffalo-ny",
           "opponent_name": "Buffalo, NY",
           "outcome": "WIN",
-          "reason": "Hinsdale is an elite calibration anchor suburb offering exceptional safety, top-tier schools, and ideal family housing for raising kids.",
+          "reason": "Hinsdale offers an exceptionally safe, highly walkable downtown with top-tier suburban amenities and schools, making it ideal for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -931,7 +931,7 @@
       "scores": {
         "economic_gravity": 98.0,
         "connectivity": 67.7,
-        "family_raising": 89.3,
+        "family_raising": 92.5,
         "civic_floor": 78.7,
         "climate_risk": 48.1,
         "streetscape": 84.9,
@@ -1028,7 +1028,7 @@
           "opponent_id": "birmingham-al",
           "opponent_name": "Birmingham, AL",
           "outcome": "WIN",
-          "reason": "Mill Valley offers exceptional safety, outstanding schools, high pedestrian connectivity, and abundant parks, heavily outperforming Birmingham for raising children.",
+          "reason": "Mill Valley offers exceptional park access, high pedestrian walkability, and proximity to the Bay Area's strong family-friendly resources.",
           "source": "elo_gemini"
         }
       ],
@@ -1057,7 +1057,7 @@
       "scores": {
         "economic_gravity": 97.2,
         "connectivity": 88.8,
-        "family_raising": 83.0,
+        "family_raising": 76.4,
         "civic_floor": 75.4,
         "climate_risk": 30.7,
         "streetscape": 73.2,
@@ -1156,7 +1156,7 @@
           "opponent_id": "albuquerque-nm",
           "opponent_name": "Albuquerque, NM",
           "outcome": "WIN",
-          "reason": "Larchmont offers exceptional public schools, high pedestrian safety, and strong kid autonomy within the affluent New York metro area.",
+          "reason": "Larchmont offers a highly walkable, affluent rail-suburb environment with exceptional pedestrian infrastructure and proximity to New York City's unmatched family resources.",
           "source": "elo_gemini"
         }
       ],
@@ -1185,7 +1185,7 @@
       "scores": {
         "economic_gravity": 95.9,
         "connectivity": 85.5,
-        "family_raising": 82.7,
+        "family_raising": 80.3,
         "civic_floor": 75.1,
         "climate_risk": 29.2,
         "streetscape": 66.8,
@@ -1282,8 +1282,8 @@
           "pillar": "family_raising",
           "opponent_id": "boston-ma",
           "opponent_name": "Boston, MA",
-          "outcome": "WIN",
-          "reason": "Madison offers a classic NYC-commuter rail suburb environment with exceptional safety, community feel, and high-performing schools tailored for raising children.",
+          "outcome": "LOSS",
+          "reason": "Boston offers superior stroller-friendly walkability, higher ParkScore, abundant pediatric access, and a dense network of child-centric urban amenities.",
           "source": "elo_gemini"
         }
       ],
@@ -1312,7 +1312,7 @@
       "scores": {
         "economic_gravity": 95.5,
         "connectivity": 88.0,
-        "family_raising": 67.6,
+        "family_raising": 63.7,
         "civic_floor": 63.4,
         "climate_risk": 24.9,
         "streetscape": 45.3,
@@ -1410,7 +1410,7 @@
           "opponent_id": "albany-ny",
           "opponent_name": "Albany, NY",
           "outcome": "WIN",
-          "reason": "Metuchen offers a classic, highly walkable transit-suburb environment with exceptional regional schooling access and strong family community infrastructure.",
+          "reason": "Metuchen offers a highly walkable, dense transit-oriented downtown and exceptional access to New York metro pediatric and family resources.",
           "source": "elo_gemini"
         }
       ],
@@ -1439,7 +1439,7 @@
       "scores": {
         "economic_gravity": 73.0,
         "connectivity": 76.5,
-        "family_raising": 65.9,
+        "family_raising": 70.0,
         "civic_floor": 58.9,
         "climate_risk": 22.5,
         "streetscape": 65.2,
@@ -1534,8 +1534,8 @@
           "pillar": "family_raising",
           "opponent_id": "brooklyn-ny",
           "opponent_name": "Brooklyn (NYC), NY",
-          "outcome": "WIN",
-          "reason": "Media offers superior family-sized housing affordability, safer pedestrian autonomy, and a classic suburban community well-suited for raising children.",
+          "outcome": "LOSS",
+          "reason": "Brooklyn offers superior stroller-friendly walkability, extensive pediatric access, universal Pre-K programs, and unmatched dense neighborhood park and museum networks for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -1564,7 +1564,7 @@
       "scores": {
         "economic_gravity": 74.2,
         "connectivity": 81.9,
-        "family_raising": 55.9,
+        "family_raising": 67.4,
         "civic_floor": 43.9,
         "climate_risk": 21.8,
         "streetscape": 59.5,
@@ -1660,7 +1660,7 @@
           "opponent_id": "bloomington-in",
           "opponent_name": "Bloomington, IN",
           "outcome": "WIN",
-          "reason": "Collingswood offers exceptional pedestrian safety, high walkability, and proximity to regional amenities like Philadelphia within a tight-knit family suburb.",
+          "reason": "Collingswood offers exceptional pedestrian infrastructure and independent shops within the Philadelphia metro, making daily stroller errands exceptionally convenient for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -1689,7 +1689,7 @@
       "scores": {
         "economic_gravity": 86.5,
         "connectivity": 92.2,
-        "family_raising": 65.9,
+        "family_raising": 84.1,
         "civic_floor": 54.2,
         "climate_risk": 24.4,
         "streetscape": 75.6,
@@ -1786,7 +1786,7 @@
           "opponent_id": "albany-ny",
           "opponent_name": "Albany, NY",
           "outcome": "WIN",
-          "reason": "Evanston offers exceptional public schools, highly walkable neighborhoods, and extensive park access, making it an ideal environment for raising children.",
+          "reason": "Evanston offers superior pedestrian connectivity, higher ParkScore, and dense amenities well-suited for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -1815,7 +1815,7 @@
       "scores": {
         "economic_gravity": 63.9,
         "connectivity": 56.5,
-        "family_raising": 59.0,
+        "family_raising": 52.7,
         "civic_floor": 57.9,
         "climate_risk": 28.7,
         "streetscape": 49.0,
@@ -1911,7 +1911,7 @@
           "opponent_id": "bronxville-ny",
           "opponent_name": "Bronxville, NY",
           "outcome": "LOSS",
-          "reason": "Bronxville offers exceptional public schools, high pedestrian safety, and a compact, walkable village center ideal for raising kids.",
+          "reason": "Bronxville offers exceptional stroller-friendly walkability, dense urban village amenities, and proximity to New York City's unmatched pediatric and cultural resources.",
           "source": "elo_gemini"
         }
       ],
@@ -1940,7 +1940,7 @@
       "scores": {
         "economic_gravity": 81.2,
         "connectivity": 91.5,
-        "family_raising": 62.6,
+        "family_raising": 72.6,
         "civic_floor": 57.3,
         "climate_risk": 28.5,
         "streetscape": 59.9,
@@ -2035,8 +2035,8 @@
           "pillar": "family_raising",
           "opponent_id": "brooklyn-ny",
           "opponent_name": "Brooklyn (NYC), NY",
-          "outcome": "WIN",
-          "reason": "Decatur offers superior family housing practicality, better yard space, and excellent local schools compared to dense urban Brooklyn.",
+          "outcome": "LOSS",
+          "reason": "Brooklyn offers exceptional stroller-friendly walkability, dense playgrounds, universal Pre-K, and unmatched access to child-centric cultural amenities without needing a car.",
           "source": "elo_gemini"
         }
       ],
@@ -2065,7 +2065,7 @@
       "scores": {
         "economic_gravity": 96.5,
         "connectivity": 88.3,
-        "family_raising": 84.9,
+        "family_raising": 78.3,
         "civic_floor": 77.7,
         "climate_risk": 28.4,
         "streetscape": 65.5,
@@ -2163,7 +2163,7 @@
           "opponent_id": "arlington-ma",
           "opponent_name": "Arlington, MA",
           "outcome": "LOSS",
-          "reason": "Arlington offers exceptional child-friendly infrastructure, high-performing Boston-area schools, and dense walkable amenities slightly more accessible than Summit.",
+          "reason": "Arlington offers superior park accessibility and pedestrian infrastructure within the Boston metro area, making it exceptionally stroller-friendly for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -2192,7 +2192,7 @@
       "scores": {
         "economic_gravity": 97.3,
         "connectivity": 87.5,
-        "family_raising": 89.9,
+        "family_raising": 72.9,
         "civic_floor": 79.5,
         "climate_risk": 21.9,
         "streetscape": 68.3,
@@ -2290,8 +2290,8 @@
           "pillar": "family_raising",
           "opponent_id": "ardmore-pa",
           "opponent_name": "Ardmore, PA",
-          "outcome": "WIN",
-          "reason": "Ridgewood offers exceptional public schools, high pedestrian connectivity, and family-oriented amenities that rival top-tier northeastern childhood-raising suburbs.",
+          "outcome": "LOSS",
+          "reason": "Ardmore offers slightly better urban density, a higher independent merchant ratio, and a more accessible median home price for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -2320,7 +2320,7 @@
       "scores": {
         "economic_gravity": 99.9,
         "connectivity": 96.2,
-        "family_raising": 53.9,
+        "family_raising": 89.5,
         "civic_floor": 50.4,
         "climate_risk": 21.9,
         "streetscape": 80.9,
@@ -2418,8 +2418,8 @@
           "pillar": "family_raising",
           "opponent_id": "berkeley-ca",
           "opponent_name": "Berkeley, CA",
-          "outcome": "LOSS",
-          "reason": "Berkeley offers superior spatial layout with more extensive parks, higher ParkScore, and excellent educational and cultural enrichment for children.",
+          "outcome": "WIN",
+          "reason": "Hoboken offers exceptionally dense, flat, stroller-friendly urbanism with abundant parks, playgrounds, and car-free convenience ideal for raising toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -2448,7 +2448,7 @@
       "scores": {
         "economic_gravity": 97.7,
         "connectivity": 88.6,
-        "family_raising": 89.4,
+        "family_raising": 80.1,
         "civic_floor": 82.1,
         "climate_risk": 27.0,
         "streetscape": 78.4,
@@ -2546,8 +2546,8 @@
           "pillar": "family_raising",
           "opponent_id": "berkeley-ca",
           "opponent_name": "Berkeley, CA",
-          "outcome": "WIN",
-          "reason": "Bronxville offers exceptional public schools, high safety, and a walkable village environment ideal for raising children.",
+          "outcome": "LOSS",
+          "reason": "Berkeley offers superior urban walkability, a higher density of parks and independent amenities, and exceptional access to Bay Area family resources.",
           "source": "elo_gemini"
         }
       ],
@@ -2576,7 +2576,7 @@
       "scores": {
         "economic_gravity": 95.9,
         "connectivity": 87.9,
-        "family_raising": 67.6,
+        "family_raising": 76.4,
         "civic_floor": 61.0,
         "climate_risk": 30.5,
         "streetscape": 61.9,
@@ -2675,7 +2675,7 @@
           "opponent_id": "arlington-va",
           "opponent_name": "Arlington, VA",
           "outcome": "LOSS",
-          "reason": "Arlington offers exceptional ParkScore, top-tier schools, high walkability, and strong family community infrastructure in the Washington metro area.",
+          "reason": "Arlington offers exceptional ParkScore, dense urban village walkability, universal preschool options, and outstanding pedestrian infrastructure for families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -2704,7 +2704,7 @@
       "scores": {
         "economic_gravity": 96.1,
         "connectivity": 87.9,
-        "family_raising": 85.7,
+        "family_raising": 80.2,
         "civic_floor": 83.7,
         "climate_risk": 29.6,
         "streetscape": 69.0,
@@ -2803,7 +2803,7 @@
           "opponent_id": "anchorage-ak",
           "opponent_name": "Anchorage, AK",
           "outcome": "WIN",
-          "reason": "Rye offers exceptional public schools, high pedestrian connectivity, and a safe, affluent suburban environment ideal for raising children.",
+          "reason": "Rye offers superior pedestrian infrastructure and affluent suburban amenities ideal for families with young children in the New York metro area.",
           "source": "elo_gemini"
         }
       ],
@@ -2832,7 +2832,7 @@
       "scores": {
         "economic_gravity": 91.6,
         "connectivity": 71.4,
-        "family_raising": 90.2,
+        "family_raising": 70.6,
         "civic_floor": 84.0,
         "climate_risk": 52.5,
         "streetscape": 53.6,
@@ -2929,7 +2929,7 @@
           "opponent_id": "albany-ny",
           "opponent_name": "Albany, NY",
           "outcome": "WIN",
-          "reason": "Westport offers elite public schools, exceptional safety, and abundant family-oriented parks, significantly outperforming Albany in child-rearing infrastructure.",
+          "reason": "Westport offers exceptional family infrastructure, higher ParkScores, superior pedestrian proxies, and top-tier educational resources ideal for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -2958,7 +2958,7 @@
       "scores": {
         "economic_gravity": 86.1,
         "connectivity": 84.0,
-        "family_raising": 76.0,
+        "family_raising": 99.0,
         "civic_floor": 60.9,
         "climate_risk": 29.8,
         "streetscape": 87.9,
@@ -3051,10 +3051,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "atlanta-ga",
-          "opponent_name": "Atlanta, GA",
+          "opponent_id": "ann-arbor-mi",
+          "opponent_name": "Ann Arbor, MI",
           "outcome": "WIN",
-          "reason": "Cambridge offers superior public education, higher pedestrian safety, and exceptional child autonomy compared to Atlanta.",
+          "reason": "Cambridge offers superior stroller-friendly walkability, extensive pediatric access, universal early education programs, and exceptional density of parks compared to Ann Arbor.",
           "source": "elo_gemini"
         }
       ],
@@ -3083,7 +3083,7 @@
       "scores": {
         "economic_gravity": 86.1,
         "connectivity": 83.0,
-        "family_raising": 57.7,
+        "family_raising": 89.0,
         "civic_floor": 50.8,
         "climate_risk": 31.6,
         "streetscape": 79.1,
@@ -3178,8 +3178,8 @@
           "pillar": "family_raising",
           "opponent_id": "ann-arbor-mi",
           "opponent_name": "Ann Arbor, MI",
-          "outcome": "LOSS",
-          "reason": "Ann Arbor offers superior family-sized housing practicality, a high ParkScore of 90, and exceptional kid autonomy compared to denser Somerville.",
+          "outcome": "WIN",
+          "reason": "Somerville offers superior dense urban walkability, exceptional pedestrian streetscape access, and proximity to Boston's unmatched pediatric and early childhood resources.",
           "source": "elo_gemini"
         }
       ],
@@ -3208,7 +3208,7 @@
       "scores": {
         "economic_gravity": 85.3,
         "connectivity": 80.1,
-        "family_raising": 90.6,
+        "family_raising": 95.6,
         "civic_floor": 82.7,
         "climate_risk": 29.0,
         "streetscape": 74.0,
@@ -3304,7 +3304,7 @@
           "opponent_id": "bethesda-md",
           "opponent_name": "Bethesda, MD",
           "outcome": "WIN",
-          "reason": "Newton offers exceptional public schools, high pedestrian connectivity, and a quintessential New England family-oriented community environment.",
+          "reason": "Newton offers superior pedestrian infrastructure, a higher ParkScore, and closer proximity to Boston's unmatched pediatric healthcare and early childhood resources.",
           "source": "elo_gemini"
         }
       ],
@@ -3333,7 +3333,7 @@
       "scores": {
         "economic_gravity": 74.0,
         "connectivity": 77.5,
-        "family_raising": 80.5,
+        "family_raising": 72.8,
         "civic_floor": 71.7,
         "climate_risk": 21.4,
         "streetscape": 63.7,
@@ -3428,8 +3428,8 @@
           "pillar": "family_raising",
           "opponent_id": "boston-ma",
           "opponent_name": "Boston, MA",
-          "outcome": "WIN",
-          "reason": "Narberth offers an exceptionally safe, walkable suburban environment with top-tier schools and family housing, perfectly tailored for raising children.",
+          "outcome": "LOSS",
+          "reason": "Boston offers superior stroller-friendly walkability, higher density of diverse child-friendly amenities, and exceptional pedestrian and park infrastructure.",
           "source": "elo_gemini"
         }
       ],
@@ -3458,7 +3458,7 @@
       "scores": {
         "economic_gravity": 73.3,
         "connectivity": 75.0,
-        "family_raising": 81.2,
+        "family_raising": 71.7,
         "civic_floor": 77.9,
         "climate_risk": 22.0,
         "streetscape": 67.5,
@@ -3553,8 +3553,8 @@
           "pillar": "family_raising",
           "opponent_id": "ardmore-pa",
           "opponent_name": "Ardmore, PA",
-          "outcome": "WIN",
-          "reason": "Swarthmore offers exceptional kid autonomy with higher pedestrian connectivity, a higher ParkScore, and a tight-knit college-town community ideal for families.",
+          "outcome": "LOSS",
+          "reason": "Ardmore offers a denser commercial core with more POIs, better independent retail, and robust suburban-urban amenities well-suited for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -3583,7 +3583,7 @@
       "scores": {
         "economic_gravity": 81.0,
         "connectivity": 88.6,
-        "family_raising": 63.8,
+        "family_raising": 83.5,
         "civic_floor": 53.5,
         "climate_risk": 25.5,
         "streetscape": 67.7,
@@ -3681,7 +3681,7 @@
           "opponent_id": "arlington-va",
           "opponent_name": "Arlington, VA",
           "outcome": "LOSS",
-          "reason": "Arlington offers superior public school quality, exceptional park access with a top-tier ParkScore, and a highly walkable, safe environment for families.",
+          "reason": "Arlington offers exceptional ParkScore performance, high pedestrian density, and robust urban amenities tailored for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -3710,7 +3710,7 @@
       "scores": {
         "economic_gravity": 80.7,
         "connectivity": 89.5,
-        "family_raising": 60.7,
+        "family_raising": 82.1,
         "civic_floor": 52.9,
         "climate_risk": 31.2,
         "streetscape": 73.8,
@@ -3808,7 +3808,7 @@
           "opponent_id": "athens-ga",
           "opponent_name": "Athens, GA",
           "outcome": "WIN",
-          "reason": "Alexandria offers exceptional public schools, high pedestrian connectivity, dense parks, and a safer, highly family-oriented suburban-urban environment near DC.",
+          "reason": "Alexandria offers superior stroller-friendly walkability, higher density of family amenities, and exceptional pedestrian infrastructure compared to Athens.",
           "source": "elo_gemini"
         }
       ],
@@ -3837,7 +3837,7 @@
       "scores": {
         "economic_gravity": 81.3,
         "connectivity": 91.3,
-        "family_raising": 81.3,
+        "family_raising": 96.5,
         "civic_floor": 70.6,
         "climate_risk": 34.6,
         "streetscape": 60.5,
@@ -3935,7 +3935,7 @@
           "opponent_id": "baltimore-md",
           "opponent_name": "Baltimore, MD",
           "outcome": "WIN",
-          "reason": "Arlington offers vastly superior public schools, exceptional pedestrian safety, high park scores, and a secure family-oriented suburban environment compared to Baltimore.",
+          "reason": "Arlington offers exceptional family-friendly infrastructure, top-tier ParkScore, and highly walkable, safe neighborhoods well-suited for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -3964,7 +3964,7 @@
       "scores": {
         "economic_gravity": 87.2,
         "connectivity": 92.8,
-        "family_raising": 64.7,
+        "family_raising": 88.1,
         "civic_floor": 50.9,
         "climate_risk": 22.0,
         "streetscape": 77.4,
@@ -4060,8 +4060,8 @@
           "pillar": "family_raising",
           "opponent_id": "arlington-ma",
           "opponent_name": "Arlington, MA",
-          "outcome": "LOSS",
-          "reason": "Arlington offers exceptional Massachusetts public schools, high pedestrian safety, and numerous parks, making it an ideal environment for raising children.",
+          "outcome": "WIN",
+          "reason": "Oak Park offers exceptional walkability, dense urban parks, and superior family infrastructure at a more accessible median home price than Arlington.",
           "source": "elo_gemini"
         }
       ],
@@ -4090,7 +4090,7 @@
       "scores": {
         "economic_gravity": 86.1,
         "connectivity": 85.8,
-        "family_raising": 74.0,
+        "family_raising": 68.8,
         "civic_floor": 68.3,
         "climate_risk": 22.3,
         "streetscape": 55.8,
@@ -4187,7 +4187,7 @@
           "opponent_id": "bellingham-wa",
           "opponent_name": "Bellingham, WA",
           "outcome": "WIN",
-          "reason": "La Grange offers exceptional public schools, highly walkable family neighborhoods, and direct commuter rail access to Chicago's enrichment opportunities.",
+          "reason": "La Grange offers exceptional Chicago-area suburban family infrastructure, highly walkable historic downtown core, and excellent pediatric access within a tight-knit community.",
           "source": "elo_gemini"
         }
       ],
@@ -4216,7 +4216,7 @@
       "scores": {
         "economic_gravity": 82.7,
         "connectivity": 86.2,
-        "family_raising": 83.6,
+        "family_raising": 67.3,
         "civic_floor": 77.4,
         "climate_risk": 23.9,
         "streetscape": 42.1,
@@ -4312,8 +4312,8 @@
           "pillar": "family_raising",
           "opponent_id": "bellingham-wa",
           "opponent_name": "Bellingham, WA",
-          "outcome": "WIN",
-          "reason": "Naperville offers exceptional public schools, highly family-oriented neighborhoods, excellent parks, and high safety, making it an ideal environment for raising children.",
+          "outcome": "LOSS",
+          "reason": "Bellingham offers a superior ParkScore, higher pedestrian proxy, and vibrant outdoor access well-suited for young families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -4342,7 +4342,7 @@
       "scores": {
         "economic_gravity": 61.0,
         "connectivity": 68.8,
-        "family_raising": 60.2,
+        "family_raising": 62.2,
         "civic_floor": 51.4,
         "climate_risk": 40.7,
         "streetscape": 56.9,
@@ -4437,8 +4437,8 @@
           "pillar": "family_raising",
           "opponent_id": "boston-ma",
           "opponent_name": "Boston, MA",
-          "outcome": "WIN",
-          "reason": "Shaker Heights offers exceptional family-sized housing, outstanding public schools, and a tight-knit family-oriented community ideally suited for raising children.",
+          "outcome": "LOSS",
+          "reason": "Boston offers superior stroller-friendly walkability, higher density of family amenities, and exceptional pedestrian infrastructure compared to Shaker Heights.",
           "source": "elo_gemini"
         }
       ],
@@ -4467,7 +4467,7 @@
       "scores": {
         "economic_gravity": 75.7,
         "connectivity": 64.5,
-        "family_raising": 46.1,
+        "family_raising": 45.0,
         "civic_floor": 51.8,
         "climate_risk": 23.7,
         "streetscape": 28.0,
@@ -4563,7 +4563,7 @@
           "opponent_id": "brookline-ma",
           "opponent_name": "Brookline, MA",
           "outcome": "LOSS",
-          "reason": "Brookline offers exceptional public schools, highly walkable neighborhoods with high kid autonomy, and a dense network of parks.",
+          "reason": "Brookline offers exceptional pedestrian safety, high park density, and superior stroller-friendly urbanism compared to Royal Oak.",
           "source": "elo_gemini"
         }
       ],
@@ -4592,7 +4592,7 @@
       "scores": {
         "economic_gravity": 98.4,
         "connectivity": 85.4,
-        "family_raising": 62.3,
+        "family_raising": 89.3,
         "civic_floor": 49.8,
         "climate_risk": 45.8,
         "streetscape": 79.7,
@@ -4689,8 +4689,8 @@
           "pillar": "family_raising",
           "opponent_id": "arlington-ma",
           "opponent_name": "Arlington, MA",
-          "outcome": "LOSS",
-          "reason": "Arlington offers exceptional New England public schools, high kid autonomy, and slightly more attainable family housing than Berkeley.",
+          "outcome": "WIN",
+          "reason": "Berkeley offers superior pedestrian infrastructure, higher density of independent amenities, and an exceptional urban family community ideally suited for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -4719,7 +4719,7 @@
       "scores": {
         "economic_gravity": 97.4,
         "connectivity": 77.9,
-        "family_raising": 70.1,
+        "family_raising": 71.0,
         "civic_floor": 61.1,
         "climate_risk": 57.9,
         "streetscape": 56.6,
@@ -4814,10 +4814,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "cincinnati-oh",
-          "opponent_name": "Cincinnati, OH",
-          "outcome": "WIN",
-          "reason": "Burlingame offers exceptional public schools, high safety, walkable neighborhoods, and strong family-oriented infrastructure in the Bay Area.",
+          "opponent_id": "burlington-vt",
+          "opponent_name": "Burlington, VT",
+          "outcome": "LOSS",
+          "reason": "Burlington offers superior walkable park access, a higher independent POI density, and a family-friendly community at a much more accessible price point.",
           "source": "elo_gemini"
         }
       ],
@@ -4846,7 +4846,7 @@
       "scores": {
         "economic_gravity": 95.1,
         "connectivity": 78.6,
-        "family_raising": 89.5,
+        "family_raising": 91.3,
         "civic_floor": 74.3,
         "climate_risk": 41.8,
         "streetscape": 50.2,
@@ -4944,7 +4944,7 @@
           "opponent_id": "collingswood-nj",
           "opponent_name": "Collingswood, NJ",
           "outcome": "WIN",
-          "reason": "Palo Alto offers exceptional public schools, high safety, incredible kid autonomy, and extensive park access, surpassing Collingswood despite the high cost.",
+          "reason": "Palo Alto offers superior park access, higher pedestrian infrastructure scores, and exceptional resources for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -4973,7 +4973,7 @@
       "scores": {
         "economic_gravity": 91.3,
         "connectivity": 87.2,
-        "family_raising": 41.3,
+        "family_raising": 65.9,
         "civic_floor": 36.7,
         "climate_risk": 40.2,
         "streetscape": 66.7,
@@ -5070,7 +5070,7 @@
           "opponent_id": "bryn-mawr-pa",
           "opponent_name": "Bryn Mawr, PA",
           "outcome": "LOSS",
-          "reason": "Bryn Mawr offers exceptional public school systems, high walkability, and a tight-knit family-oriented community ideal for raising children.",
+          "reason": "Bryn Mawr offers superior stroller-friendly walkability, a dense Main Line transit-oriented village core, and exceptional educational and pediatric access for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -5099,7 +5099,7 @@
       "scores": {
         "economic_gravity": 86.1,
         "connectivity": 66.1,
-        "family_raising": 72.3,
+        "family_raising": 69.2,
         "civic_floor": 60.4,
         "climate_risk": 39.2,
         "streetscape": 55.4,
@@ -5194,8 +5194,8 @@
           "pillar": "family_raising",
           "opponent_id": "ardmore-pa",
           "opponent_name": "Ardmore, PA",
-          "outcome": "WIN",
-          "reason": "Edmonds offers superior park access, a higher ParkScore, and an exceptional family-friendly Pacific Northwest environment for raising children.",
+          "outcome": "LOSS",
+          "reason": "Ardmore offers a slightly denser, more walkable Main Line rail suburb core with high independent business density and strong regional pediatric access.",
           "source": "elo_gemini"
         }
       ],
@@ -5224,7 +5224,7 @@
       "scores": {
         "economic_gravity": 69.5,
         "connectivity": 53.1,
-        "family_raising": 35.6,
+        "family_raising": 37.9,
         "civic_floor": 37.1,
         "climate_risk": 30.4,
         "streetscape": 22.7,
@@ -5320,7 +5320,7 @@
           "opponent_id": "flagstaff-az",
           "opponent_name": "Flagstaff, AZ",
           "outcome": "LOSS",
-          "reason": "Flagstaff offers superior park access, a higher ParkScore, and greater kid autonomy in a scenic mountain setting.",
+          "reason": "Flagstaff offers significantly higher park density, a superior ParkScore, and better pedestrian infrastructure for young families compared to Raleigh.",
           "source": "elo_gemini"
         }
       ],
@@ -5349,7 +5349,7 @@
       "scores": {
         "economic_gravity": 74.3,
         "connectivity": 82.6,
-        "family_raising": 48.3,
+        "family_raising": 90.6,
         "civic_floor": 39.5,
         "climate_risk": 22.2,
         "streetscape": 70.5,
@@ -5444,8 +5444,8 @@
           "pillar": "family_raising",
           "opponent_id": "alexandria-va",
           "opponent_name": "Alexandria, VA",
-          "outcome": "LOSS",
-          "reason": "Alexandria offers exceptional school quality, historic safety, high pedestrian connectivity, and a family-oriented suburban-urban balance just outside the capital.",
+          "outcome": "WIN",
+          "reason": "Minneapolis excels with an exceptional ParkScore of 96, abundant parks, and high pedestrian connectivity ideal for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -5474,7 +5474,7 @@
       "scores": {
         "economic_gravity": 40.5,
         "connectivity": 47.4,
-        "family_raising": 35.0,
+        "family_raising": 59.7,
         "civic_floor": 29.3,
         "climate_risk": 38.1,
         "streetscape": 62.5,
@@ -5570,7 +5570,7 @@
           "opponent_id": "bryn-mawr-pa",
           "opponent_name": "Bryn Mawr, PA",
           "outcome": "LOSS",
-          "reason": "Bryn Mawr offers exceptional suburban schools, high safety, excellent walkability, and family-oriented housing well-suited for raising children.",
+          "reason": "Bryn Mawr offers a highly walkable, affluent suburban core with excellent pedestrian infrastructure and rich local amenities suited for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -5599,7 +5599,7 @@
       "scores": {
         "economic_gravity": 59.3,
         "connectivity": 65.1,
-        "family_raising": 43.0,
+        "family_raising": 63.2,
         "civic_floor": 35.9,
         "climate_risk": 26.5,
         "streetscape": 52.2,
@@ -5695,7 +5695,7 @@
           "opponent_id": "birmingham-al",
           "opponent_name": "Birmingham, AL",
           "outcome": "WIN",
-          "reason": "Pittsburgh offers superior pedestrian infrastructure, higher ParkScore, and better family-oriented neighborhood amenities than Birmingham.",
+          "reason": "Pittsburgh offers superior pedestrian infrastructure, higher ParkScore, and better overall urban walkability for families with young children compared to Birmingham.",
           "source": "elo_gemini"
         }
       ],
@@ -5724,7 +5724,7 @@
       "scores": {
         "economic_gravity": 78.4,
         "connectivity": 87.8,
-        "family_raising": 32.9,
+        "family_raising": 69.4,
         "civic_floor": 30.0,
         "climate_risk": 13.4,
         "streetscape": 31.7,
@@ -5820,7 +5820,7 @@
           "opponent_id": "arlington-ma",
           "opponent_name": "Arlington, MA",
           "outcome": "LOSS",
-          "reason": "Arlington offers exceptional suburban safety, high school quality, and pedestrian-friendly kid autonomy near Boston compared to Denver.",
+          "reason": "Arlington offers exceptional pedestrian infrastructure, top-tier ParkScore, and dense Boston-area family resources that make it superior for families with very young children.",
           "source": "elo_gemini"
         }
       ],
@@ -5849,7 +5849,7 @@
       "scores": {
         "economic_gravity": 78.7,
         "connectivity": 59.8,
-        "family_raising": 36.3,
+        "family_raising": 48.3,
         "civic_floor": 36.9,
         "climate_risk": 24.6,
         "streetscape": 35.2,
@@ -5945,7 +5945,7 @@
           "opponent_id": "cambridge-ma",
           "opponent_name": "Cambridge, MA",
           "outcome": "LOSS",
-          "reason": "Cambridge offers superior walkability, kid autonomy, dense park access, and exceptional educational enrichment opportunities compared to Austin.",
+          "reason": "Cambridge offers superior stroller-friendly walkability, dense parks, high ParkScore, and exceptional early childhood infrastructure compared to auto-centric Austin.",
           "source": "elo_gemini"
         }
       ],
@@ -5974,7 +5974,7 @@
       "scores": {
         "economic_gravity": 71.8,
         "connectivity": 81.9,
-        "family_raising": 18.5,
+        "family_raising": 29.8,
         "civic_floor": 20.4,
         "climate_risk": 26.0,
         "streetscape": 14.1,
@@ -6067,10 +6067,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "annapolis-md",
-          "opponent_name": "Annapolis, MD",
+          "opponent_id": "albuquerque-nm",
+          "opponent_name": "Albuquerque, NM",
           "outcome": "LOSS",
-          "reason": "Annapolis offers exceptional pedestrian infrastructure, superior park access, and a strong family-oriented historic community well-suited for raising children.",
+          "reason": "Albuquerque has a higher ParkScore, more parks within 2km, and better pedestrian metrics supporting stroller-friendly access for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -6099,7 +6099,7 @@
       "scores": {
         "economic_gravity": 66.0,
         "connectivity": 53.8,
-        "family_raising": 12.6,
+        "family_raising": 27.8,
         "civic_floor": 12.0,
         "climate_risk": 28.4,
         "streetscape": 27.3,
@@ -6195,7 +6195,7 @@
           "opponent_id": "bronxville-ny",
           "opponent_name": "Bronxville, NY",
           "outcome": "LOSS",
-          "reason": "Bronxville offers exceptional public schools, high pedestrian safety, and a family-oriented suburban community ideal for raising children.",
+          "reason": "Bronxville offers exceptional pedestrian-scale walkability, high park accessibility, and a dense network of local shops ideal for families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -6224,7 +6224,7 @@
       "scores": {
         "economic_gravity": 41.9,
         "connectivity": 15.3,
-        "family_raising": 53.3,
+        "family_raising": 77.6,
         "civic_floor": 52.1,
         "climate_risk": 44.4,
         "streetscape": 71.2,
@@ -6318,7 +6318,7 @@
           "opponent_id": "asheville-nc",
           "opponent_name": "Asheville, NC",
           "outcome": "WIN",
-          "reason": "Portland offers superior pedestrian infrastructure, higher independent business density, and a safer, highly walkable urban environment well-suited for raising children.",
+          "reason": "Portland offers superior pedestrian streetscapes, higher density of walkable amenities, and exceptional park access for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -6347,7 +6347,7 @@
       "scores": {
         "economic_gravity": 50.0,
         "connectivity": 19.9,
-        "family_raising": 63.3,
+        "family_raising": 73.5,
         "civic_floor": 51.3,
         "climate_risk": 37.1,
         "streetscape": 64.6,
@@ -6438,10 +6438,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "brooklyn-ny",
-          "opponent_name": "Brooklyn (NYC), NY",
+          "opponent_id": "boulder-co",
+          "opponent_name": "Boulder, CO",
           "outcome": "WIN",
-          "reason": "Madison offers significantly better family housing affordability, abundant parks, high-performing schools, and greater kid autonomy in a safer suburban-urban environment.",
+          "reason": "Madison offers exceptional family infrastructure, parks, and pediatric access at a much more accessible median home price than Boulder.",
           "source": "elo_gemini"
         }
       ],
@@ -6470,7 +6470,7 @@
       "scores": {
         "economic_gravity": 67.2,
         "connectivity": 77.2,
-        "family_raising": 38.3,
+        "family_raising": 54.4,
         "civic_floor": 27.7,
         "climate_risk": 9.4,
         "streetscape": 37.3,
@@ -6566,7 +6566,7 @@
           "opponent_id": "athens-ga",
           "opponent_name": "Athens, GA",
           "outcome": "WIN",
-          "reason": "Salt Lake City offers superior park access, higher ParkScore, and greater metropolitan resources for family-oriented living and education compared to Athens.",
+          "reason": "Salt Lake City offers superior park density, a higher ParkScore of 82, and great family amenities suitable for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -6595,7 +6595,7 @@
       "scores": {
         "economic_gravity": 60.3,
         "connectivity": 34.2,
-        "family_raising": 19.4,
+        "family_raising": 29.6,
         "civic_floor": 19.9,
         "climate_risk": 31.1,
         "streetscape": 22.9,
@@ -6691,7 +6691,7 @@
           "opponent_id": "ardmore-pa",
           "opponent_name": "Ardmore, PA",
           "outcome": "LOSS",
-          "reason": "Ardmore offers exceptional suburban school quality, high pedestrian safety, and numerous family-friendly parks well-suited for raising children.",
+          "reason": "Ardmore offers superior pedestrian infrastructure, a higher density of walkable core POIs, and a dense Main Line community ideal for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -6720,7 +6720,7 @@
       "scores": {
         "economic_gravity": 43.7,
         "connectivity": 38.6,
-        "family_raising": 15.3,
+        "family_raising": 23.8,
         "civic_floor": 11.7,
         "climate_risk": 37.3,
         "streetscape": 29.2,
@@ -6814,7 +6814,7 @@
           "opponent_id": "falls-church-va",
           "opponent_name": "Falls Church, VA",
           "outcome": "LOSS",
-          "reason": "Falls Church offers exceptional public schools, high pedestrian safety, and strong family-oriented community infrastructure matching top-tier calibration anchors.",
+          "reason": "Falls Church offers exceptional pedestrian infrastructure, dense amenities, high ParkScores, and proximity to Washington D.C.'s extensive pediatric and cultural resources for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -6843,7 +6843,7 @@
       "scores": {
         "economic_gravity": 70.3,
         "connectivity": 66.9,
-        "family_raising": 16.2,
+        "family_raising": 29.7,
         "civic_floor": 28.2,
         "climate_risk": 25.7,
         "streetscape": 20.3,
@@ -6940,7 +6940,7 @@
           "opponent_id": "asheville-nc",
           "opponent_name": "Asheville, NC",
           "outcome": "LOSS",
-          "reason": "Asheville offers significantly better pedestrian infrastructure, higher ParkScore, and greater neighborhood safety and community enrichment for families.",
+          "reason": "Asheville offers significantly better pedestrian connectivity, higher ParkScore, and more walkable amenities per capita for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -6969,7 +6969,7 @@
       "scores": {
         "economic_gravity": 59.9,
         "connectivity": 41.2,
-        "family_raising": 8.0,
+        "family_raising": 22.0,
         "civic_floor": 11.6,
         "climate_risk": 32.6,
         "streetscape": 20.8,
@@ -7065,7 +7065,7 @@
           "opponent_id": "bellingham-wa",
           "opponent_name": "Bellingham, WA",
           "outcome": "LOSS",
-          "reason": "Bellingham offers superior family safety, exceptional park access with a ParkScore of 90, and a walkable pedestrian-friendly environment ideal for raising children.",
+          "reason": "Bellingham offers superior pedestrian infrastructure, exceptional park access with a high ParkScore, and a vibrant, walkable core well-suited for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -7094,7 +7094,7 @@
       "scores": {
         "economic_gravity": 56.4,
         "connectivity": 58.5,
-        "family_raising": 30.7,
+        "family_raising": 55.1,
         "civic_floor": 31.5,
         "climate_risk": 29.5,
         "streetscape": 47.9,
@@ -7189,8 +7189,8 @@
           "pillar": "family_raising",
           "opponent_id": "bloomington-in",
           "opponent_name": "Bloomington, IN",
-          "outcome": "LOSS",
-          "reason": "Bloomington offers a safer, more walkable college-town environment with excellent family housing options and strong park access tailored for raising kids.",
+          "outcome": "WIN",
+          "reason": "Cincinnati offers a larger metro area with superior pediatric health systems, diverse cultural amenities like zoos and museums, and higher park scores.",
           "source": "elo_gemini"
         }
       ],
@@ -7219,7 +7219,7 @@
       "scores": {
         "economic_gravity": 68.4,
         "connectivity": 74.7,
-        "family_raising": 43.1,
+        "family_raising": 81.8,
         "civic_floor": 35.1,
         "climate_risk": 19.6,
         "streetscape": 76.0,
@@ -7315,7 +7315,7 @@
           "opponent_id": "asheville-nc",
           "opponent_name": "Asheville, NC",
           "outcome": "WIN",
-          "reason": "Portland offers superior transit, pedestrian infrastructure, and park access, creating an exceptional environment for raising kids and fostering youth autonomy.",
+          "reason": "Portland offers superior stroller-friendly walkability, extensive park networks, and a dense, family-oriented urban fabric ideal for raising young children.",
           "source": "elo_gemini"
         }
       ],
@@ -7344,7 +7344,7 @@
       "scores": {
         "economic_gravity": 60.4,
         "connectivity": 62.5,
-        "family_raising": 23.7,
+        "family_raising": 50.3,
         "civic_floor": 24.8,
         "climate_risk": 17.6,
         "streetscape": 40.3,
@@ -7440,7 +7440,7 @@
           "opponent_id": "arlington-ma",
           "opponent_name": "Arlington, MA",
           "outcome": "LOSS",
-          "reason": "Arlington offers exceptional school quality, superior pedestrian safety, and high park accessibility, making it an ideal environment for raising children.",
+          "reason": "Arlington offers exceptional pedestrian infrastructure, higher ParkScore, and dense Boston-metro family amenities ideal for early childhood.",
           "source": "elo_gemini"
         }
       ],
@@ -7469,7 +7469,7 @@
       "scores": {
         "economic_gravity": 47.7,
         "connectivity": 23.6,
-        "family_raising": 50.4,
+        "family_raising": 45.3,
         "civic_floor": 52.3,
         "climate_risk": 25.2,
         "streetscape": 22.8,
@@ -7564,8 +7564,8 @@
           "pillar": "family_raising",
           "opponent_id": "baltimore-md",
           "opponent_name": "Baltimore, MD",
-          "outcome": "WIN",
-          "reason": "Boise offers a much safer environment with high kid autonomy, strong park access, and family-oriented neighborhoods compared to Baltimore.",
+          "outcome": "LOSS",
+          "reason": "Baltimore offers superior urban density, walkability, and independent amenities suited for stroller-friendly daily errands with young children compared to Boise.",
           "source": "elo_gemini"
         }
       ],
@@ -7594,7 +7594,7 @@
       "scores": {
         "economic_gravity": 66.1,
         "connectivity": 82.5,
-        "family_raising": 9.9,
+        "family_raising": 57.7,
         "civic_floor": 13.9,
         "climate_risk": 24.8,
         "streetscape": 63.8,
@@ -7690,8 +7690,8 @@
           "pillar": "family_raising",
           "opponent_id": "anchorage-ak",
           "opponent_name": "Anchorage, AK",
-          "outcome": "LOSS",
-          "reason": "Anchorage offers superior family-oriented safety, higher ParkScores, and a more manageable housing spread well-suited for raising children compared to Baltimore.",
+          "outcome": "WIN",
+          "reason": "Baltimore offers much higher density, superior pedestrian infrastructure, and a robust urban fabric with diverse family amenities accessible without car dependency.",
           "source": "elo_gemini"
         }
       ],
@@ -7720,7 +7720,7 @@
       "scores": {
         "economic_gravity": 49.6,
         "connectivity": 62.2,
-        "family_raising": 18.1,
+        "family_raising": 33.9,
         "civic_floor": 14.9,
         "climate_risk": 25.5,
         "streetscape": 27.9,
@@ -7816,7 +7816,7 @@
           "opponent_id": "buffalo-ny",
           "opponent_name": "Buffalo, NY",
           "outcome": "LOSS",
-          "reason": "Buffalo offers better park accessibility, higher ParkScore, and slightly denser pedestrian infrastructure, which supports better kid autonomy and family-friendly outdoor activities.",
+          "reason": "Buffalo offers better pedestrian infrastructure, higher ParkScore, and denser traditional urban neighborhoods well-suited for stroller walks and young families.",
           "source": "elo_gemini"
         }
       ],
@@ -7845,7 +7845,7 @@
       "scores": {
         "economic_gravity": 63.9,
         "connectivity": 72.1,
-        "family_raising": 13.1,
+        "family_raising": 39.8,
         "civic_floor": 17.6,
         "climate_risk": 26.1,
         "streetscape": 39.9,
@@ -7941,7 +7941,7 @@
           "opponent_id": "asheville-nc",
           "opponent_name": "Asheville, NC",
           "outcome": "LOSS",
-          "reason": "Asheville offers significantly better park access, higher pedestrian infrastructure, and a much safer, more cohesive family-oriented community environment than St. Louis.",
+          "reason": "Asheville offers significantly better park access, higher pedestrian scores, and a richer density of walkable family-friendly amenities for early childhood.",
           "source": "elo_gemini"
         }
       ],
@@ -7970,7 +7970,7 @@
       "scores": {
         "economic_gravity": 48.4,
         "connectivity": 33.5,
-        "family_raising": 26.1,
+        "family_raising": 35.4,
         "civic_floor": 28.9,
         "climate_risk": 29.5,
         "streetscape": 21.5,
@@ -8066,7 +8066,7 @@
           "opponent_id": "bethesda-md",
           "opponent_name": "Bethesda, MD",
           "outcome": "LOSS",
-          "reason": "Bethesda offers superior public schools, high pedestrian safety, numerous parks, and exceptional enrichment opportunities tailored for families.",
+          "reason": "Bethesda offers superior walkability, higher ParkScores, dense urban amenities, and exceptional pedestrian infrastructure well-suited for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -8095,7 +8095,7 @@
       "scores": {
         "economic_gravity": 50.3,
         "connectivity": 25.4,
-        "family_raising": 35.7,
+        "family_raising": 29.6,
         "civic_floor": 27.4,
         "climate_risk": 32.2,
         "streetscape": 23.0,
@@ -8191,7 +8191,7 @@
           "opponent_id": "bend-or",
           "opponent_name": "Bend, OR",
           "outcome": "LOSS",
-          "reason": "Bend offers exceptional park access with a ParkScore of 94, strong outdoor recreation, and a family-friendly community environment.",
+          "reason": "Bend offers significantly better park access, higher pedestrian infrastructure, and a much higher concentration of child-friendly amenities for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -8220,7 +8220,7 @@
       "scores": {
         "economic_gravity": 51.3,
         "connectivity": 57.4,
-        "family_raising": 18.5,
+        "family_raising": 43.9,
         "civic_floor": 17.8,
         "climate_risk": 37.0,
         "streetscape": 37.8,
@@ -8316,7 +8316,7 @@
           "opponent_id": "arlington-va",
           "opponent_name": "Arlington, VA",
           "outcome": "LOSS",
-          "reason": "Arlington offers superior school quality, exceptional park accessibility, and a highly walkable, safe environment ideal for raising children.",
+          "reason": "Arlington offers exceptional pedestrian infrastructure, a superior ParkScore, and high accessibility to family resources in a dense, walkable suburban setting.",
           "source": "elo_gemini"
         }
       ],
@@ -8345,7 +8345,7 @@
       "scores": {
         "economic_gravity": 49.7,
         "connectivity": 33.0,
-        "family_raising": 30.7,
+        "family_raising": 41.3,
         "civic_floor": 26.5,
         "climate_risk": 36.6,
         "streetscape": 27.5,
@@ -8441,7 +8441,7 @@
           "opponent_id": "hartford-ct",
           "opponent_name": "Hartford, CT",
           "outcome": "WIN",
-          "reason": "Grand Rapids offers better family housing affordability, higher park scores, and a safer, more vibrant environment for raising children.",
+          "reason": "Grand Rapids offers slightly better overall POI density, pedestrian walkability, and vibrant family amenities compared to Hartford for families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -8470,7 +8470,7 @@
       "scores": {
         "economic_gravity": 61.0,
         "connectivity": 70.3,
-        "family_raising": 15.4,
+        "family_raising": 39.8,
         "civic_floor": 16.0,
         "climate_risk": 43.7,
         "streetscape": 31.7,
@@ -8566,7 +8566,7 @@
           "opponent_id": "concord-ma",
           "opponent_name": "Concord, MA",
           "outcome": "LOSS",
-          "reason": "Concord offers top-tier public schools, exceptional safety, high kid autonomy, and extensive parks matching elite family-raising calibration anchors.",
+          "reason": "Concord offers superior pedestrian connectivity, a remarkably high ParkScore, and an affluent, family-oriented environment ideal for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -8595,7 +8595,7 @@
       "scores": {
         "economic_gravity": 49.7,
         "connectivity": 58.0,
-        "family_raising": 27.9,
+        "family_raising": 50.2,
         "civic_floor": 25.5,
         "climate_risk": 40.9,
         "streetscape": 37.7,
@@ -8691,7 +8691,7 @@
           "opponent_id": "albuquerque-nm",
           "opponent_name": "Albuquerque, NM",
           "outcome": "WIN",
-          "reason": "Buffalo offers better pedestrian infrastructure, highly walkable neighborhoods, and affordable family housing compared to Albuquerque.",
+          "reason": "Buffalo offers better pedestrian infrastructure, a higher density of parks, and greater housing affordability for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -8720,7 +8720,7 @@
       "scores": {
         "economic_gravity": 46.0,
         "connectivity": 39.1,
-        "family_raising": 19.8,
+        "family_raising": 38.7,
         "civic_floor": 20.7,
         "climate_risk": 43.5,
         "streetscape": 28.7,
@@ -8816,7 +8816,7 @@
           "opponent_id": "edmonds-wa",
           "opponent_name": "Edmonds, WA",
           "outcome": "LOSS",
-          "reason": "Edmonds offers superior safety, higher park scores, and excellent suburban schools in the Seattle metro area, making it ideal for families.",
+          "reason": "Edmonds offers higher park density, a superior ParkScore, and better pedestrian infrastructure well-suited for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -8845,7 +8845,7 @@
       "scores": {
         "economic_gravity": 74.1,
         "connectivity": 54.3,
-        "family_raising": 27.7,
+        "family_raising": 61.5,
         "civic_floor": 28.2,
         "climate_risk": 39.4,
         "streetscape": 70.4,
@@ -8940,8 +8940,8 @@
           "pillar": "family_raising",
           "opponent_id": "bellingham-wa",
           "opponent_name": "Bellingham, WA",
-          "outcome": "LOSS",
-          "reason": "Bellingham offers exceptional parks, high pedestrian walkability, and a family-friendly coastal environment superior to Providence for raising children.",
+          "outcome": "WIN",
+          "reason": "Providence offers superior urban density, pedestrian infrastructure, and cultural amenities well-suited for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -8970,7 +8970,7 @@
       "scores": {
         "economic_gravity": 68.3,
         "connectivity": 60.8,
-        "family_raising": 24.5,
+        "family_raising": 52.4,
         "civic_floor": 22.3,
         "climate_risk": 56.1,
         "streetscape": 53.5,
@@ -9065,8 +9065,8 @@
           "pillar": "family_raising",
           "opponent_id": "des-moines-ia",
           "opponent_name": "Des Moines, IA",
-          "outcome": "LOSS",
-          "reason": "Des Moines offers superior family-sized housing affordability, spacious yards, and family-oriented neighborhoods well-suited for raising children compared to New Haven.",
+          "outcome": "WIN",
+          "reason": "New Haven offers better pedestrian infrastructure, higher density of independent POIs, and closer proximity to cultural and educational amenities for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -9095,7 +9095,7 @@
       "scores": {
         "economic_gravity": 70.0,
         "connectivity": 52.4,
-        "family_raising": 27.9,
+        "family_raising": 41.0,
         "civic_floor": 23.9,
         "climate_risk": 34.1,
         "streetscape": 24.1,
@@ -9191,7 +9191,7 @@
           "opponent_id": "bend-or",
           "opponent_name": "Bend, OR",
           "outcome": "LOSS",
-          "reason": "Bend offers superior family-oriented infrastructure, exceptional park access with a 94 ParkScore, and a safer, highly active environment for raising children.",
+          "reason": "Bend offers superior park access with a high ParkScore of 94 and numerous green spaces, ideal for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -9220,7 +9220,7 @@
       "scores": {
         "economic_gravity": 44.6,
         "connectivity": 36.9,
-        "family_raising": 33.0,
+        "family_raising": 42.8,
         "civic_floor": 34.7,
         "climate_risk": 44.5,
         "streetscape": 77.1,
@@ -9316,7 +9316,7 @@
           "opponent_id": "charlotte-nc",
           "opponent_name": "Charlotte, NC",
           "outcome": "WIN",
-          "reason": "Charleston offers superior park accessibility, a higher pedestrian proxy score, and a richer density of amenities well-suited for families.",
+          "reason": "Charleston offers superior pedestrian infrastructure, a higher concentration of family-friendly POIs, and a better ParkScore for strollers and young children.",
           "source": "elo_gemini"
         }
       ],
@@ -9345,7 +9345,7 @@
       "scores": {
         "economic_gravity": 46.3,
         "connectivity": 33.2,
-        "family_raising": 23.6,
+        "family_raising": 30.5,
         "civic_floor": 27.6,
         "climate_risk": 35.0,
         "streetscape": 37.8,
@@ -9441,7 +9441,7 @@
           "opponent_id": "burlingame-ca",
           "opponent_name": "Burlingame, CA",
           "outcome": "LOSS",
-          "reason": "Burlingame offers exceptional public schools, high safety, excellent pedestrian infrastructure, and a family-friendly community on the San Francisco Peninsula.",
+          "reason": "Burlingame offers superior pedestrian infrastructure, higher ParkScore, and access to the exceptional SF Bay Area pediatric and early childhood ecosystem.",
           "source": "elo_gemini"
         }
       ],
@@ -9470,7 +9470,7 @@
       "scores": {
         "economic_gravity": 36.3,
         "connectivity": 34.7,
-        "family_raising": 18.6,
+        "family_raising": 46.1,
         "civic_floor": 25.1,
         "climate_risk": 35.9,
         "streetscape": 79.6,
@@ -9564,7 +9564,7 @@
           "opponent_id": "bronxville-ny",
           "opponent_name": "Bronxville, NY",
           "outcome": "LOSS",
-          "reason": "Bronxville offers exceptional public schools, high safety, and incredible kid autonomy in a classic upscale family-oriented rail suburb.",
+          "reason": "Bronxville offers exceptional walkability, superior transit connectivity, and proximity to world-class New York region pediatric care and family amenities for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -9593,7 +9593,7 @@
       "scores": {
         "economic_gravity": 70.3,
         "connectivity": 47.0,
-        "family_raising": 27.5,
+        "family_raising": 44.2,
         "civic_floor": 37.4,
         "climate_risk": 30.8,
         "streetscape": 32.0,
@@ -9690,7 +9690,7 @@
           "opponent_id": "ashland-or",
           "opponent_name": "Ashland, OR",
           "outcome": "LOSS",
-          "reason": "Ashland offers superior walkability, exceptional park access with a ParkScore of 92, and a safe, family-oriented community ideal for raising children.",
+          "reason": "Ashland features superior pedestrian connectivity, a phenomenal ParkScore of 92, and a dense, walkable core ideal for young families with strollers.",
           "source": "elo_gemini"
         }
       ],
@@ -9719,7 +9719,7 @@
       "scores": {
         "economic_gravity": 56.0,
         "connectivity": 28.8,
-        "family_raising": 20.1,
+        "family_raising": 33.3,
         "civic_floor": 21.7,
         "climate_risk": 35.2,
         "streetscape": 46.6,
@@ -9815,7 +9815,7 @@
           "opponent_id": "annapolis-md",
           "opponent_name": "Annapolis, MD",
           "outcome": "LOSS",
-          "reason": "Annapolis offers exceptional park access, high walkability scores, and strong community resources well-suited for raising children.",
+          "reason": "Annapolis features superior pedestrian infrastructure, a higher concentration of core POIs, and a top-tier ParkScore making it more stroller-friendly for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -9844,7 +9844,7 @@
       "scores": {
         "economic_gravity": 43.1,
         "connectivity": 17.4,
-        "family_raising": 23.9,
+        "family_raising": 33.0,
         "civic_floor": 22.0,
         "climate_risk": 30.6,
         "streetscape": 29.9,
@@ -9938,7 +9938,7 @@
           "opponent_id": "annapolis-md",
           "opponent_name": "Annapolis, MD",
           "outcome": "LOSS",
-          "reason": "Annapolis offers exceptional public schools, high safety, strong pedestrian infrastructure, and a family-friendly community with abundant parks and recreational opportunities.",
+          "reason": "Annapolis offers higher pedestrian streetscape scores, a better ParkScore, and greater density of independent core POIs suitable for stroller errands.",
           "source": "elo_gemini"
         }
       ],
@@ -9967,7 +9967,7 @@
       "scores": {
         "economic_gravity": 44.1,
         "connectivity": 47.6,
-        "family_raising": 11.6,
+        "family_raising": 33.0,
         "civic_floor": 18.4,
         "climate_risk": 30.0,
         "streetscape": 16.6,
@@ -10063,7 +10063,7 @@
           "opponent_id": "encinitas-ca",
           "opponent_name": "Encinitas, CA",
           "outcome": "LOSS",
-          "reason": "Encinitas offers exceptional park scores, coastal safety, excellent schools, and a family-friendly community environment ideal for raising children.",
+          "reason": "Encinitas offers superior walkability scores, higher park density, and an exceptional coastal environment suited for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -10092,7 +10092,7 @@
       "scores": {
         "economic_gravity": 45.7,
         "connectivity": 18.9,
-        "family_raising": 34.3,
+        "family_raising": 38.2,
         "civic_floor": 35.6,
         "climate_risk": 26.0,
         "streetscape": 18.5,
@@ -10183,10 +10183,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "hartford-ct",
-          "opponent_name": "Hartford, CT",
-          "outcome": "WIN",
-          "reason": "Colorado Springs offers superior family-oriented infrastructure, higher ParkScores, and better overall safety for raising children compared to Hartford.",
+          "opponent_id": "hinsdale-il",
+          "opponent_name": "Hinsdale, IL",
+          "outcome": "LOSS",
+          "reason": "Hinsdale offers exceptional suburban walkability to village amenities, highly rated preschool access, and a wealthy family-centric community ideal for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -10215,7 +10215,7 @@
       "scores": {
         "economic_gravity": 75.3,
         "connectivity": 52.8,
-        "family_raising": 75.1,
+        "family_raising": 76.8,
         "civic_floor": 63.8,
         "climate_risk": 23.5,
         "streetscape": 64.7,
@@ -10310,8 +10310,8 @@
           "pillar": "family_raising",
           "opponent_id": "chicago-il",
           "opponent_name": "Chicago, IL",
-          "outcome": "WIN",
-          "reason": "Boulder offers superior kid autonomy, outstanding parks, high safety, and exceptional outdoor recreation access ideal for families.",
+          "outcome": "LOSS",
+          "reason": "Chicago offers exceptional urban density, extensive park systems, world-class children's museums, and superior transit-oriented walkability for families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -10340,7 +10340,7 @@
       "scores": {
         "economic_gravity": 75.3,
         "connectivity": 54.3,
-        "family_raising": 76.5,
+        "family_raising": 66.2,
         "civic_floor": 74.3,
         "climate_risk": 22.3,
         "streetscape": 39.3,
@@ -10436,7 +10436,7 @@
           "opponent_id": "boise-id",
           "opponent_name": "Boise, ID",
           "outcome": "WIN",
-          "reason": "Louisville offers superior pedestrian connectivity, top-tier park access, and exceptional Boulder-area schools ideal for families.",
+          "reason": "Louisville offers superior pedestrian infrastructure, higher ParkScore, and an exceptional family-oriented community within the Boulder metro area.",
           "source": "elo_gemini"
         }
       ],
@@ -10465,7 +10465,7 @@
       "scores": {
         "economic_gravity": 70.0,
         "connectivity": 36.3,
-        "family_raising": 74.1,
+        "family_raising": 54.1,
         "civic_floor": 66.6,
         "climate_risk": 41.8,
         "streetscape": 46.7,
@@ -10561,7 +10561,7 @@
           "opponent_id": "albany-ny",
           "opponent_name": "Albany, NY",
           "outcome": "WIN",
-          "reason": "Chapel Hill offers exceptional public schools, higher walkability, excellent park access, and a strong family-oriented community ideal for raising children.",
+          "reason": "Chapel Hill offers superior pedestrian infrastructure, higher park scores, and a family-oriented university community ideal for raising young children.",
           "source": "elo_gemini"
         }
       ],
@@ -10590,7 +10590,7 @@
       "scores": {
         "economic_gravity": 11.5,
         "connectivity": 29.1,
-        "family_raising": 46.8,
+        "family_raising": 52.6,
         "civic_floor": 43.7,
         "climate_risk": 54.8,
         "streetscape": 57.2,
@@ -10684,7 +10684,7 @@
           "opponent_id": "anchorage-ak",
           "opponent_name": "Anchorage, AK",
           "outcome": "WIN",
-          "reason": "Charlottesville offers superior pedestrian scale, excellent educational enrichment from the university, and a dense network of family-oriented community spaces.",
+          "reason": "Charlottesville offers superior pedestrian infrastructure, higher independent POI density, and a milder climate ideal for raising young kids.",
           "source": "elo_gemini"
         }
       ],
@@ -10713,7 +10713,7 @@
       "scores": {
         "economic_gravity": 67.2,
         "connectivity": 45.4,
-        "family_raising": 67.5,
+        "family_raising": 56.6,
         "civic_floor": 73.4,
         "climate_risk": 45.1,
         "streetscape": 47.5,
@@ -10809,7 +10809,7 @@
           "opponent_id": "bellingham-wa",
           "opponent_name": "Bellingham, WA",
           "outcome": "LOSS",
-          "reason": "Bellingham offers a family-friendly environment with excellent park access and much more practical housing affordability compared to Park City's extreme wealth and home prices.",
+          "reason": "Bellingham offers a significantly more attainable cost of living for young families compared to Park City's extreme housing prices.",
           "source": "elo_gemini"
         }
       ],
@@ -10838,7 +10838,7 @@
       "scores": {
         "economic_gravity": 73.3,
         "connectivity": 61.4,
-        "family_raising": 68.3,
+        "family_raising": 67.3,
         "civic_floor": 71.7,
         "climate_risk": 63.4,
         "streetscape": 43.2,
@@ -10934,7 +10934,7 @@
           "opponent_id": "ardmore-pa",
           "opponent_name": "Ardmore, PA",
           "outcome": "LOSS",
-          "reason": "Ardmore offers exceptional suburban family infrastructure, top-tier public schools, and high walkability at a much more attainable housing price point than Encinitas.",
+          "reason": "Ardmore offers a dense, walkable, transit-oriented suburban core with excellent pedestrian infrastructure and close proximity to pediatric resources.",
           "source": "elo_gemini"
         }
       ],
@@ -10963,7 +10963,7 @@
       "scores": {
         "economic_gravity": 28.2,
         "connectivity": 12.6,
-        "family_raising": 65.9,
+        "family_raising": 61.6,
         "civic_floor": 62.9,
         "climate_risk": 32.7,
         "streetscape": 50.3,
@@ -11057,7 +11057,7 @@
           "opponent_id": "ann-arbor-mi",
           "opponent_name": "Ann Arbor, MI",
           "outcome": "LOSS",
-          "reason": "Ann Arbor offers superior public school networks, higher pedestrian safety, and comprehensive youth enrichment tied to a major university town.",
+          "reason": "Ann Arbor offers superior pedestrian infrastructure, higher independent POI density, and a vibrant university town ecosystem ideal for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -11086,7 +11086,7 @@
       "scores": {
         "economic_gravity": 64.3,
         "connectivity": 64.5,
-        "family_raising": 79.2,
+        "family_raising": 86.5,
         "civic_floor": 66.1,
         "climate_risk": 34.0,
         "streetscape": 73.2,
@@ -11182,7 +11182,7 @@
           "opponent_id": "albany-ny",
           "opponent_name": "Albany, NY",
           "outcome": "WIN",
-          "reason": "Ann Arbor offers exceptional public schools, high pedestrian safety, numerous bookstores, and a strong family-oriented community superior to Albany.",
+          "reason": "Ann Arbor offers significantly better pedestrian infrastructure, a very high ParkScore of 90, and an exceptional independent business and family-friendly environment.",
           "source": "elo_gemini"
         }
       ],
@@ -11211,7 +11211,7 @@
       "scores": {
         "economic_gravity": 32.5,
         "connectivity": 32.0,
-        "family_raising": 59.5,
+        "family_raising": 76.3,
         "civic_floor": 49.3,
         "climate_risk": 48.8,
         "streetscape": 75.1,
@@ -11304,8 +11304,8 @@
           "pillar": "family_raising",
           "opponent_id": "bethesda-md",
           "opponent_name": "Bethesda, MD",
-          "outcome": "LOSS",
-          "reason": "Bethesda offers exceptional public schools, high safety, great kid autonomy, and extensive family-housing infrastructure within the premier Washington D.C. suburbs.",
+          "outcome": "WIN",
+          "reason": "Burlington offers superior walkability, a higher ParkScore, more parks within 2km, and an exceptional independent local scene ideal for families with young kids.",
           "source": "elo_gemini"
         }
       ],
@@ -11334,7 +11334,7 @@
       "scores": {
         "economic_gravity": 29.2,
         "connectivity": 16.2,
-        "family_raising": 38.4,
+        "family_raising": 56.1,
         "civic_floor": 39.6,
         "climate_risk": 40.8,
         "streetscape": 48.8,
@@ -11428,7 +11428,7 @@
           "opponent_id": "edmonds-wa",
           "opponent_name": "Edmonds, WA",
           "outcome": "LOSS",
-          "reason": "Edmonds offers superior Pacific Northwest suburban family infrastructure, excellent school districts, and high safety with great pedestrian connectivity near Puget Sound.",
+          "reason": "Edmonds offers a highly walkable, family-friendly downtown near Puget Sound with excellent parks and safety, outperforming Asheville for toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -11457,7 +11457,7 @@
       "scores": {
         "economic_gravity": 26.3,
         "connectivity": 13.7,
-        "family_raising": 53.7,
+        "family_raising": 52.2,
         "civic_floor": 61.2,
         "climate_risk": 37.8,
         "streetscape": 35.5,
@@ -11551,7 +11551,7 @@
           "opponent_id": "alexandria-va",
           "opponent_name": "Alexandria, VA",
           "outcome": "LOSS",
-          "reason": "Alexandria offers exceptional public schools, highly walkable historic neighborhoods, and robust family amenities within the Washington D.C. metro area.",
+          "reason": "Alexandria offers superior stroller-friendly walkability, high pedestrian density, and extensive urban amenities tailored for young families compared to Bozeman.",
           "source": "elo_gemini"
         }
       ],
@@ -11580,7 +11580,7 @@
       "scores": {
         "economic_gravity": 36.2,
         "connectivity": 27.9,
-        "family_raising": 51.0,
+        "family_raising": 75.9,
         "civic_floor": 52.8,
         "climate_risk": 53.6,
         "streetscape": 77.6,
@@ -11674,7 +11674,7 @@
           "opponent_id": "arlington-ma",
           "opponent_name": "Arlington, MA",
           "outcome": "LOSS",
-          "reason": "Arlington offers superior public school systems, exceptional kid autonomy, and a classic family-oriented New England community environment compared to Santa Barbara.",
+          "reason": "Arlington offers exceptional pedestrian infrastructure, dense neighborhood parks, and proximity to Boston-area pediatric healthcare and family amenities, making it ideal for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -11703,7 +11703,7 @@
       "scores": {
         "economic_gravity": 76.8,
         "connectivity": 57.6,
-        "family_raising": 66.3,
+        "family_raising": 68.5,
         "civic_floor": 61.3,
         "climate_risk": 40.0,
         "streetscape": 79.8,
@@ -11799,7 +11799,7 @@
           "opponent_id": "albany-ny",
           "opponent_name": "Albany, NY",
           "outcome": "WIN",
-          "reason": "Portsmouth offers superior pedestrian infrastructure, higher park scores, and an exceptionally safe, family-friendly coastal New England community environment.",
+          "reason": "Portsmouth offers superior pedestrian walkability, higher density of independent venues, and a better ParkScore for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -11924,7 +11924,7 @@
           "opponent_id": "ashland-or",
           "opponent_name": "Ashland, OR",
           "outcome": "LOSS",
-          "reason": "Ashland offers exceptional walkability, outstanding park access with a 92 ParkScore, and a safe, nurturing community ideal for children.",
+          "reason": "Ashland features slightly better park accessibility and a phenomenal ParkScore of 92, offering a highly walkable, family-friendly environment for toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -11953,7 +11953,7 @@
       "scores": {
         "economic_gravity": 8.0,
         "connectivity": 25.3,
-        "family_raising": 65.3,
+        "family_raising": 64.9,
         "civic_floor": 56.8,
         "climate_risk": 44.2,
         "streetscape": 60.8,
@@ -12049,7 +12049,7 @@
           "opponent_id": "athens-ga",
           "opponent_name": "Athens, GA",
           "outcome": "WIN",
-          "reason": "Ithaca offers superior park access, higher pedestrian connectivity, and an exceptional family-oriented university community ideal for raising children.",
+          "reason": "Ithaca offers superior park access, a higher ParkScore of 88, and dense pedestrian infrastructure ideal for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -12078,7 +12078,7 @@
       "scores": {
         "economic_gravity": 9.8,
         "connectivity": 42.7,
-        "family_raising": 68.2,
+        "family_raising": 77.9,
         "civic_floor": 56.6,
         "climate_risk": 45.6,
         "streetscape": 78.2,
@@ -12174,7 +12174,7 @@
           "opponent_id": "ardmore-pa",
           "opponent_name": "Ardmore, PA",
           "outcome": "WIN",
-          "reason": "Northampton offers superior walkability, higher park density, and an exceptional independent cultural scene ideal for raising children.",
+          "reason": "Northampton offers superior walkability, a higher density of parks, excellent independent retail, and a vibrant, family-friendly community ideal for early childhood.",
           "source": "elo_gemini"
         }
       ],
@@ -12203,7 +12203,7 @@
       "scores": {
         "economic_gravity": 20.1,
         "connectivity": 13.2,
-        "family_raising": 49.6,
+        "family_raising": 53.1,
         "civic_floor": 50.2,
         "climate_risk": 30.6,
         "streetscape": 49.1,
@@ -12294,10 +12294,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "atlanta-ga",
-          "opponent_name": "Atlanta, GA",
-          "outcome": "WIN",
-          "reason": "Missoula offers superior park access, high pedestrian safety proxy, and a family-oriented community ideal for raising children.",
+          "opponent_id": "brookline-ma",
+          "opponent_name": "Brookline, MA",
+          "outcome": "LOSS",
+          "reason": "Brookline offers exceptional pedestrian-friendly infrastructure, high density of early childhood amenities, and direct access to Boston's comprehensive pediatric care and educational resources.",
           "source": "elo_gemini"
         }
       ],
@@ -12326,7 +12326,7 @@
       "scores": {
         "economic_gravity": 11.9,
         "connectivity": 45.7,
-        "family_raising": 33.2,
+        "family_raising": 54.7,
         "civic_floor": 33.8,
         "climate_risk": 41.8,
         "streetscape": 75.1,
@@ -12421,8 +12421,8 @@
           "pillar": "family_raising",
           "opponent_id": "bloomington-in",
           "opponent_name": "Bloomington, IN",
-          "outcome": "LOSS",
-          "reason": "Bloomington offers a more family-friendly, affordable environment with excellent parks and neighborhood community suited for raising children.",
+          "outcome": "WIN",
+          "reason": "Santa Fe offers higher pedestrian walkability scores, more parks within proximity, and superior park scores advantageous for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -12451,7 +12451,7 @@
       "scores": {
         "economic_gravity": 24.0,
         "connectivity": 20.4,
-        "family_raising": 52.3,
+        "family_raising": 70.6,
         "civic_floor": 57.8,
         "climate_risk": 56.8,
         "streetscape": 64.9,
@@ -12544,8 +12544,8 @@
           "pillar": "family_raising",
           "opponent_id": "ardmore-pa",
           "opponent_name": "Ardmore, PA",
-          "outcome": "LOSS",
-          "reason": "Ardmore offers exceptional suburban family infrastructure, renowned public schools, and more attainable family housing than San Luis Obispo.",
+          "outcome": "WIN",
+          "reason": "San Luis Obispo offers exceptional park access with a ParkScore of 90 and high pedestrian walkability, making it ideal for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -12574,7 +12574,7 @@
       "scores": {
         "economic_gravity": 24.7,
         "connectivity": 32.6,
-        "family_raising": 54.6,
+        "family_raising": 65.3,
         "civic_floor": 48.6,
         "climate_risk": 38.9,
         "streetscape": 44.9,
@@ -12668,7 +12668,7 @@
           "opponent_id": "fort-worth-tx",
           "opponent_name": "Fort Worth, TX",
           "outcome": "WIN",
-          "reason": "Bellingham offers superior pedestrian infrastructure, exceptional park access with a high ParkScore of 90, and a safer, more walkable family environment.",
+          "reason": "Bellingham offers superior walkability, a much higher ParkScore of 90, and extensive park access, making it ideal for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -12697,7 +12697,7 @@
       "scores": {
         "economic_gravity": 100.0,
         "connectivity": 99.9,
-        "family_raising": 27.4,
+        "family_raising": 90.6,
         "civic_floor": 45.3,
         "climate_risk": 24.1,
         "streetscape": 84.2,
@@ -12795,8 +12795,8 @@
           "pillar": "family_raising",
           "opponent_id": "burlington-vt",
           "opponent_name": "Burlington, VT",
-          "outcome": "LOSS",
-          "reason": "Burlington offers far better family-sized housing practicality, safer streetscapes, and greater kid autonomy for outdoor play compared to Manhattan.",
+          "outcome": "WIN",
+          "reason": "Manhattan offers unmatched stroller-friendly walkability, extensive pediatric access, dense parks, children's museums, and a vibrant urban parent community for young kids.",
           "source": "elo_gemini"
         }
       ],
@@ -12825,7 +12825,7 @@
       "scores": {
         "economic_gravity": 99.4,
         "connectivity": 99.9,
-        "family_raising": 33.9,
+        "family_raising": 90.3,
         "civic_floor": 44.9,
         "climate_risk": 27.7,
         "streetscape": 80.0,
@@ -12923,8 +12923,8 @@
           "pillar": "family_raising",
           "opponent_id": "burlington-vt",
           "opponent_name": "Burlington, VT",
-          "outcome": "LOSS",
-          "reason": "Burlington offers safer streets, greater kid autonomy, easier access to nature, and more practical family housing than Brooklyn.",
+          "outcome": "WIN",
+          "reason": "Brooklyn offers exceptional stroller-friendly walkability, dense urban parks, universal early education programs, and a vibrant community tailored for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -12953,7 +12953,7 @@
       "scores": {
         "economic_gravity": 98.6,
         "connectivity": 99.7,
-        "family_raising": 41.3,
+        "family_raising": 88.2,
         "civic_floor": 47.6,
         "climate_risk": 29.9,
         "streetscape": 66.3,
@@ -13051,8 +13051,8 @@
           "pillar": "family_raising",
           "opponent_id": "bethesda-md",
           "opponent_name": "Bethesda, MD",
-          "outcome": "LOSS",
-          "reason": "Bethesda offers superior public schools, exceptional pedestrian safety, ample family housing with yards, and a tight-knit family-oriented suburban community.",
+          "outcome": "WIN",
+          "reason": "Queens offers unmatched urban density, superior pedestrian infrastructure, extensive transit, and vibrant multi-ethnic neighborhoods ideal for stroller-friendly family life.",
           "source": "elo_gemini"
         }
       ],
@@ -13081,7 +13081,7 @@
       "scores": {
         "economic_gravity": 99.6,
         "connectivity": 89.0,
-        "family_raising": 35.2,
+        "family_raising": 93.2,
         "civic_floor": 44.6,
         "climate_risk": 59.6,
         "streetscape": 86.5,
@@ -13178,8 +13178,8 @@
           "pillar": "family_raising",
           "opponent_id": "alexandria-va",
           "opponent_name": "Alexandria, VA",
-          "outcome": "LOSS",
-          "reason": "Alexandria offers more family-sized housing practicality, excellent schools, and high walkability relative to San Francisco's extreme housing costs.",
+          "outcome": "WIN",
+          "reason": "San Francisco offers superior pedestrian infrastructure, higher density of independent amenities, and exceptional calibration anchor status for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -13208,7 +13208,7 @@
       "scores": {
         "economic_gravity": 86.4,
         "connectivity": 86.8,
-        "family_raising": 44.2,
+        "family_raising": 89.5,
         "civic_floor": 44.9,
         "climate_risk": 30.9,
         "streetscape": 88.0,
@@ -13303,8 +13303,8 @@
           "pillar": "family_raising",
           "opponent_id": "bend-or",
           "opponent_name": "Bend, OR",
-          "outcome": "LOSS",
-          "reason": "Bend offers an exceptionally child-friendly environment with a high ParkScore, great outdoor access, and ample space for family housing.",
+          "outcome": "WIN",
+          "reason": "Boston offers unmatched pediatric healthcare, universal preschool access, and historic pedestrian neighborhoods with abundant children's museums and parks.",
           "source": "elo_gemini"
         }
       ],
@@ -13333,7 +13333,7 @@
       "scores": {
         "economic_gravity": 88.3,
         "connectivity": 98.7,
-        "family_raising": 28.8,
+        "family_raising": 89.6,
         "civic_floor": 32.3,
         "climate_risk": 25.7,
         "streetscape": 75.9,
@@ -13429,8 +13429,8 @@
           "pillar": "family_raising",
           "opponent_id": "arlington-va",
           "opponent_name": "Arlington, VA",
-          "outcome": "LOSS",
-          "reason": "Arlington offers exceptional public schools, high safety, outstanding walkability, and a top-tier ParkScore, making it ideal for families.",
+          "outcome": "WIN",
+          "reason": "Chicago offers superior dense urban walkability, extensive park systems, world-class children's museums, and vibrant family communities ideally suited for raising young kids.",
           "source": "elo_gemini"
         }
       ],
@@ -13459,7 +13459,7 @@
       "scores": {
         "economic_gravity": 81.6,
         "connectivity": 93.9,
-        "family_raising": 40.6,
+        "family_raising": 95.4,
         "civic_floor": 37.5,
         "climate_risk": 22.7,
         "streetscape": 79.9,
@@ -13556,8 +13556,8 @@
           "pillar": "family_raising",
           "opponent_id": "ann-arbor-mi",
           "opponent_name": "Ann Arbor, MI",
-          "outcome": "LOSS",
-          "reason": "Ann Arbor offers exceptional public schools, highly walkable and safe neighborhoods with great youth autonomy, and abundant family-sized housing compared to Washington, DC.",
+          "outcome": "WIN",
+          "reason": "Washington, DC offers superior urban walkability, extensive parks, universal Pre-K, and world-class free museums ideal for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -13586,7 +13586,7 @@
       "scores": {
         "economic_gravity": 88.4,
         "connectivity": 81.6,
-        "family_raising": 52.7,
+        "family_raising": 91.3,
         "civic_floor": 44.2,
         "climate_risk": 33.1,
         "streetscape": 65.0,
@@ -13682,7 +13682,7 @@
           "opponent_id": "buffalo-ny",
           "opponent_name": "Buffalo, NY",
           "outcome": "WIN",
-          "reason": "Seattle offers superior pedestrian infrastructure, higher ParkScore, exceptional youth enrichment, and a family-oriented community despite the high cost of housing.",
+          "reason": "Seattle offers superior park access, higher pedestrian density, and a robust independent retail environment ideal for families with young kids.",
           "source": "elo_gemini"
         }
       ],
@@ -13711,7 +13711,7 @@
       "scores": {
         "economic_gravity": 74.8,
         "connectivity": 88.5,
-        "family_raising": 14.9,
+        "family_raising": 70.8,
         "civic_floor": 22.1,
         "climate_risk": 19.0,
         "streetscape": 80.1,
@@ -13806,8 +13806,8 @@
           "pillar": "family_raising",
           "opponent_id": "bozeman-mt",
           "opponent_name": "Bozeman, MT",
-          "outcome": "LOSS",
-          "reason": "Bozeman offers exceptional park access, high physical safety, and family-oriented amenities that create an ideal environment for raising children.",
+          "outcome": "WIN",
+          "reason": "Philadelphia offers superior urban density, extensive pediatric health networks, accessible transit, and museums well-suited for young children compared to Bozeman's car-dependent sprawl.",
           "source": "elo_gemini"
         }
       ],
@@ -13836,7 +13836,7 @@
       "scores": {
         "economic_gravity": 92.5,
         "connectivity": 91.1,
-        "family_raising": 15.9,
+        "family_raising": 47.4,
         "civic_floor": 23.2,
         "climate_risk": 37.9,
         "streetscape": 28.1,
@@ -13933,7 +13933,7 @@
           "opponent_id": "berkeley-ca",
           "opponent_name": "Berkeley, CA",
           "outcome": "LOSS",
-          "reason": "Berkeley offers superior pedestrian safety, higher ParkScores, and a more compact, kid-autonomous environment than Los Angeles.",
+          "reason": "Berkeley offers superior pedestrian infrastructure, higher ParkScore, and dense neighborhood walkability ideal for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -13962,7 +13962,7 @@
       "scores": {
         "economic_gravity": 73.3,
         "connectivity": 73.7,
-        "family_raising": 42.5,
+        "family_raising": 69.2,
         "civic_floor": 45.9,
         "climate_risk": 57.7,
         "streetscape": 34.8,
@@ -14057,8 +14057,8 @@
           "pillar": "family_raising",
           "opponent_id": "chicago-il",
           "opponent_name": "Chicago, IL",
-          "outcome": "WIN",
-          "reason": "San Diego offers superior everyday outdoor living, strong neighborhood safety, and abundant parks ideal for raising children, despite higher housing costs.",
+          "outcome": "LOSS",
+          "reason": "Chicago offers superior grid-based, stroller-friendly walkability, extensive park access, and robust urban family infrastructure for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -14087,7 +14087,7 @@
       "scores": {
         "economic_gravity": 82.5,
         "connectivity": 88.1,
-        "family_raising": 19.4,
+        "family_raising": 45.2,
         "civic_floor": 30.4,
         "climate_risk": 33.3,
         "streetscape": 25.2,
@@ -14184,7 +14184,7 @@
           "opponent_id": "brookline-ma",
           "opponent_name": "Brookline, MA",
           "outcome": "LOSS",
-          "reason": "Brookline offers exceptional public schools, high pedestrian safety, and numerous parks, making it far superior for raising children.",
+          "reason": "Brookline offers exceptional pedestrian safety, high ParkScores, and unmatched stroller-friendly density tailored for families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -14213,7 +14213,7 @@
       "scores": {
         "economic_gravity": 81.9,
         "connectivity": 94.4,
-        "family_raising": 16.3,
+        "family_raising": 46.7,
         "civic_floor": 21.7,
         "climate_risk": 27.9,
         "streetscape": 22.9,
@@ -14309,7 +14309,7 @@
           "opponent_id": "cambridge-ma",
           "opponent_name": "Cambridge, MA",
           "outcome": "LOSS",
-          "reason": "Cambridge offers superior public education, higher pedestrian safety, and exceptional child autonomy compared to Atlanta.",
+          "reason": "Cambridge offers superior stroller-friendly walkability, exceptional park access, and a dense, highly educated community with robust early childhood infrastructure.",
           "source": "elo_gemini"
         }
       ],
@@ -14338,7 +14338,7 @@
       "scores": {
         "economic_gravity": 98.8,
         "connectivity": 86.9,
-        "family_raising": 19.8,
+        "family_raising": 77.2,
         "civic_floor": 20.5,
         "climate_risk": 48.4,
         "streetscape": 54.5,
@@ -14436,7 +14436,7 @@
           "opponent_id": "baltimore-md",
           "opponent_name": "Baltimore, MD",
           "outcome": "WIN",
-          "reason": "Oakland offers significantly better overall safety, park quality, and family-oriented educational and community infrastructure compared to Baltimore.",
+          "reason": "Oakland offers superior park access, a higher ParkScore, and stronger overall family-oriented urban infrastructure for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -14465,7 +14465,7 @@
       "scores": {
         "economic_gravity": 93.9,
         "connectivity": 81.6,
-        "family_raising": 37.7,
+        "family_raising": 51.2,
         "civic_floor": 44.3,
         "climate_risk": 47.9,
         "streetscape": 16.6,
@@ -14563,7 +14563,7 @@
           "opponent_id": "ardmore-pa",
           "opponent_name": "Ardmore, PA",
           "outcome": "LOSS",
-          "reason": "Ardmore offers superior pedestrian scale, historic family-oriented communities, excellent schools, and manageable housing costs compared to San Jose.",
+          "reason": "Ardmore offers significantly better stroller-friendly walkability, higher pedestrian infrastructure scores, and a dense, walkable core ideal for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -14592,7 +14592,7 @@
       "scores": {
         "economic_gravity": 90.5,
         "connectivity": 89.3,
-        "family_raising": 18.2,
+        "family_raising": 31.4,
         "civic_floor": 19.2,
         "climate_risk": 26.4,
         "streetscape": 15.3,
@@ -14689,7 +14689,7 @@
           "opponent_id": "bellevue-wa",
           "opponent_name": "Bellevue, WA",
           "outcome": "LOSS",
-          "reason": "Bellevue offers exceptional public schools, high safety, outstanding park access, and a family-oriented suburban environment superior to central Dallas.",
+          "reason": "Bellevue offers superior pedestrian infrastructure, higher ParkScore, and greater safety, making it much more stroller-friendly for raising young kids.",
           "source": "elo_gemini"
         }
       ],
@@ -14718,7 +14718,7 @@
       "scores": {
         "economic_gravity": 84.7,
         "connectivity": 85.0,
-        "family_raising": 10.8,
+        "family_raising": 27.7,
         "civic_floor": 14.0,
         "climate_risk": 20.3,
         "streetscape": 16.0,
@@ -14815,7 +14815,7 @@
           "opponent_id": "cincinnati-oh",
           "opponent_name": "Cincinnati, OH",
           "outcome": "LOSS",
-          "reason": "Cincinnati offers superior pedestrian infrastructure, higher ParkScore, and better neighborhood walkability for kids compared to Houston's car-dependent sprawl.",
+          "reason": "Cincinnati offers superior park access, a higher streetscape pedestrian proxy, and a better ParkScore suited for stroller-friendly family life.",
           "source": "elo_gemini"
         }
       ],
@@ -14844,7 +14844,7 @@
       "scores": {
         "economic_gravity": 78.5,
         "connectivity": 80.8,
-        "family_raising": 14.2,
+        "family_raising": 27.2,
         "civic_floor": 17.2,
         "climate_risk": 27.0,
         "streetscape": 15.1,
@@ -14941,7 +14941,7 @@
           "opponent_id": "boise-id",
           "opponent_name": "Boise, ID",
           "outcome": "LOSS",
-          "reason": "Boise offers a much higher ParkScore, better pedestrian connectivity, and a safer environment conducive to kids walking or biking.",
+          "reason": "Boise offers much higher walkability, superior park access, and a better environment for strollers and young kids than car-centric Phoenix.",
           "source": "elo_gemini"
         }
       ],
@@ -14970,7 +14970,7 @@
       "scores": {
         "economic_gravity": 75.7,
         "connectivity": 72.6,
-        "family_raising": 8.0,
+        "family_raising": 33.4,
         "civic_floor": 11.4,
         "climate_risk": 23.5,
         "streetscape": 26.3,
@@ -15066,7 +15066,7 @@
           "opponent_id": "baltimore-md",
           "opponent_name": "Baltimore, MD",
           "outcome": "LOSS",
-          "reason": "Baltimore offers superior pedestrian infrastructure, higher park density, and better family-oriented amenities compared to Detroit.",
+          "reason": "Baltimore offers better pedestrian density, a higher park score, and superior neighborhood-scale amenities for families with young children than Detroit.",
           "source": "elo_gemini"
         }
       ],
@@ -15095,7 +15095,7 @@
       "scores": {
         "economic_gravity": 44.5,
         "connectivity": 67.4,
-        "family_raising": 12.5,
+        "family_raising": 48.7,
         "civic_floor": 16.3,
         "climate_risk": 33.8,
         "streetscape": 77.6,
@@ -15191,7 +15191,7 @@
           "opponent_id": "bellingham-wa",
           "opponent_name": "Bellingham, WA",
           "outcome": "LOSS",
-          "reason": "Bellingham offers superior safety, exceptional park access with a ParkScore of 90, and a family-friendly environment compared to New Orleans.",
+          "reason": "Bellingham offers superior park access with a ParkScore of 90 and high walkability, making it much safer and easier for raising young kids.",
           "source": "elo_gemini"
         }
       ],
@@ -15220,7 +15220,7 @@
       "scores": {
         "economic_gravity": 46.4,
         "connectivity": 67.9,
-        "family_raising": 39.7,
+        "family_raising": 70.4,
         "civic_floor": 46.6,
         "climate_risk": 60.8,
         "streetscape": 48.7,
@@ -15316,7 +15316,7 @@
           "opponent_id": "albuquerque-nm",
           "opponent_name": "Albuquerque, NM",
           "outcome": "WIN",
-          "reason": "Honolulu offers superior everyday safety, better pedestrian walkability metrics, and higher ParkScores, despite its very high housing costs.",
+          "reason": "Honolulu offers better pedestrian infrastructure, higher ParkScore, and greater density of family-friendly urban amenities suited for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -15345,7 +15345,7 @@
       "scores": {
         "economic_gravity": 99.7,
         "connectivity": 97.0,
-        "family_raising": 30.5,
+        "family_raising": 81.8,
         "civic_floor": 35.5,
         "climate_risk": 22.5,
         "streetscape": 58.6,
@@ -15444,7 +15444,7 @@
           "opponent_id": "atlanta-ga",
           "opponent_name": "Atlanta, GA",
           "outcome": "WIN",
-          "reason": "Jersey City offers superior pedestrian infrastructure, compact urban child autonomy, and closer proximity to world-class regional amenities compared to Atlanta.",
+          "reason": "Jersey City offers vastly superior stroller-friendly walkability, dense urban parks, and transit connectivity compared to car-dependent Atlanta.",
           "source": "elo_gemini"
         }
       ],
@@ -15473,7 +15473,7 @@
       "scores": {
         "economic_gravity": 69.8,
         "connectivity": 78.2,
-        "family_raising": 94.7,
+        "family_raising": 91.7,
         "civic_floor": 86.4,
         "climate_risk": 27.9,
         "streetscape": 79.6,
@@ -15569,7 +15569,7 @@
           "opponent_id": "anchorage-ak",
           "opponent_name": "Anchorage, AK",
           "outcome": "WIN",
-          "reason": "Princeton offers exceptional public schools, high kid autonomy, pedestrian-friendly streetscapes, and a strong family-oriented community that far surpasses Anchorage for raising children.",
+          "reason": "Princeton offers superior stroller-friendly walkability, higher pedestrian infrastructure scores, excellent educational access, and a dense, child-friendly community well-suited for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -15598,7 +15598,7 @@
       "scores": {
         "economic_gravity": 96.5,
         "connectivity": 86.4,
-        "family_raising": 84.6,
+        "family_raising": 71.4,
         "civic_floor": 81.7,
         "climate_risk": 28.3,
         "streetscape": 66.2,
@@ -15696,7 +15696,7 @@
           "opponent_id": "anchorage-ak",
           "opponent_name": "Anchorage, AK",
           "outcome": "WIN",
-          "reason": "Westfield offers exceptional school quality, high pedestrian safety, and a family-centric community characteristic of top-tier New York rail suburbs.",
+          "reason": "Westfield offers superior pedestrian infrastructure, a dense and walkable downtown core, and proximity to extensive New York metro pediatric and cultural resources.",
           "source": "elo_gemini"
         }
       ],
@@ -15725,7 +15725,7 @@
       "scores": {
         "economic_gravity": 95.1,
         "connectivity": 85.9,
-        "family_raising": 61.4,
+        "family_raising": 79.7,
         "civic_floor": 53.4,
         "climate_risk": 29.2,
         "streetscape": 60.3,
@@ -15823,7 +15823,7 @@
           "opponent_id": "anchorage-ak",
           "opponent_name": "Anchorage, AK",
           "outcome": "WIN",
-          "reason": "Morristown offers exceptional New Jersey school systems, high walkability, safety, and suburban family infrastructure within the NYC metro area.",
+          "reason": "Morristown offers superior stroller-friendly walkability, high pedestrian infrastructure, and proximity to dense New York metro pediatric and enrichment resources.",
           "source": "elo_gemini"
         }
       ],
@@ -15852,7 +15852,7 @@
       "scores": {
         "economic_gravity": 97.8,
         "connectivity": 87.3,
-        "family_raising": 66.5,
+        "family_raising": 73.5,
         "civic_floor": 52.9,
         "climate_risk": 27.2,
         "streetscape": 71.2,
@@ -15951,7 +15951,7 @@
           "opponent_id": "ann-arbor-mi",
           "opponent_name": "Ann Arbor, MI",
           "outcome": "LOSS",
-          "reason": "Ann Arbor offers exceptional kid autonomy, outstanding public schools, and a ParkScore of 90, combining high walkability with family-friendly housing.",
+          "reason": "Ann Arbor offers exceptional park access, high pedestrian walkability, family-friendly university town infrastructure, and numerous independent bookstores ideal for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -15980,7 +15980,7 @@
       "scores": {
         "economic_gravity": 97.2,
         "connectivity": 87.2,
-        "family_raising": 95.1,
+        "family_raising": 86.6,
         "civic_floor": 83.9,
         "climate_risk": 27.1,
         "streetscape": 62.5,
@@ -16079,7 +16079,7 @@
           "opponent_id": "austin-tx",
           "opponent_name": "Austin, TX",
           "outcome": "WIN",
-          "reason": "Millburn offers exceptional public schools, high pedestrian safety and walkability, and a family-oriented suburban community matching elite calibration anchors.",
+          "reason": "Millburn offers exceptional pedestrian-friendly suburban living with high park density, excellent schools, and a safe, family-oriented community ideal for raising young kids.",
           "source": "elo_gemini"
         }
       ],
@@ -16108,7 +16108,7 @@
       "scores": {
         "economic_gravity": 96.5,
         "connectivity": 89.1,
-        "family_raising": 90.3,
+        "family_raising": 72.0,
         "civic_floor": 87.6,
         "climate_risk": 33.9,
         "streetscape": 56.1,
@@ -16206,8 +16206,8 @@
           "pillar": "family_raising",
           "opponent_id": "burlingame-ca",
           "opponent_name": "Burlingame, CA",
-          "outcome": "WIN",
-          "reason": "Scarsdale offers nationally renowned public schools, exceptional family-oriented community infrastructure, and high pedestrian safety tailored for raising children.",
+          "outcome": "LOSS",
+          "reason": "Burlingame offers exceptional walkability, superior park access, and a dense concentration of family-friendly amenities suited for early childhood.",
           "source": "elo_gemini"
         }
       ],
@@ -16236,7 +16236,7 @@
       "scores": {
         "economic_gravity": 97.8,
         "connectivity": 88.8,
-        "family_raising": 76.6,
+        "family_raising": 80.3,
         "civic_floor": 75.9,
         "climate_risk": 27.7,
         "streetscape": 61.2,
@@ -16332,10 +16332,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "highland-park-il",
-          "opponent_name": "Highland Park, IL",
-          "outcome": "LOSS",
-          "reason": "Highland Park offers superior park access, a higher ParkScore, and greater housing affordability for family-sized homes compared to Pelham.",
+          "opponent_id": "burlingame-ca",
+          "opponent_name": "Burlingame, CA",
+          "outcome": "WIN",
+          "reason": "Pelham offers exceptional transit-oriented density, high pedestrian connectivity, and close proximity to New York City's unmatched pediatric and cultural resources.",
           "source": "elo_gemini"
         }
       ],
@@ -16364,7 +16364,7 @@
       "scores": {
         "economic_gravity": 94.0,
         "connectivity": 89.4,
-        "family_raising": 47.5,
+        "family_raising": 59.1,
         "civic_floor": 49.6,
         "climate_risk": 48.9,
         "streetscape": 33.2,
@@ -16462,7 +16462,7 @@
           "opponent_id": "columbus-oh",
           "opponent_name": "Columbus, OH",
           "outcome": "WIN",
-          "reason": "Stamford offers superior safety, higher park scores, and access to excellent suburban schools within the New York metro area.",
+          "reason": "Stamford has superior pedestrian infrastructure, higher park density, and a better ParkScore, making it more walkable for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -16491,7 +16491,7 @@
       "scores": {
         "economic_gravity": 95.0,
         "connectivity": 88.8,
-        "family_raising": 85.7,
+        "family_raising": 74.0,
         "civic_floor": 86.7,
         "climate_risk": 49.2,
         "streetscape": 62.9,
@@ -16589,8 +16589,8 @@
           "pillar": "family_raising",
           "opponent_id": "boston-ma",
           "opponent_name": "Boston, MA",
-          "outcome": "WIN",
-          "reason": "Greenwich offers exceptional public schools, high family safety, spacious housing with yards, and excellent youth enrichment tailored for raising kids.",
+          "outcome": "LOSS",
+          "reason": "Boston offers superior urban walkability, comprehensive pediatric healthcare infrastructure, extensive park systems, and vibrant family amenities well-suited for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -16619,7 +16619,7 @@
       "scores": {
         "economic_gravity": 90.7,
         "connectivity": 70.5,
-        "family_raising": 82.7,
+        "family_raising": 68.2,
         "civic_floor": 73.8,
         "climate_risk": 52.7,
         "streetscape": 45.6,
@@ -16716,7 +16716,7 @@
           "opponent_id": "boise-id",
           "opponent_name": "Boise, ID",
           "outcome": "WIN",
-          "reason": "Fairfield offers exceptional public schools, high safety, and coastal New England suburbia ideally suited for raising children.",
+          "reason": "Fairfield offers superior pedestrian infrastructure, higher culinary acclaim, and an exceptional suburban-urban hybrid environment well-suited for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -16745,7 +16745,7 @@
       "scores": {
         "economic_gravity": 84.8,
         "connectivity": 67.4,
-        "family_raising": 97.2,
+        "family_raising": 83.5,
         "civic_floor": 93.1,
         "climate_risk": 30.2,
         "streetscape": 70.9,
@@ -16841,7 +16841,7 @@
           "opponent_id": "charleston-sc",
           "opponent_name": "Charleston, SC",
           "outcome": "WIN",
-          "reason": "Lexington offers exceptional public schools, high safety, and strong child autonomy, matching top-tier family-raising calibration anchors.",
+          "reason": "Lexington offers exceptional educational quality, top-tier pediatric access, and high park scores, making it ideal for raising young children despite higher costs.",
           "source": "elo_gemini"
         }
       ],
@@ -16870,7 +16870,7 @@
       "scores": {
         "economic_gravity": 84.4,
         "connectivity": 73.6,
-        "family_raising": 96.6,
+        "family_raising": 91.6,
         "civic_floor": 90.8,
         "climate_risk": 31.1,
         "streetscape": 66.6,
@@ -16967,7 +16967,7 @@
           "opponent_id": "austin-tx",
           "opponent_name": "Austin, TX",
           "outcome": "WIN",
-          "reason": "Wellesley offers exceptional public schools, high safety, abundant parks, and traditional New England kid autonomy, aligning closely with top calibration anchors.",
+          "reason": "Wellesley offers exceptional park access, excellent pediatric resources, and a safe, walkable, highly affluent environment ideal for raising young children.",
           "source": "elo_gemini"
         }
       ],
@@ -16996,7 +16996,7 @@
       "scores": {
         "economic_gravity": 85.6,
         "connectivity": 72.7,
-        "family_raising": 87.1,
+        "family_raising": 84.9,
         "civic_floor": 75.6,
         "climate_risk": 30.6,
         "streetscape": 69.6,
@@ -17091,8 +17091,8 @@
           "pillar": "family_raising",
           "opponent_id": "ann-arbor-mi",
           "opponent_name": "Ann Arbor, MI",
-          "outcome": "WIN",
-          "reason": "Arlington offers exceptional public schools, high pedestrian safety, and close proximity to Boston's enrichment opportunities, making it ideal for families.",
+          "outcome": "LOSS",
+          "reason": "Ann Arbor offers superior park access, high pedestrian walkability, and abundant family-oriented amenities with a vibrant university-town community.",
           "source": "elo_gemini"
         }
       ],
@@ -17121,7 +17121,7 @@
       "scores": {
         "economic_gravity": 85.3,
         "connectivity": 74.0,
-        "family_raising": 52.1,
+        "family_raising": 79.7,
         "civic_floor": 46.0,
         "climate_risk": 35.0,
         "streetscape": 81.4,
@@ -17217,7 +17217,7 @@
           "opponent_id": "bozeman-mt",
           "opponent_name": "Bozeman, MT",
           "outcome": "WIN",
-          "reason": "Salem offers superior pedestrian infrastructure, historic kid autonomy, and the educational and cultural depth of the Greater Boston metro area.",
+          "reason": "Salem offers superior dense, historic walkability, stroller-friendly sidewalks, and proximity to Boston's unmatched pediatric and cultural resources.",
           "source": "elo_gemini"
         }
       ],
@@ -17246,7 +17246,7 @@
       "scores": {
         "economic_gravity": 83.5,
         "connectivity": 70.7,
-        "family_raising": 99.0,
+        "family_raising": 91.8,
         "civic_floor": 93.4,
         "climate_risk": 29.9,
         "streetscape": 74.1,
@@ -17342,7 +17342,7 @@
           "opponent_id": "atlanta-ga",
           "opponent_name": "Atlanta, GA",
           "outcome": "WIN",
-          "reason": "Concord offers exceptional public schools, high pedestrian safety, abundant parks, and a quintessential New England family-oriented community ideal for raising kids.",
+          "reason": "Concord offers vastly superior pedestrian infrastructure, exceptional park access, and a safer, highly family-oriented environment for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -17371,7 +17371,7 @@
       "scores": {
         "economic_gravity": 73.5,
         "connectivity": 78.6,
-        "family_raising": 73.8,
+        "family_raising": 77.0,
         "civic_floor": 71.9,
         "climate_risk": 21.3,
         "streetscape": 74.2,
@@ -17467,7 +17467,7 @@
           "opponent_id": "cincinnati-oh",
           "opponent_name": "Cincinnati, OH",
           "outcome": "WIN",
-          "reason": "Bryn Mawr offers top-tier suburban public schools, exceptional pedestrian infrastructure, and a family-oriented community ideal for raising children.",
+          "reason": "Bryn Mawr offers an exceptionally walkable, dense rail-suburb setting with a very high ParkScore, strong independent retail, and outstanding access to family-friendly resources.",
           "source": "elo_gemini"
         }
       ],
@@ -17496,7 +17496,7 @@
       "scores": {
         "economic_gravity": 72.7,
         "connectivity": 77.4,
-        "family_raising": 84.5,
+        "family_raising": 70.1,
         "civic_floor": 77.8,
         "climate_risk": 22.7,
         "streetscape": 61.6,
@@ -17589,10 +17589,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "asheville-nc",
-          "opponent_name": "Asheville, NC",
+          "opponent_id": "birmingham-al",
+          "opponent_name": "Birmingham, AL",
           "outcome": "WIN",
-          "reason": "Wayne offers exceptional family-oriented suburban infrastructure, premier public schools in the Philadelphia metro area, and safe, walkable neighborhoods for children.",
+          "reason": "Wayne offers vastly superior pedestrian infrastructure, a higher ParkScore, and access to excellent suburban Philadelphia amenities for families with young kids.",
           "source": "elo_gemini"
         }
       ],
@@ -17621,7 +17621,7 @@
       "scores": {
         "economic_gravity": 73.8,
         "connectivity": 82.0,
-        "family_raising": 82.8,
+        "family_raising": 76.8,
         "civic_floor": 76.3,
         "climate_risk": 21.8,
         "streetscape": 69.9,
@@ -17717,7 +17717,7 @@
           "opponent_id": "arlington-va",
           "opponent_name": "Arlington, VA",
           "outcome": "LOSS",
-          "reason": "Arlington offers exceptional public schools, high pedestrian connectivity, top-tier park scores, and immense kid autonomy near Washington, D.C.",
+          "reason": "Arlington offers exceptional urban walkability, highly rated parks, robust pedestrian infrastructure, and comprehensive family amenities ideal for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -17746,7 +17746,7 @@
       "scores": {
         "economic_gravity": 80.6,
         "connectivity": 87.8,
-        "family_raising": 80.8,
+        "family_raising": 80.0,
         "civic_floor": 70.8,
         "climate_risk": 47.0,
         "streetscape": 46.1,
@@ -17844,7 +17844,7 @@
           "opponent_id": "albuquerque-nm",
           "opponent_name": "Albuquerque, NM",
           "outcome": "WIN",
-          "reason": "Falls Church offers exceptional public schools, high pedestrian safety, and a family-oriented suburban community near Washington D.C.",
+          "reason": "Falls Church offers exceptional pedestrian infrastructure, top-tier regional resources, and high safety, making it superior for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -17873,7 +17873,7 @@
       "scores": {
         "economic_gravity": 80.8,
         "connectivity": 89.0,
-        "family_raising": 56.2,
+        "family_raising": 71.4,
         "civic_floor": 50.1,
         "climate_risk": 25.5,
         "streetscape": 40.9,
@@ -17971,7 +17971,7 @@
           "opponent_id": "alexandria-va",
           "opponent_name": "Alexandria, VA",
           "outcome": "LOSS",
-          "reason": "Alexandria offers superior pedestrian infrastructure, higher park scores, and exceptional educational enrichment options within a historic family-friendly setting.",
+          "reason": "Alexandria has superior pedestrian infrastructure, a higher concentration of family-oriented urban amenities, and a slightly higher ParkScore than Silver Spring.",
           "source": "elo_gemini"
         }
       ],
@@ -18000,7 +18000,7 @@
       "scores": {
         "economic_gravity": 66.1,
         "connectivity": 50.1,
-        "family_raising": 49.4,
+        "family_raising": 59.3,
         "civic_floor": 43.2,
         "climate_risk": 36.5,
         "streetscape": 78.6,
@@ -18094,10 +18094,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "baltimore-md",
-          "opponent_name": "Baltimore, MD",
+          "opponent_id": "charlotte-nc",
+          "opponent_name": "Charlotte, NC",
           "outcome": "WIN",
-          "reason": "Annapolis offers a safer, more cohesive suburban-coastal environment with superior park access and family housing practicality compared to Baltimore.",
+          "reason": "Annapolis offers significantly better pedestrian infrastructure, park access, and a dense historic core ideal for stroller-friendly family life.",
           "source": "elo_gemini"
         }
       ],
@@ -18126,7 +18126,7 @@
       "scores": {
         "economic_gravity": 85.4,
         "connectivity": 85.1,
-        "family_raising": 95.8,
+        "family_raising": 76.7,
         "civic_floor": 91.0,
         "climate_risk": 24.3,
         "streetscape": 63.8,
@@ -18223,7 +18223,7 @@
           "opponent_id": "charlottesville-va",
           "opponent_name": "Charlottesville, VA",
           "outcome": "WIN",
-          "reason": "Winnetka offers exceptional public schools, high safety, excellent youth amenities, and a strong family-oriented community that outperforms Charlottesville for raising kids.",
+          "reason": "Winnetka offers exceptional safety, outstanding parks, high pedestrian connectivity, and close proximity to the world-class family amenities of the Chicago metro area.",
           "source": "elo_gemini"
         }
       ],
@@ -18252,7 +18252,7 @@
       "scores": {
         "economic_gravity": 86.0,
         "connectivity": 90.2,
-        "family_raising": 92.3,
+        "family_raising": 77.9,
         "civic_floor": 84.1,
         "climate_risk": 24.4,
         "streetscape": 69.6,
@@ -18346,10 +18346,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "boulder-co",
-          "opponent_name": "Boulder, CO",
-          "outcome": "WIN",
-          "reason": "Wilmette offers exceptional North Shore public schools, high safety, walkable neighborhoods, and strong family infrastructure tailored specifically for raising children.",
+          "opponent_id": "ann-arbor-mi",
+          "opponent_name": "Ann Arbor, MI",
+          "outcome": "LOSS",
+          "reason": "Ann Arbor offers a superior walkable urban core, high ParkScore, and vibrant university-town amenities for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -18378,7 +18378,7 @@
       "scores": {
         "economic_gravity": 84.1,
         "connectivity": 84.9,
-        "family_raising": 88.6,
+        "family_raising": 73.2,
         "civic_floor": 80.6,
         "climate_risk": 25.0,
         "streetscape": 56.6,
@@ -18474,8 +18474,8 @@
           "pillar": "family_raising",
           "opponent_id": "alexandria-va",
           "opponent_name": "Alexandria, VA",
-          "outcome": "WIN",
-          "reason": "Highland Park offers exceptional suburban schools, safety, and a family-oriented community ideally suited for raising children.",
+          "outcome": "LOSS",
+          "reason": "Alexandria offers superior pedestrian infrastructure, a higher density of walkable core POIs, and exceptional proximity to urban amenities ideal for families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -18504,7 +18504,7 @@
       "scores": {
         "economic_gravity": 61.0,
         "connectivity": 66.2,
-        "family_raising": 53.6,
+        "family_raising": 75.9,
         "civic_floor": 52.1,
         "climate_risk": 43.3,
         "streetscape": 61.2,
@@ -18600,7 +18600,7 @@
           "opponent_id": "durham-nc",
           "opponent_name": "Durham, NC",
           "outcome": "WIN",
-          "reason": "Lakewood offers superior walkability, higher ParkScore, denser traditional neighborhood grid, and better everyday kid autonomy than Durham.",
+          "reason": "Lakewood offers superior pedestrian connectivity, a higher ParkScore, and denser walkable amenities ideal for families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -18629,7 +18629,7 @@
       "scores": {
         "economic_gravity": 74.3,
         "connectivity": 70.8,
-        "family_raising": 63.0,
+        "family_raising": 65.6,
         "civic_floor": 57.5,
         "climate_risk": 22.2,
         "streetscape": 37.7,
@@ -18724,8 +18724,8 @@
           "pillar": "family_raising",
           "opponent_id": "bellingham-wa",
           "opponent_name": "Bellingham, WA",
-          "outcome": "WIN",
-          "reason": "St. Louis Park offers exceptional family infrastructure, highly-rated schools, extensive parks, and greater housing affordability within the Minneapolis metro.",
+          "outcome": "LOSS",
+          "reason": "Bellingham offers superior park access, a higher pedestrian proxy score, and a vibrant community with abundant natural amenities for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -18754,7 +18754,7 @@
       "scores": {
         "economic_gravity": 75.7,
         "connectivity": 61.8,
-        "family_raising": 42.4,
+        "family_raising": 39.0,
         "civic_floor": 43.7,
         "climate_risk": 23.7,
         "streetscape": 47.3,
@@ -18850,7 +18850,7 @@
           "opponent_id": "annapolis-md",
           "opponent_name": "Annapolis, MD",
           "outcome": "LOSS",
-          "reason": "Annapolis offers superior parks, higher ParkScore, and excellent family infrastructure, making it a wonderful environment for raising children.",
+          "reason": "Annapolis offers superior park access, higher pedestrian connectivity, and a robust park score, making it much more stroller-friendly for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -18879,7 +18879,7 @@
       "scores": {
         "economic_gravity": 90.1,
         "connectivity": 86.8,
-        "family_raising": 53.7,
+        "family_raising": 90.7,
         "civic_floor": 51.5,
         "climate_risk": 37.3,
         "streetscape": 68.6,
@@ -18975,7 +18975,7 @@
           "opponent_id": "fort-lauderdale-fl",
           "opponent_name": "Fort Lauderdale, FL",
           "outcome": "WIN",
-          "reason": "Santa Monica offers superior pedestrian safety, higher ParkScores, excellent school access, and greater child autonomy than Fort Lauderdale.",
+          "reason": "Santa Monica offers superior pedestrian infrastructure, a higher ParkScore, and a dense, walkable urban fabric ideal for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -19004,7 +19004,7 @@
       "scores": {
         "economic_gravity": 91.2,
         "connectivity": 87.0,
-        "family_raising": 49.3,
+        "family_raising": 62.0,
         "civic_floor": 45.6,
         "climate_risk": 37.5,
         "streetscape": 51.2,
@@ -19101,7 +19101,7 @@
           "opponent_id": "athens-ga",
           "opponent_name": "Athens, GA",
           "outcome": "WIN",
-          "reason": "Culver City offers superior park access, strong pedestrian infrastructure, and excellent educational options within the Los Angeles metro area.",
+          "reason": "Culver City offers superior dense neighborhood parks, exceptional pedestrian and stroller-friendly infrastructure, and robust regional pediatric access within the Los Angeles metro.",
           "source": "elo_gemini"
         }
       ],
@@ -19130,7 +19130,7 @@
       "scores": {
         "economic_gravity": 94.7,
         "connectivity": 77.9,
-        "family_raising": 75.0,
+        "family_raising": 73.9,
         "civic_floor": 68.9,
         "climate_risk": 42.4,
         "streetscape": 41.6,
@@ -19227,8 +19227,8 @@
           "pillar": "family_raising",
           "opponent_id": "alexandria-va",
           "opponent_name": "Alexandria, VA",
-          "outcome": "WIN",
-          "reason": "Menlo Park offers exceptional public schools, high safety, excellent youth enrichment, and strong family-oriented communities despite extreme housing costs.",
+          "outcome": "LOSS",
+          "reason": "Alexandria offers superior stroller-friendly walkability, higher POI density, and a more vibrant urban streetscape well-suited for young families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -19257,7 +19257,7 @@
       "scores": {
         "economic_gravity": 97.0,
         "connectivity": 78.5,
-        "family_raising": 59.3,
+        "family_raising": 71.9,
         "civic_floor": 55.2,
         "climate_risk": 57.4,
         "streetscape": 32.8,
@@ -19352,10 +19352,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "ardmore-pa",
-          "opponent_name": "Ardmore, PA",
+          "opponent_id": "bronxville-ny",
+          "opponent_name": "Bronxville, NY",
           "outcome": "LOSS",
-          "reason": "Ardmore offers exceptional family-oriented amenities, strong walkability, and great park access at a much more practical housing cost than San Mateo.",
+          "reason": "Bronxville offers superior dense, highly walkable village charm and stroller-friendliness with exceptional regional transit access compared to San Mateo.",
           "source": "elo_gemini"
         }
       ],
@@ -19384,7 +19384,7 @@
       "scores": {
         "economic_gravity": 87.7,
         "connectivity": 77.3,
-        "family_raising": 74.1,
+        "family_raising": 71.7,
         "civic_floor": 67.6,
         "climate_risk": 33.4,
         "streetscape": 27.3,
@@ -19480,7 +19480,7 @@
           "opponent_id": "albany-ny",
           "opponent_name": "Albany, NY",
           "outcome": "WIN",
-          "reason": "Bellevue offers exceptional public schools, high safety, superior park access, and a family-oriented suburban environment ideal for raising children.",
+          "reason": "Bellevue offers superior park access with a higher ParkScore of 88, more parks within 2km, and excellent family-oriented infrastructure.",
           "source": "elo_gemini"
         }
       ],
@@ -19509,7 +19509,7 @@
       "scores": {
         "economic_gravity": 74.3,
         "connectivity": 82.1,
-        "family_raising": 50.0,
+        "family_raising": 87.4,
         "civic_floor": 40.1,
         "climate_risk": 23.6,
         "streetscape": 59.4,
@@ -19605,7 +19605,7 @@
           "opponent_id": "ferndale-mi",
           "opponent_name": "Ferndale, MI",
           "outcome": "WIN",
-          "reason": "St. Paul offers superior park access, higher pedestrian connectivity, and robust family infrastructure compared to Ferndale.",
+          "reason": "St. Paul offers superior park access, higher ParkScore, better pedestrian metrics, and extensive family-friendly urban infrastructure.",
           "source": "elo_gemini"
         }
       ],
@@ -19634,7 +19634,7 @@
       "scores": {
         "economic_gravity": 84.6,
         "connectivity": 74.9,
-        "family_raising": 33.7,
+        "family_raising": 59.3,
         "civic_floor": 24.2,
         "climate_risk": 34.9,
         "streetscape": 40.8,
@@ -19730,7 +19730,7 @@
           "opponent_id": "athens-ga",
           "opponent_name": "Athens, GA",
           "outcome": "WIN",
-          "reason": "Tacoma offers superior park access, a higher ParkScore, and greater neighborhood connectivity well-suited for raising families.",
+          "reason": "Tacoma offers superior park access, a higher ParkScore, and a dense, family-friendly urban fabric within the Seattle metro area well-suited for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -19759,7 +19759,7 @@
       "scores": {
         "economic_gravity": 40.6,
         "connectivity": 28.3,
-        "family_raising": 30.0,
+        "family_raising": 37.9,
         "civic_floor": 25.2,
         "climate_risk": 29.1,
         "streetscape": 43.2,
@@ -19853,7 +19853,7 @@
           "opponent_id": "dallas-tx",
           "opponent_name": "Dallas, TX",
           "outcome": "WIN",
-          "reason": "Spokane offers better pedestrian infrastructure, higher park access, and a more family-friendly environment compared to the car-dependent core of Dallas.",
+          "reason": "Spokane offers better park access, higher pedestrian scores, and a more family-friendly scale than sprawling Dallas for early childhood needs.",
           "source": "elo_gemini"
         }
       ],
@@ -19882,7 +19882,7 @@
       "scores": {
         "economic_gravity": 30.1,
         "connectivity": 29.3,
-        "family_raising": 47.2,
+        "family_raising": 63.2,
         "civic_floor": 42.7,
         "climate_risk": 28.0,
         "streetscape": 42.3,
@@ -19973,10 +19973,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "asheville-nc",
-          "opponent_name": "Asheville, NC",
-          "outcome": "WIN",
-          "reason": "Eugene offers superior park access, higher pedestrian connectivity, and a family-friendly bike culture that supports child autonomy better than Asheville.",
+          "opponent_id": "ashland-or",
+          "opponent_name": "Ashland, OR",
+          "outcome": "LOSS",
+          "reason": "Ashland offers a higher pedestrian walkability proxy, a superior ParkScore of 92, and abundant parks, making it ideal for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -20005,7 +20005,7 @@
       "scores": {
         "economic_gravity": 43.6,
         "connectivity": 29.6,
-        "family_raising": 20.3,
+        "family_raising": 33.8,
         "civic_floor": 29.9,
         "climate_risk": 38.7,
         "streetscape": 20.7,
@@ -20096,10 +20096,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "austin-tx",
-          "opponent_name": "Austin, TX",
+          "opponent_id": "boise-id",
+          "opponent_name": "Boise, ID",
           "outcome": "LOSS",
-          "reason": "Austin offers superior educational opportunities, stronger family infrastructure, and diverse youth enrichment compared to Reno.",
+          "reason": "Boise offers better pedestrian infrastructure, higher ParkScore, and a more family-friendly environment for early childhood than Reno.",
           "source": "elo_gemini"
         }
       ],
@@ -20128,7 +20128,7 @@
       "scores": {
         "economic_gravity": 60.4,
         "connectivity": 50.7,
-        "family_raising": 13.9,
+        "family_raising": 22.0,
         "civic_floor": 20.7,
         "climate_risk": 35.1,
         "streetscape": 13.8,
@@ -20224,7 +20224,7 @@
           "opponent_id": "albuquerque-nm",
           "opponent_name": "Albuquerque, NM",
           "outcome": "LOSS",
-          "reason": "Albuquerque outperforms Las Vegas on park access, pedestrian connectivity, and family-oriented housing affordability, making it a more suitable environment for raising kids.",
+          "reason": "Albuquerque features significantly better pedestrian infrastructure and higher ParkScore rankings than Las Vegas, making it more manageable for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -20253,7 +20253,7 @@
       "scores": {
         "economic_gravity": 43.3,
         "connectivity": 49.3,
-        "family_raising": 13.7,
+        "family_raising": 39.1,
         "civic_floor": 16.8,
         "climate_risk": 32.4,
         "streetscape": 20.7,
@@ -20346,10 +20346,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "athens-ga",
-          "opponent_name": "Athens, GA",
+          "opponent_id": "brookline-ma",
+          "opponent_name": "Brookline, MA",
           "outcome": "LOSS",
-          "reason": "Athens offers superior street connectivity, higher pedestrian density, and a strong university-town community that supports family life and youth enrichment.",
+          "reason": "Brookline offers exceptional pedestrian walkability, high park density, top-tier pediatric access, and an ideal environment for raising young children.",
           "source": "elo_gemini"
         }
       ],
@@ -20378,7 +20378,7 @@
       "scores": {
         "economic_gravity": 59.8,
         "connectivity": 44.2,
-        "family_raising": 16.4,
+        "family_raising": 23.6,
         "civic_floor": 16.4,
         "climate_risk": 32.4,
         "streetscape": 19.8,
@@ -20474,7 +20474,7 @@
           "opponent_id": "berkeley-ca",
           "opponent_name": "Berkeley, CA",
           "outcome": "LOSS",
-          "reason": "Berkeley offers superior pedestrian safety, exceptional educational enrichment, high park access, and a strong community environment for raising children.",
+          "reason": "Berkeley offers exceptional stroller-friendly walkability, high ParkScore, dense urban amenities, and strong pediatric and early education access compared to San Antonio.",
           "source": "elo_gemini"
         }
       ],
@@ -20503,7 +20503,7 @@
       "scores": {
         "economic_gravity": 84.4,
         "connectivity": 83.2,
-        "family_raising": 15.5,
+        "family_raising": 28.8,
         "civic_floor": 19.9,
         "climate_risk": 29.5,
         "streetscape": 19.8,
@@ -20600,7 +20600,7 @@
           "opponent_id": "alexandria-va",
           "opponent_name": "Alexandria, VA",
           "outcome": "LOSS",
-          "reason": "Alexandria offers vastly superior pedestrian safety, higher ParkScores, excellent public schools, and greater kid autonomy than Fort Worth.",
+          "reason": "Alexandria offers superior stroller-friendly walkability, higher density of family-oriented POIs, and an exceptional ParkScore compared to Fort Worth.",
           "source": "elo_gemini"
         }
       ],
@@ -20629,7 +20629,7 @@
       "scores": {
         "economic_gravity": 51.8,
         "connectivity": 51.6,
-        "family_raising": 12.1,
+        "family_raising": 33.4,
         "civic_floor": 13.9,
         "climate_risk": 27.6,
         "streetscape": 15.5,
@@ -20725,7 +20725,7 @@
           "opponent_id": "ardmore-pa",
           "opponent_name": "Ardmore, PA",
           "outcome": "LOSS",
-          "reason": "Ardmore offers exceptional pedestrian connectivity, top-tier suburban schools, high safety, and abundant parks ideal for raising children.",
+          "reason": "Ardmore offers superior pedestrian infrastructure, a higher concentration of family-friendly POIs, and a walkable, stroller-friendly suburban core compared to Oklahoma City.",
           "source": "elo_gemini"
         }
       ],
@@ -20754,7 +20754,7 @@
       "scores": {
         "economic_gravity": 47.1,
         "connectivity": 25.6,
-        "family_raising": 17.4,
+        "family_raising": 25.0,
         "civic_floor": 14.3,
         "climate_risk": 29.3,
         "streetscape": 16.1,
@@ -20850,7 +20850,7 @@
           "opponent_id": "bloomington-in",
           "opponent_name": "Bloomington, IN",
           "outcome": "LOSS",
-          "reason": "Bloomington offers superior park access, higher pedestrian connectivity, and a family-friendly university town environment with excellent educational enrichment.",
+          "reason": "Bloomington offers a higher ParkScore, better pedestrian infrastructure, and a dense university-town environment well-suited for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -20879,7 +20879,7 @@
       "scores": {
         "economic_gravity": 53.9,
         "connectivity": 52.4,
-        "family_raising": 8.0,
+        "family_raising": 22.3,
         "civic_floor": 3.8,
         "climate_risk": 28.9,
         "streetscape": 27.3,
@@ -20972,10 +20972,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "birmingham-al",
-          "opponent_name": "Birmingham, AL",
+          "opponent_id": "charleston-sc",
+          "opponent_name": "Charleston, SC",
           "outcome": "LOSS",
-          "reason": "Birmingham offers slightly better park access, higher pedestrian metrics, and a stronger overall family livability environment compared to Memphis.",
+          "reason": "Charleston offers significantly higher pedestrian walkability, better park access, and a more family-friendly urban core than Memphis for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -21004,7 +21004,7 @@
       "scores": {
         "economic_gravity": 43.8,
         "connectivity": 25.7,
-        "family_raising": 18.8,
+        "family_raising": 27.8,
         "civic_floor": 22.3,
         "climate_risk": 31.5,
         "streetscape": 21.9,
@@ -21100,7 +21100,7 @@
           "opponent_id": "bozeman-mt",
           "opponent_name": "Bozeman, MT",
           "outcome": "LOSS",
-          "reason": "Bozeman offers superior park access, higher ParkScore, and a safer, family-friendly environment despite significantly higher housing costs.",
+          "reason": "Bozeman offers superior park density, a higher ParkScore of 92, and better pedestrian infrastructure tailored for young family activities.",
           "source": "elo_gemini"
         }
       ],
@@ -21129,7 +21129,7 @@
       "scores": {
         "economic_gravity": 36.1,
         "connectivity": 21.9,
-        "family_raising": 32.4,
+        "family_raising": 27.3,
         "civic_floor": 32.5,
         "climate_risk": 38.8,
         "streetscape": 37.3,
@@ -21220,10 +21220,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "chicago-il",
-          "opponent_name": "Chicago, IL",
-          "outcome": "WIN",
-          "reason": "Lexington offers family-sized housing affordability, excellent green space access, and a community-oriented environment well-suited for raising children.",
+          "opponent_id": "charleston-sc",
+          "opponent_name": "Charleston, SC",
+          "outcome": "LOSS",
+          "reason": "Charleston offers superior walkable core POIs, pedestrian infrastructure, and urban vibrancy that better support stroller-friendly routines for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -21252,7 +21252,7 @@
       "scores": {
         "economic_gravity": 53.3,
         "connectivity": 34.1,
-        "family_raising": 12.7,
+        "family_raising": 22.0,
         "civic_floor": 8.2,
         "climate_risk": 26.1,
         "streetscape": 26.1,
@@ -21348,7 +21348,7 @@
           "opponent_id": "burlington-vt",
           "opponent_name": "Burlington, VT",
           "outcome": "LOSS",
-          "reason": "Burlington offers superior kid autonomy, pedestrian safety, park access, and overall community livability compared to Birmingham.",
+          "reason": "Burlington offers superior walkability, a higher ParkScore, and a dense, family-friendly urban environment ideal for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -21377,7 +21377,7 @@
       "scores": {
         "economic_gravity": 66.0,
         "connectivity": 76.9,
-        "family_raising": 20.8,
+        "family_raising": 39.6,
         "civic_floor": 22.6,
         "climate_risk": 27.7,
         "streetscape": 19.8,
@@ -21474,7 +21474,7 @@
           "opponent_id": "arlington-va",
           "opponent_name": "Arlington, VA",
           "outcome": "LOSS",
-          "reason": "Arlington offers superior public schools, exceptional kid autonomy with high walkability, and strong park access.",
+          "reason": "Arlington offers superior walkability, a much higher ParkScore of 92, dense pedestrian infrastructure, and a family-friendly environment for early childhood.",
           "source": "elo_gemini"
         }
       ],
@@ -21503,7 +21503,7 @@
       "scores": {
         "economic_gravity": 58.7,
         "connectivity": 50.1,
-        "family_raising": 11.1,
+        "family_raising": 23.9,
         "civic_floor": 22.0,
         "climate_risk": 28.4,
         "streetscape": 26.1,
@@ -21599,7 +21599,7 @@
           "opponent_id": "baltimore-md",
           "opponent_name": "Baltimore, MD",
           "outcome": "LOSS",
-          "reason": "Baltimore offers superior urban density, pedestrian infrastructure, and cultural amenities supporting child autonomy compared to sprawling Jacksonville.",
+          "reason": "Baltimore offers significantly better urban density, pedestrian infrastructure, and park accessibility suited for stroller-friendly daily errands with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -21628,7 +21628,7 @@
       "scores": {
         "economic_gravity": 38.0,
         "connectivity": 14.5,
-        "family_raising": 33.5,
+        "family_raising": 38.3,
         "civic_floor": 38.4,
         "climate_risk": 33.2,
         "streetscape": 37.3,
@@ -21721,8 +21721,8 @@
           "pillar": "family_raising",
           "opponent_id": "baltimore-md",
           "opponent_name": "Baltimore, MD",
-          "outcome": "WIN",
-          "reason": "Sarasota offers superior safety, higher park scores, and a family-friendly environment compared to Baltimore's severe crime and struggling school districts.",
+          "outcome": "LOSS",
+          "reason": "Baltimore offers superior urban density, pedestrian infrastructure, and traditional neighborhood walkability with accessible parks and independent amenities for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -21751,7 +21751,7 @@
       "scores": {
         "economic_gravity": 82.5,
         "connectivity": 82.5,
-        "family_raising": 25.5,
+        "family_raising": 37.0,
         "civic_floor": 27.0,
         "climate_risk": 32.3,
         "streetscape": 29.7,
@@ -21849,7 +21849,7 @@
           "opponent_id": "annapolis-md",
           "opponent_name": "Annapolis, MD",
           "outcome": "LOSS",
-          "reason": "Annapolis offers superior walkability, a higher ParkScore, strong historic community feel, and better overall educational and family infrastructure than Fort Lauderdale.",
+          "reason": "Annapolis has superior pedestrian infrastructure, a higher ParkScore, and better walkable neighborhood amenities suited for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -21878,7 +21878,7 @@
       "scores": {
         "economic_gravity": 46.3,
         "connectivity": 56.4,
-        "family_raising": 17.8,
+        "family_raising": 38.1,
         "civic_floor": 20.9,
         "climate_risk": 37.7,
         "streetscape": 25.4,
@@ -21974,7 +21974,7 @@
           "opponent_id": "boston-ma",
           "opponent_name": "Boston, MA",
           "outcome": "LOSS",
-          "reason": "Boston offers superior educational infrastructure, higher walkability, excellent park access, and a strong family-oriented urban community compared to Norfolk.",
+          "reason": "Boston offers vastly superior stroller-friendly walkability, higher ParkScore, robust pedestrian infrastructure, and rich early childhood amenities compared to Norfolk.",
           "source": "elo_gemini"
         }
       ],
@@ -22003,7 +22003,7 @@
       "scores": {
         "economic_gravity": 58.5,
         "connectivity": 53.8,
-        "family_raising": 15.9,
+        "family_raising": 38.8,
         "civic_floor": 18.3,
         "climate_risk": 50.9,
         "streetscape": 27.2,
@@ -22099,7 +22099,7 @@
           "opponent_id": "charleston-sc",
           "opponent_name": "Charleston, SC",
           "outcome": "LOSS",
-          "reason": "Charleston offers superior overall amenities, park access, and a family-friendly coastal environment compared to Hartford.",
+          "reason": "Charleston offers significantly more neighborhood POIs, higher pedestrian engagement proxies, and better family-friendly culinary and park infrastructure than Hartford.",
           "source": "elo_gemini"
         }
       ],
@@ -22128,7 +22128,7 @@
       "scores": {
         "economic_gravity": 47.1,
         "connectivity": 67.9,
-        "family_raising": 29.1,
+        "family_raising": 43.6,
         "civic_floor": 29.3,
         "climate_risk": 37.3,
         "streetscape": 32.7,
@@ -22221,10 +22221,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "highland-park-il",
-          "opponent_name": "Highland Park, IL",
+          "opponent_id": "asheville-nc",
+          "opponent_name": "Asheville, NC",
           "outcome": "LOSS",
-          "reason": "Highland Park offers superior public schools, a higher ParkScore, exceptional pedestrian safety, and an affluent family-oriented community ideally suited for raising children.",
+          "reason": "Asheville has superior park density, higher ParkScore, and greater pedestrian walkability which benefits families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -22253,7 +22253,7 @@
       "scores": {
         "economic_gravity": 49.3,
         "connectivity": 46.1,
-        "family_raising": 26.1,
+        "family_raising": 37.6,
         "civic_floor": 23.4,
         "climate_risk": 37.8,
         "streetscape": 43.2,
@@ -22349,7 +22349,7 @@
           "opponent_id": "ann-arbor-mi",
           "opponent_name": "Ann Arbor, MI",
           "outcome": "LOSS",
-          "reason": "Ann Arbor offers exceptional public schools, high pedestrian safety, numerous bookstores, and a strong family-oriented community superior to Albany.",
+          "reason": "Ann Arbor offers significantly better pedestrian infrastructure, a very high ParkScore of 90, and an exceptional independent business and family-friendly environment.",
           "source": "elo_gemini"
         }
       ],
@@ -22378,7 +22378,7 @@
       "scores": {
         "economic_gravity": 40.5,
         "connectivity": 37.6,
-        "family_raising": 12.9,
+        "family_raising": 34.9,
         "civic_floor": 18.8,
         "climate_risk": 39.4,
         "streetscape": 29.7,
@@ -22474,7 +22474,7 @@
           "opponent_id": "alexandria-va",
           "opponent_name": "Alexandria, VA",
           "outcome": "LOSS",
-          "reason": "Alexandria offers exceptional public schools, high pedestrian safety, strong community enrichment, and extensive park access compared to Syracuse.",
+          "reason": "Alexandria offers superior pedestrian infrastructure, a higher concentration of family-friendly POIs, and a remarkably high ParkScore well-suited for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -22503,7 +22503,7 @@
       "scores": {
         "economic_gravity": 34.9,
         "connectivity": 17.4,
-        "family_raising": 39.5,
+        "family_raising": 37.0,
         "civic_floor": 39.1,
         "climate_risk": 34.4,
         "streetscape": 15.9,
@@ -22594,10 +22594,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "anchorage-ak",
-          "opponent_name": "Anchorage, AK",
-          "outcome": "WIN",
-          "reason": "Sioux Falls offers more affordable family-sized housing, flat and walkable neighborhoods, and a lower cost of living ideal for families.",
+          "opponent_id": "atlanta-ga",
+          "opponent_name": "Atlanta, GA",
+          "outcome": "LOSS",
+          "reason": "Atlanta offers higher density, superior pedestrian infrastructure proxies, and richer cultural amenities well-suited for young families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -22626,7 +22626,7 @@
       "scores": {
         "economic_gravity": 33.5,
         "connectivity": 43.3,
-        "family_raising": 30.1,
+        "family_raising": 43.6,
         "civic_floor": 33.4,
         "climate_risk": 21.9,
         "streetscape": 17.2,
@@ -22721,8 +22721,8 @@
           "pillar": "family_raising",
           "opponent_id": "baltimore-md",
           "opponent_name": "Baltimore, MD",
-          "outcome": "WIN",
-          "reason": "Anchorage offers superior family-oriented safety, higher ParkScores, and a more manageable housing spread well-suited for raising children compared to Baltimore.",
+          "outcome": "LOSS",
+          "reason": "Baltimore offers much higher density, superior pedestrian infrastructure, and a robust urban fabric with diverse family amenities accessible without car dependency.",
           "source": "elo_gemini"
         }
       ],
@@ -22751,7 +22751,7 @@
       "scores": {
         "economic_gravity": 38.7,
         "connectivity": 51.7,
-        "family_raising": 70.2,
+        "family_raising": 63.9,
         "civic_floor": 57.9,
         "climate_risk": 24.3,
         "streetscape": 48.3,
@@ -22847,7 +22847,7 @@
           "opponent_id": "albuquerque-nm",
           "opponent_name": "Albuquerque, NM",
           "outcome": "WIN",
-          "reason": "Fort Collins offers superior park access, higher pedestrian connectivity, and a safer environment ideal for raising children.",
+          "reason": "Fort Collins offers superior park access, higher pedestrian infrastructure, and a family-friendly environment that outperforms Albuquerque for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -22876,7 +22876,7 @@
       "scores": {
         "economic_gravity": 8.8,
         "connectivity": 6.3,
-        "family_raising": 55.9,
+        "family_raising": 59.3,
         "civic_floor": 58.8,
         "climate_risk": 34.8,
         "streetscape": 46.2,
@@ -22970,7 +22970,7 @@
           "opponent_id": "berkeley-ca",
           "opponent_name": "Berkeley, CA",
           "outcome": "LOSS",
-          "reason": "Berkeley offers superior educational enrichment, exceptional pedestrian infrastructure, and an established family-oriented community ideal for raising children.",
+          "reason": "Berkeley offers superior stroller-friendly walkability, dense urban amenities, high pedestrian infrastructure, and proximity to world-class pediatric access and early childhood communities.",
           "source": "elo_gemini"
         }
       ],
@@ -22999,7 +22999,7 @@
       "scores": {
         "economic_gravity": 9.0,
         "connectivity": 1.0,
-        "family_raising": 59.6,
+        "family_raising": 51.9,
         "civic_floor": 68.7,
         "climate_risk": 45.2,
         "streetscape": 37.9,
@@ -23093,7 +23093,7 @@
           "opponent_id": "ashland-or",
           "opponent_name": "Ashland, OR",
           "outcome": "LOSS",
-          "reason": "Ashland offers much more accessible housing prices and a walkable college-town environment suited for raising children compared to the extremely expensive Steamboat Springs.",
+          "reason": "Ashland offers superior pedestrian infrastructure, a vibrant walkable core with abundant parks, and significantly lower housing costs compared to Steamboat Springs.",
           "source": "elo_gemini"
         }
       ],
@@ -23122,7 +23122,7 @@
       "scores": {
         "economic_gravity": 8.0,
         "connectivity": 7.5,
-        "family_raising": 48.2,
+        "family_raising": 49.7,
         "civic_floor": 47.4,
         "climate_risk": 36.6,
         "streetscape": 41.8,
@@ -23213,10 +23213,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "austin-tx",
-          "opponent_name": "Austin, TX",
-          "outcome": "WIN",
-          "reason": "Flagstaff offers superior park access, high ParkScore, and a safer environment fostering greater child autonomy than Austin.",
+          "opponent_id": "davis-ca",
+          "opponent_name": "Davis, CA",
+          "outcome": "LOSS",
+          "reason": "Davis offers superior pedestrian infrastructure, higher streetscape connectivity, and a bike-centric culture that makes navigating with young children significantly easier.",
           "source": "elo_gemini"
         }
       ],
@@ -23245,7 +23245,7 @@
       "scores": {
         "economic_gravity": 8.0,
         "connectivity": 1.0,
-        "family_raising": 48.8,
+        "family_raising": 51.4,
         "civic_floor": 67.8,
         "climate_risk": 38.8,
         "streetscape": 48.7,
@@ -23336,10 +23336,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "albuquerque-nm",
-          "opponent_name": "Albuquerque, NM",
-          "outcome": "WIN",
-          "reason": "Jackson offers exceptional safety, high ParkScore, and incredible outdoor recreation for families, despite extreme housing costs.",
+          "opponent_id": "alexandria-va",
+          "opponent_name": "Alexandria, VA",
+          "outcome": "LOSS",
+          "reason": "Alexandria offers superior stroller-friendly walkability, pediatric access, and urban density compared to Jackson's resort-town environment.",
           "source": "elo_gemini"
         }
       ],
@@ -23368,7 +23368,7 @@
       "scores": {
         "economic_gravity": 16.3,
         "connectivity": 16.1,
-        "family_raising": 55.6,
+        "family_raising": 50.9,
         "civic_floor": 64.7,
         "climate_risk": 29.4,
         "streetscape": 34.9,
@@ -23461,8 +23461,8 @@
           "pillar": "family_raising",
           "opponent_id": "buffalo-ny",
           "opponent_name": "Buffalo, NY",
-          "outcome": "WIN",
-          "reason": "Whitefish offers exceptional park access, high pedestrian safety, and an outdoor-focused environment ideal for raising children, despite higher housing costs.",
+          "outcome": "LOSS",
+          "reason": "Buffalo offers better urban infrastructure, pediatric access, and family services for toddlers than remote Whitefish.",
           "source": "elo_gemini"
         }
       ],
@@ -23585,7 +23585,7 @@
           "opponent_id": "albany-ny",
           "opponent_name": "Albany, NY",
           "outcome": "WIN",
-          "reason": "Ashland offers superior pedestrian connectivity, a higher ParkScore, exceptional cultural enrichment, and a family-friendly community environment well-suited for raising children.",
+          "reason": "Ashland features superior park access, a higher streetscape pedestrian proxy score, and a vibrant community ideal for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -23614,7 +23614,7 @@
       "scores": {
         "economic_gravity": 28.6,
         "connectivity": 58.3,
-        "family_raising": 49.4,
+        "family_raising": 59.7,
         "civic_floor": 45.5,
         "climate_risk": 33.6,
         "streetscape": 37.5,
@@ -23710,7 +23710,7 @@
           "opponent_id": "atlanta-ga",
           "opponent_name": "Atlanta, GA",
           "outcome": "WIN",
-          "reason": "Olympia offers superior park access, higher pedestrian walkability, and a more family-friendly community environment compared to Atlanta's urban core.",
+          "reason": "Olympia offers superior park density, a higher pedestrian proxy score, and a family-oriented Pacific Northwest community ideal for young children.",
           "source": "elo_gemini"
         }
       ],
@@ -23739,7 +23739,7 @@
       "scores": {
         "economic_gravity": 23.8,
         "connectivity": 33.5,
-        "family_raising": 52.1,
+        "family_raising": 72.4,
         "civic_floor": 49.0,
         "climate_risk": 52.1,
         "streetscape": 59.3,
@@ -23834,8 +23834,8 @@
           "pillar": "family_raising",
           "opponent_id": "ashland-or",
           "opponent_name": "Ashland, OR",
-          "outcome": "LOSS",
-          "reason": "Ashland offers a safer, more tight-knit community feel and significantly more affordable family housing than Santa Cruz.",
+          "outcome": "WIN",
+          "reason": "Santa Cruz offers a dense coastal setting with robust park access and pedestrian-friendly infrastructure, making it highly appealing for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -23864,7 +23864,7 @@
       "scores": {
         "economic_gravity": 23.5,
         "connectivity": 13.5,
-        "family_raising": 55.3,
+        "family_raising": 66.1,
         "civic_floor": 52.5,
         "climate_risk": 52.9,
         "streetscape": 67.8,
@@ -23958,7 +23958,7 @@
           "opponent_id": "ann-arbor-mi",
           "opponent_name": "Ann Arbor, MI",
           "outcome": "LOSS",
-          "reason": "Ann Arbor offers exceptional public schools, high walkability, robust family housing options, and a university-town environment superior for raising kids.",
+          "reason": "Ann Arbor offers superior pedestrian infrastructure, a vibrant university-town community, and higher independent business density ideal for families with young children.",
           "source": "elo_gemini"
         }
       ],
@@ -23987,7 +23987,7 @@
       "scores": {
         "economic_gravity": 60.4,
         "connectivity": 52.7,
-        "family_raising": 79.3,
+        "family_raising": 86.6,
         "civic_floor": 69.3,
         "climate_risk": 23.0,
         "streetscape": 55.3,
@@ -24083,7 +24083,7 @@
           "opponent_id": "anchorage-ak",
           "opponent_name": "Anchorage, AK",
           "outcome": "WIN",
-          "reason": "Davis offers superior kid autonomy, outstanding biking infrastructure, exceptional public schools, and a family-oriented university-town community.",
+          "reason": "Davis offers vastly superior pedestrian infrastructure, higher POI density, and a safer, highly walkable university-town environment ideal for families with toddlers.",
           "source": "elo_gemini"
         }
       ],
@@ -24112,7 +24112,7 @@
       "scores": {
         "economic_gravity": 83.6,
         "connectivity": 32.8,
-        "family_raising": 74.7,
+        "family_raising": 60.2,
         "civic_floor": 72.9,
         "climate_risk": 52.2,
         "streetscape": 64.5,
@@ -24207,8 +24207,8 @@
           "pillar": "family_raising",
           "opponent_id": "annapolis-md",
           "opponent_name": "Annapolis, MD",
-          "outcome": "WIN",
-          "reason": "Laguna Beach offers superior park access, exceptional environmental enrichment, and a highly safe, active coastal community ideal for raising children.",
+          "outcome": "LOSS",
+          "reason": "Annapolis offers better pedestrian infrastructure and a more manageable scale for families with young children compared to Laguna Beach's auto-centric geography.",
           "source": "elo_gemini"
         }
       ],
@@ -24237,7 +24237,7 @@
       "scores": {
         "economic_gravity": 14.5,
         "connectivity": 57.7,
-        "family_raising": 27.8,
+        "family_raising": 34.0,
         "civic_floor": 29.2,
         "climate_risk": 44.9,
         "streetscape": 39.0,
@@ -24330,10 +24330,10 @@
         },
         {
           "pillar": "family_raising",
-          "opponent_id": "albuquerque-nm",
-          "opponent_name": "Albuquerque, NM",
-          "outcome": "WIN",
-          "reason": "Athens offers superior street connectivity, higher pedestrian density, and a strong university-town community that supports family life and youth enrichment.",
+          "opponent_id": "alexandria-va",
+          "opponent_name": "Alexandria, VA",
+          "outcome": "LOSS",
+          "reason": "Alexandria offers superior stroller-friendly walkability, higher density of family amenities, and exceptional pedestrian infrastructure compared to Athens.",
           "source": "elo_gemini"
         }
       ],
@@ -24362,7 +24362,7 @@
       "scores": {
         "economic_gravity": 26.5,
         "connectivity": 13.0,
-        "family_raising": 28.0,
+        "family_raising": 30.5,
         "civic_floor": 32.0,
         "climate_risk": 34.7,
         "streetscape": 25.2,
@@ -24456,7 +24456,7 @@
           "opponent_id": "bronxville-ny",
           "opponent_name": "Bronxville, NY",
           "outcome": "LOSS",
-          "reason": "Bronxville offers exceptional public schools, high pedestrian safety, strong kid autonomy, and a family-oriented suburban community near NYC.",
+          "reason": "Bronxville offers exceptional pedestrian infrastructure, dense walkable village amenities, and proximity to New York City's unmatched pediatric and cultural resources.",
           "source": "elo_gemini"
         }
       ],
@@ -24485,7 +24485,7 @@
       "scores": {
         "economic_gravity": 16.9,
         "connectivity": 32.0,
-        "family_raising": 49.4,
+        "family_raising": 47.9,
         "civic_floor": 45.6,
         "climate_risk": 43.2,
         "streetscape": 46.4,
@@ -24580,8 +24580,8 @@
           "pillar": "family_raising",
           "opponent_id": "cincinnati-oh",
           "opponent_name": "Cincinnati, OH",
-          "outcome": "WIN",
-          "reason": "Bloomington offers a safer, more walkable college-town environment with excellent family housing options and strong park access tailored for raising kids.",
+          "outcome": "LOSS",
+          "reason": "Cincinnati offers a larger metro area with superior pediatric health systems, diverse cultural amenities like zoos and museums, and higher park scores.",
           "source": "elo_gemini"
         }
       ],
@@ -24704,7 +24704,7 @@
           "opponent_id": "albany-ny",
           "opponent_name": "Albany, NY",
           "outcome": "WIN",
-          "reason": "Iowa City offers superior educational enrichment, higher ParkScore, exceptional pedestrian safety, and a family-friendly university-town community.",
+          "reason": "Iowa City offers a superior ParkScore, higher pedestrian density, and great independent amenities tailored well to young families.",
           "source": "elo_gemini"
         }
       ],
@@ -24733,7 +24733,7 @@
       "scores": {
         "economic_gravity": 10.6,
         "connectivity": 42.2,
-        "family_raising": 44.3,
+        "family_raising": 49.0,
         "civic_floor": 44.5,
         "climate_risk": 37.3,
         "streetscape": 39.5,
@@ -24829,7 +24829,7 @@
           "opponent_id": "ann-arbor-mi",
           "opponent_name": "Ann Arbor, MI",
           "outcome": "LOSS",
-          "reason": "Ann Arbor offers superior public school quality, exceptional park access with a high ParkScore, and a safer, highly walkable environment for kids.",
+          "reason": "Ann Arbor offers superior pedestrian infrastructure, higher ParkScore, and more diverse amenities like bookstores, creating a better environment for young families.",
           "source": "elo_gemini"
         }
       ],
@@ -24858,7 +24858,7 @@
       "scores": {
         "economic_gravity": 12.4,
         "connectivity": 8.1,
-        "family_raising": 64.9,
+        "family_raising": 54.1,
         "civic_floor": 67.0,
         "climate_risk": 44.3,
         "streetscape": 39.0,
@@ -24952,7 +24952,7 @@
           "opponent_id": "bellevue-wa",
           "opponent_name": "Bellevue, WA",
           "outcome": "LOSS",
-          "reason": "Bellevue offers exceptional public schools, high safety, abundant parks, and a strong family-oriented suburban environment with excellent family housing options.",
+          "reason": "Bellevue offers superior pediatric access, excellent park systems, and higher wealth supporting early childhood infrastructure compared to State College.",
           "source": "elo_gemini"
         }
       ],
@@ -24981,7 +24981,7 @@
       "scores": {
         "economic_gravity": 74.5,
         "connectivity": 27.8,
-        "family_raising": 43.0,
+        "family_raising": 70.7,
         "civic_floor": 50.0,
         "climate_risk": 60.1,
         "streetscape": 84.4,
@@ -25076,8 +25076,8 @@
           "pillar": "family_raising",
           "opponent_id": "annapolis-md",
           "opponent_name": "Annapolis, MD",
-          "outcome": "LOSS",
-          "reason": "Annapolis offers a more attainable family housing market and excellent regional schooling options compared to Newport's exceptionally high cost of living.",
+          "outcome": "WIN",
+          "reason": "Newport offers slightly higher pedestrian connectivity, denser park access, and a vibrant walkable historic core ideal for stroller-friendly family outings.",
           "source": "elo_gemini"
         }
       ],
@@ -25106,7 +25106,7 @@
       "scores": {
         "economic_gravity": 15.8,
         "connectivity": 6.3,
-        "family_raising": 54.9,
+        "family_raising": 54.3,
         "civic_floor": 58.3,
         "climate_risk": 47.8,
         "streetscape": 51.5,
@@ -25200,7 +25200,7 @@
           "opponent_id": "colorado-springs-co",
           "opponent_name": "Colorado Springs, CO",
           "outcome": "WIN",
-          "reason": "Traverse City offers superior pedestrian infrastructure, higher park scores, and a safer, more walkable community ideal for raising children.",
+          "reason": "Traverse City offers vastly superior pedestrian infrastructure, a higher concentration of family-friendly independent venues, and a higher park score for young families.",
           "source": "elo_gemini"
         }
       ],

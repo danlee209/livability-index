@@ -159,24 +159,24 @@ export const PILLAR_DEFINITIONS: Record<PillarKey, PillarDefinition> = {
   },
   family_raising: {
     key: 'family_raising',
-    title: 'Raising Kids',
-    shortLabel: 'Kids',
+    title: 'Raising Young Kids (0–5)',
+    shortLabel: 'Yng Kids',
     group: 'hard',
     defaultWeightPct: 13,
-    oneLiner: 'Public schools, kid safety & autonomy, family-sized homes, and parks—blending hard data with pairwise Elo.',
+    oneLiner: 'Stroller-friendly walkability, parks/playgrounds, universal Pre-K, and early-childhood community (ages 0–5).',
     description:
-      'Dedicated family-livability pillar evaluating how strong a place is for raising children from infancy through high school. Blends 50% objective family fundamentals (income-adjusted SEDA school value-add, low violent crime, and park access) with 50% live pairwise Bradley-Terry Elo judgments on neighborhood kid autonomy, 3–4BR housing practicality, playgrounds/libraries, and family community.',
+      'Evaluates how great a place is for raising infants, toddlers, and preschoolers (ages 0–5). Blends 40% hard early-childhood & urban fundamentals (park/playground access, transit/stroller walkability, everyday safety, and school foundation) with 60% live Gemini pairwise Bradley-Terry Elo judgments on playgrounds, museums/libraries, Pre-K/3-K, and car-free parent life.',
     inputs: [
-      'Stanford SEDA income-adjusted public school value-add (hard data)',
-      'FBI violent crime safety & TPL park/playground access (hard data)',
-      'Live Gemini pairwise Bradley-Terry Elo rating on raising-kids livability (family housing, kid walk/bike autonomy, community)',
+      'Park & playground access + stroller-friendly transit density (hard data)',
+      'Everyday safety & early-school SEDA foundation (hard data)',
+      'Live Gemini pairwise Bradley-Terry Elo rating on raising young kids (ages 0–5)',
     ],
     highVsLow:
-      'High: Safe, walkable, school-rich rail suburbs and family-friendly towns with real 3–4BR homes and parks. Low: High-crime cores, cramped studio-heavy districts, or car-bound sprawl.',
+      'High: Walkable, park-rich cities and rail suburbs with great Pre-K, playgrounds, and parent community (Brookline, Brooklyn, SF, Cambridge, Montclair). Low: Car-seat sprawl with thin park/pedestrian access.',
     calibrationAnchors: {
-      high: 'Brookline MA / Lexington MA / Montclair NJ',
-      mid: 'Minneapolis MN / Brooklyn NY',
-      low: 'Las Vegas NV / Manhattan NY',
+      high: 'Brookline MA / Brooklyn NY / SF CA',
+      mid: 'Minneapolis MN / Montclair NJ',
+      low: 'Las Vegas NV / Phoenix AZ',
     },
   },
   civic_floor: {

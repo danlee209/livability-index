@@ -54,7 +54,7 @@ ELO_CACHE_FILE = CACHE_DIR / "elo_cache.jsonl"
 ELO_FULL_OUT = DATA_DIR / "elo_results.json"
 ELO_DRY_OUT = DATA_DIR / "elo_results_dry_run.json"
 
-PROMPT_VERSION = "v1.0"
+PROMPT_VERSION = "v1.1"
 
 BENCHMARK_10 = [
     "montclair-nj",
@@ -113,15 +113,16 @@ VIBE_PILLARS: dict[str, dict[str, str]] = {
         "anchors": "High = Boulder, CO | Mid = Richmond, VA | Low = Greensboro, NC",
     },
     "family_raising": {
-        "name": "Good Place to Raise Kids",
+        "name": "Raising Young Kids (Ages 0–5)",
         "rubric": (
-            "Evaluate how strong a place is for raising kids from infancy through high school: "
-            "public school quality & enrichment, everyday physical safety and kid autonomy "
-            "(can kids walk or bike to parks, libraries, and friends?), family-sized housing practicality "
-            "(3-4BR homes/yards vs. cramped studio apartments), parks/playgrounds/youth sports, "
-            "and strong family-oriented neighborhood community."
+            "Evaluate how great a place is for raising young kids (infants, toddlers, preschoolers ages 0–5): "
+            "stroller-friendly walkability and car-free errands (coffee, daycare, park on foot vs. buckling into a car seat everywhere), "
+            "dense neighborhood playgrounds, splash pads, parks, libraries, children's museums, and zoos/aquariums, "
+            "universal Pre-K / 3-K & pediatric access, and lively parent/kid community. "
+            "Note: Vibrant walkable cities with strong Pre-K, parks, and stroller culture (like Brooklyn, Boston, San Francisco, Chicago) "
+            "are genuinely strong for ages 0–5—unlike high-school-focused rankings."
         ),
-        "anchors": "High = Brookline, MA / Lexington, MA / Montclair, NJ / Hinsdale, IL | Mid = Minneapolis, MN / Brooklyn, NY / Portland, OR | Low = Las Vegas, NV / Memphis, TN / Manhattan, NY",
+        "anchors": "High = Brookline, MA / Brooklyn (NYC), NY / Cambridge, MA / San Francisco, CA | Mid = Minneapolis, MN / Montclair, NJ / Manhattan (NYC), NY | Low = Las Vegas, NV / Phoenix, AZ / Memphis, TN",
     },
 }
 
