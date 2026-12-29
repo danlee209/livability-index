@@ -101,7 +101,7 @@ export function CompareModal({ cities, incomeTier, onRemoveCity, onClose }: Comp
               Head-to-Head Comparison
             </h2>
             <p className="text-[11.5px] text-[#8B98A9]">
-              9-Pillar Radar Profile &amp; All-In Monthly Carry at ${(incomeTier / 1000).toFixed(0)}k household tier
+              11-Pillar Radar Profile &amp; All-In Monthly Carry at ${(incomeTier / 1000).toFixed(0)}k household tier
             </p>
           </div>
           <button
@@ -195,7 +195,7 @@ export function CompareModal({ cities, incomeTier, onRemoveCity, onClose }: Comp
             <div className="bg-[#12161C] border border-[#222B37] rounded-[2px] p-4 flex flex-col">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9]">
-                  9-Pillar Shape Overlay
+                  11-Pillar Shape Overlay
                 </h3>
                 <div className="flex flex-wrap items-center gap-3 text-[11px]">
                   {cities.map((c, idx) => (

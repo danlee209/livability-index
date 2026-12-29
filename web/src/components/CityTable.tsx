@@ -232,7 +232,7 @@ export function CityTable({
                 : 'bg-[#161B22] text-[#94A3B8] border-[#252E3B] hover:border-[#3D4B61] hover:text-[#F1F5F9]'
             }`}
           >
-            {showAllPillars ? 'Compact View' : 'All 9 Pillars'}
+            {showAllPillars ? 'Compact View' : 'Show All 11 Pillars'}
           </button>
 
           {compareIds.length > 0 && (

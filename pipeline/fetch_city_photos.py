@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
-Fetch verified, landscape-oriented city photographs from Wikipedia / Wikimedia Commons
-for all 100 cities in `pipeline/data/seed_cities.csv`.
+Fetch verified, landscape-oriented city photographs from Wikipedia & Wikimedia Commons
+for all cities in `pipeline/data/seed_cities.csv`.
 
-Outputs `pipeline/data/city_photos.json` with:
-  - url: high-res (~960px) Wikimedia thumbnail URL for City Dossier hero & Compare cards
-  - thumb_url: compact (~320px) Wikimedia thumbnail URL for Table rows & Map/Chart tooltips
+Outputs:
+  - `pipeline/data/city_photos.json`    (primary hero photo per city, backward-compatible)
+  - `pipeline/data/city_galleries.json` (list of up to 10 distinct photos per city)
+
+Each photo record contains:
+  - url: high-res (~960px) Wikimedia thumbnail URL for City Dossier hero & Lightbox
+  - thumb_url: compact (~320px) Wikimedia thumbnail URL for contact-sheet thumbnails & tooltips
   - width / height: original image dimensions
-  - title: Wikimedia file title
+  - file_title: Wikimedia file title
   - caption: clean editorial alt/caption string
   - attribution: photographer / source credit
   - license: short license label (e.g., CC BY-SA 4.0, Public domain)
@@ -30,9 +34,12 @@ from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent
 SEED_CSV = BASE_DIR / "data" / "seed_cities.csv"
-OUT_JSON = BASE_DIR / "data" / "city_photos.json"
+HERO_JSON = BASE_DIR / "data" / "city_photos.json"
+GALLERY_JSON = BASE_DIR / "data" / "city_galleries.json"
 
-USER_AGENT = "LivabilityIndexPhotoFetcher/1.0 (https://github.com/danlee209/livability-index; educational data project)"
+TARGET_PER_CITY = 10
+
+USER_AGENT = "LivabilityIndexPhotoFetcher/2.0 (https://github.com/danlee209/livability-index; educational data project)"
 
 STATE_NAMES: dict[str, str] = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",
@@ -50,7 +57,6 @@ STATE_NAMES: dict[str, str] = {
     "WI": "Wisconsin", "WY": "Wyoming", "DC": "District of Columbia",
 }
 
-# Explicit Wikipedia article overrides where the standard "City, State" might disambiguate poorly
 TITLE_OVERRIDES: dict[str, str] = {
     "st-louis-mo": "St. Louis",
     "minneapolis-mn": "Minneapolis",
@@ -120,7 +126,18 @@ BAD_NAME_PATTERNS = re.compile(
     r"portrait_of|headshot|mayor_|senator_|governor_|congressman_|"
     r"climate_chart|koppen|population_graph|interstate_|us_route|highway_shield|"
     r"i-\d+|sr-\d+|route_\d+|turnpike_shield|mbta_icon|mta_nyc|njt_logo|"
-    r"red_pog|blue_pog|locator_dot|usa_location|relief_location)",
+    r"red_pog|blue_pog|locator_dot|usa_location|relief_location|"
+    r"postcard|engraving|lithograph|oil_on_canvas|newspaper|front_page|"
+    r"gravestone|headstone|tombstone|cemetery_gate|obituary|mugshot|"
+    r"plaque_for|historical_marker|sign_for|welcome_sign|city_limit_sign|"
+    r"sanborn|bird.?s-eye|18\d\d|19[0-3]\d|loc_\d+|habs_|haer_)",
+    re.IGNORECASE,
+)
+
+BAD_DESC_PATTERNS = re.compile(
+    r"(postcard|painting|oil on canvas|engraving|lithograph|woodcut|"
+    r"bird's-eye-view|perspective map|sanborn|gravestone|headstone|tombstone|"
+    r"mugshot|portrait of|official portrait|seal of|flag of|coat of arms)",
     re.IGNORECASE,
 )
 
@@ -128,16 +145,16 @@ GOOD_NAME_PATTERNS = re.compile(
     r"(skyline|downtown|main_st|main_street|village|square|center|centre|"
     r"historic|district|avenue|street|harbor|harbour|waterfront|riverfront|"
     r"aerial|panorama|view|park|plaza|commons|station|college|university|"
-    r"montage|collage|bay|beach|mountain|foothills|bridge|promenade|row)",
+    r"bay|beach|mountain|foothills|bridge|promenade|row|neighborhood|market|"
+    r"trail|river|lake|theater|theatre|library|city_hall|town_hall|campus)",
     re.IGNORECASE,
 )
 
 PENALTY_NAME_PATTERNS = re.compile(
-    r"(cemetery|grave|plaque|marker|monument|statue|interior|inside|"
-    r"library_room|classroom|gymnasium|hospital|prison|jail|police|fire_dept|"
-    r"fire_station|post_office|school_bus|parking_lot|mall_interior|freeway|"
+    r"(cemetery|grave|plaque|marker|interior|inside|classroom|gymnasium|"
+    r"prison|jail|police_car|fire_truck|parking_lot|freeway|interchange|"
     r"construction|demolition|flood|tornado|hurricane|snowstorm|damage|"
-    r"collage|montage)",
+    r"collage|montage|sign\.|sign_|billboard|graveyard)",
     re.IGNORECASE,
 )
 
@@ -151,12 +168,12 @@ def strip_html(raw: str | None) -> str:
     return text
 
 
-def api_get(params: dict[str, Any], retries: int = 5) -> dict[str, Any]:
-    url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params)
+def api_get(endpoint: str, params: dict[str, Any], retries: int = 5) -> dict[str, Any]:
+    url = endpoint + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for attempt in range(retries):
         try:
-            time.sleep(0.35)
+            time.sleep(0.28)
             with urllib.request.urlopen(req, timeout=25) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
@@ -175,84 +192,121 @@ def api_get(params: dict[str, Any], retries: int = 5) -> dict[str, Any]:
     return {}
 
 
-def is_valid_photo_candidate(title: str, info: dict[str, Any], min_width: int = 500) -> bool:
+def is_valid_photo_candidate(
+    title: str,
+    info: dict[str, Any],
+    *,
+    min_width: int = 500,
+    min_ratio: float = 1.0,
+) -> bool:
     mime = (info.get("mime") or "").lower()
-    if mime not in ("image/jpeg", "image/webp", "image/png"):
+    if mime not in ("image/jpeg", "image/webp"):
         return False
     clean_title = title.replace("File:", "").replace(" ", "_")
-    if clean_title.lower().endswith((".svg", ".tif", ".tiff", ".gif", ".ogv", ".webm", ".pdf")):
+    if clean_title.lower().endswith((".svg", ".tif", ".tiff", ".gif", ".ogv", ".webm", ".pdf", ".png")):
         return False
     if BAD_NAME_PATTERNS.search(clean_title):
         return False
     width = int(info.get("width") or 0)
     height = int(info.get("height") or 0)
-    if width < min_width or height < 300:
+    if width < min_width or height < 280:
         return False
     ratio = width / max(height, 1)
-    # Require landscape-ish aspect ratio for crisp banners/thumbnails
-    if ratio < 1.05 or ratio > 3.2:
+    if ratio < min_ratio or ratio > 3.3:
         return False
     if not info.get("thumburl"):
+        return False
+    ext = info.get("extmetadata") or {}
+    desc = strip_html((ext.get("ImageDescription") or {}).get("value"))
+    if desc and BAD_DESC_PATTERNS.search(desc):
         return False
     return True
 
 
-def score_candidate(title: str, info: dict[str, Any], city_name: str, is_pageimage: bool) -> float:
+def score_candidate(title: str, info: dict[str, Any], city_name: str, from_wikipedia: bool) -> float:
     clean_title = title.replace("File:", "").replace(" ", "_")
     width = int(info.get("width") or 0)
     height = int(info.get("height") or 0)
     ratio = width / max(height, 1)
-    mime = (info.get("mime") or "").lower()
 
     score = 0.0
-    if is_pageimage:
-        score += 35.0
-    if mime == "image/jpeg":
-        score += 18.0
-    elif mime == "image/webp":
+    if from_wikipedia:
+        score += 22.0
+    ratio_diff = abs(ratio - 1.5)
+    score += max(0.0, 20.0 - ratio_diff * 16.0)
+
+    if width >= 1400:
         score += 12.0
-    else:
-        score -= 8.0  # PNGs on Wikipedia are often diagrams/screenshots
+    elif width >= 900:
+        score += 7.0
 
-    # Ideal editorial landscape ratio ~1.5 (3:2 or 16:9)
-    ratio_diff = abs(ratio - 1.55)
-    score += max(0.0, 20.0 - ratio_diff * 18.0)
-
-    # Prefer reasonably high resolution photos
-    if width >= 1200:
-        score += 12.0
-    elif width >= 800:
-        score += 6.0
-
-    # Boost if city name or scenic keywords appear
-    city_slug = re.sub(r"[^a-z0-9]+", "_", city_name.lower()).strip("_")
+    city_slug = re.sub(r"[^a-z0-9]+", "_", city_name.lower().split("(")[0]).strip("_")
     if city_slug and city_slug in clean_title.lower():
-        score += 10.0
+        score += 12.0
     if GOOD_NAME_PATTERNS.search(clean_title):
         score += 16.0
     if PENALTY_NAME_PATTERNS.search(clean_title):
-        # Penalize collages slightly so single clean photographs beat busy montages
-        if re.search(r"collage|montage", clean_title, re.IGNORECASE):
-            score -= 14.0
-        else:
-            score -= 18.0
-
+        score -= 18.0
     return score
 
 
-def batch_fetch_thumb_urls(file_titles: list[str], width: int) -> dict[str, str]:
-    """Fetch canonical Wikimedia thumbnail URLs in batches of 40."""
+def dedupe_stem(file_title: str) -> str:
+    stem = file_title.replace("File:", "").rsplit(".", 1)[0].lower()
+    stem = re.sub(r"\(cropped[^)]*\)", "", stem)
+    stem = re.sub(r"[^a-z0-9]+", "", stem)
+    return stem[:32]
+
+
+def info_to_record(
+    file_title: str,
+    info: dict[str, Any],
+    city_name: str,
+    state: str,
+    resolved_article: str,
+) -> dict[str, Any]:
+    ext = info.get("extmetadata") or {}
+    artist = strip_html((ext.get("Artist") or {}).get("value"))
+    if len(artist) > 70:
+        artist = artist[:67].rstrip() + "..."
+    license_short = strip_html((ext.get("LicenseShortName") or {}).get("value")) or "Wikimedia Commons"
+    desc = strip_html((ext.get("ImageDescription") or {}).get("value"))
+    if len(desc) > 140:
+        desc = desc[:137].rstrip() + "..."
+    # Derive a clean caption fallback from filename if ImageDescription is missing or generic
+    if not desc or desc.lower() == city_name.lower():
+        nice_name = file_title.replace("File:", "").rsplit(".", 1)[0].replace("_", " ").strip()
+        desc = nice_name[:140] or f"{city_name}, {state}"
+
+    return {
+        "url": info["thumburl"],
+        "thumb_url": info["thumburl"],
+        "width": int(info.get("width") or 0),
+        "height": int(info.get("height") or 0),
+        "file_title": file_title,
+        "caption": desc,
+        "attribution": artist or "Wikimedia Commons contributor",
+        "license": license_short,
+        "source_url": info.get("descriptionurl")
+        or f"https://en.wikipedia.org/wiki/{urllib.parse.quote(resolved_article.replace(' ', '_'))}",
+    }
+
+
+def batch_fetch_thumb_urls(endpoint: str, file_titles: list[str], width: int) -> dict[str, str]:
     out: dict[str, str] = {}
-    for i in range(0, len(file_titles), 40):
-        chunk = file_titles[i : i + 40]
-        data = api_get({
-            "action": "query",
-            "titles": "|".join(chunk),
-            "prop": "imageinfo",
-            "iiprop": "url",
-            "iiurlwidth": str(width),
-            "format": "json",
-        })
+    unique_titles = list(dict.fromkeys(file_titles))
+    for i in range(0, len(unique_titles), 45):
+        chunk = unique_titles[i : i + 45]
+        data = api_get(
+            endpoint,
+            {
+                "action": "query",
+                "titles": "|".join(chunk),
+                "prop": "imageinfo",
+                "iiprop": "url",
+                "iiurlwidth": str(width),
+                "format": "json",
+            },
+        )
         pages = data.get("query", {}).get("pages", {})
         for page in pages.values():
             title = page.get("title")
@@ -262,189 +316,229 @@ def batch_fetch_thumb_urls(file_titles: list[str], width: int) -> dict[str, str]
     return out
 
 
-def fetch_city_photo(row: dict[str, str]) -> tuple[str, dict[str, Any] | None]:
+def fetch_gallery_for_city(
+    row: dict[str, str],
+    existing_hero: dict[str, Any] | None,
+) -> list[dict[str, Any]]:
     cid = row["city_id"]
-    name = row["name"]
+    raw_name = row["name"]
+    clean_name = raw_name.split("(")[0].strip()
     state = row["state"]
     state_full = STATE_NAMES.get(state, state)
 
-    article_title = TITLE_OVERRIDES.get(cid, f"{name}, {state_full}")
+    article_title = (
+        (existing_hero or {}).get("wikipedia_article")
+        or TITLE_OVERRIDES.get(cid)
+        or f"{clean_name}, {state_full}"
+    )
 
-    # Step 1: Resolve article + get pageimage + first batch of article images
-    q1 = api_get({
-        "action": "query",
-        "titles": article_title,
-        "redirects": "1",
-        "prop": "pageimages",
-        "piprop": "name",
-        "format": "json",
-    })
-    pages = q1.get("query", {}).get("pages", {})
-    page = next(iter(pages.values()), {})
-    resolved_title = page.get("title")
-    if not resolved_title or page.get("missing") is not None:
-        sq = api_get({
+    # 1. Fetch up to 50 images directly from the city's Wikipedia article
+    q_wiki = api_get(
+        "https://en.wikipedia.org/w/api.php",
+        {
             "action": "query",
-            "list": "search",
-            "srsearch": f'"{name}" "{state_full}"',
-            "srlimit": "3",
-            "format": "json",
-        })
-        hits = sq.get("query", {}).get("search", [])
-        if not hits:
-            return cid, None
-        resolved_title = hits[0]["title"]
-        pageimage_name = None
-    else:
-        pageimage_name = page.get("pageimage")
-
-    # Step 2: Gather candidate images from the article
-    q2 = api_get({
-        "action": "query",
-        "titles": resolved_title,
-        "generator": "images",
-        "gimlimit": "50",
-        "prop": "imageinfo",
-        "iiprop": "url|size|mime|extmetadata",
-        "iiurlwidth": "960",
-        "format": "json",
-    })
-    img_pages = q2.get("query", {}).get("pages", {})
-
-    pageimage_title = f"File:{pageimage_name}" if pageimage_name else None
-    if pageimage_title and not any(
-        p.get("title", "").replace(" ", "_") == pageimage_title.replace(" ", "_")
-        for p in img_pages.values()
-    ):
-        qp = api_get({
-            "action": "query",
-            "titles": pageimage_title,
+            "titles": article_title,
+            "redirects": "1",
+            "generator": "images",
+            "gimlimit": "50",
             "prop": "imageinfo",
             "iiprop": "url|size|mime|extmetadata",
             "iiurlwidth": "960",
             "format": "json",
-        })
-        for k, v in qp.get("query", {}).get("pages", {}).items():
-            img_pages[f"pi_{k}"] = v
+        },
+    )
+    wiki_pages = q_wiki.get("query", {}).get("pages", {})
 
-    candidates: list[tuple[float, str, dict[str, Any]]] = []
-    for img_page in img_pages.values():
-        file_title = img_page.get("title") or ""
-        infos = img_page.get("imageinfo") or []
+    scored: list[tuple[float, str, dict[str, Any]]] = []
+    for p in wiki_pages.values():
+        ft = p.get("title") or ""
+        infos = p.get("imageinfo") or []
         if not infos:
             continue
         info = infos[0]
-        if not is_valid_photo_candidate(file_title, info, min_width=500):
-            continue
-        is_pi = bool(
-            pageimage_title
-            and file_title.replace(" ", "_").lower() == pageimage_title.replace(" ", "_").lower()
-        )
-        sc = score_candidate(file_title, info, name, is_pi)
-        candidates.append((sc, file_title, info))
+        if is_valid_photo_candidate(ft, info, min_width=500, min_ratio=1.0):
+            sc = score_candidate(ft, info, clean_name, from_wikipedia=True)
+            scored.append((sc, ft, info))
 
-    if not candidates:
-        for img_page in img_pages.values():
-            file_title = img_page.get("title") or ""
-            infos = img_page.get("imageinfo") or []
+    # Build deduplicated list starting with existing verified hero photo
+    gallery: list[dict[str, Any]] = []
+    seen_titles: set[str] = set()
+    seen_stems: set[str] = set()
+
+    if existing_hero and existing_hero.get("url"):
+        hero_copy = {
+            "url": existing_hero["url"],
+            "thumb_url": existing_hero.get("thumb_url", existing_hero["url"]),
+            "width": existing_hero.get("width", 0),
+            "height": existing_hero.get("height", 0),
+            "file_title": existing_hero.get("file_title", ""),
+            "caption": existing_hero.get("caption", f"{raw_name}, {state}"),
+            "attribution": existing_hero.get("attribution", "Wikimedia Commons contributor"),
+            "license": existing_hero.get("license", "Wikimedia Commons"),
+            "source_url": existing_hero.get("source_url", ""),
+        }
+        gallery.append(hero_copy)
+        if hero_copy["file_title"]:
+            seen_titles.add(hero_copy["file_title"].lower())
+            seen_stems.add(dedupe_stem(hero_copy["file_title"]))
+
+    scored.sort(key=lambda item: item[0], reverse=True)
+    for _, ft, info in scored:
+        if len(gallery) >= TARGET_PER_CITY:
+            break
+        stem = dedupe_stem(ft)
+        if ft.lower() in seen_titles or stem in seen_stems:
+            continue
+        seen_titles.add(ft.lower())
+        seen_stems.add(stem)
+        gallery.append(info_to_record(ft, info, raw_name, state, article_title))
+
+    # 2. If we still have fewer than TARGET_PER_CITY, top up from Wikimedia Commons search!
+    if len(gallery) < TARGET_PER_CITY:
+        search_query = f'filetype:bitmap "{clean_name}" "{state_full}"'
+        if cid in ("manhattan-ny", "brooklyn-ny", "queens-ny"):
+            search_query = f'filetype:bitmap "{clean_name}" "New York"'
+        elif cid == "washington-dc":
+            search_query = 'filetype:bitmap "Washington, D.C." street OR skyline OR park'
+
+        q_commons = api_get(
+            "https://commons.wikimedia.org/w/api.php",
+            {
+                "action": "query",
+                "generator": "search",
+                "gsrnamespace": "6",
+                "gsrsearch": search_query,
+                "gsrlimit": "35",
+                "prop": "imageinfo",
+                "iiprop": "url|size|mime|extmetadata",
+                "iiurlwidth": "960",
+                "format": "json",
+            },
+        )
+        c_pages = q_commons.get("query", {}).get("pages", {})
+        c_scored: list[tuple[float, str, dict[str, Any]]] = []
+        for p in c_pages.values():
+            ft = p.get("title") or ""
+            infos = p.get("imageinfo") or []
             if not infos:
                 continue
             info = infos[0]
-            mime = (info.get("mime") or "").lower()
-            clean_title = file_title.replace("File:", "").replace(" ", "_")
-            if mime not in ("image/jpeg", "image/webp"):
+            if is_valid_photo_candidate(ft, info, min_width=500, min_ratio=1.0):
+                sc = score_candidate(ft, info, clean_name, from_wikipedia=False)
+                c_scored.append((sc, ft, info))
+        c_scored.sort(key=lambda item: item[0], reverse=True)
+        for _, ft, info in c_scored:
+            if len(gallery) >= TARGET_PER_CITY:
+                break
+            stem = dedupe_stem(ft)
+            if ft.lower() in seen_titles or stem in seen_stems:
                 continue
-            if BAD_NAME_PATTERNS.search(clean_title):
+            seen_titles.add(ft.lower())
+            seen_stems.add(stem)
+            gallery.append(info_to_record(ft, info, raw_name, state, article_title))
+
+    # 3. Secondary Commons search with state abbreviation if still short (common for small suburbs)
+    if len(gallery) < TARGET_PER_CITY:
+        q_commons2 = api_get(
+            "https://commons.wikimedia.org/w/api.php",
+            {
+                "action": "query",
+                "generator": "search",
+                "gsrnamespace": "6",
+                "gsrsearch": f'filetype:bitmap "{clean_name}, {state}"',
+                "gsrlimit": "30",
+                "prop": "imageinfo",
+                "iiprop": "url|size|mime|extmetadata",
+                "iiurlwidth": "960",
+                "format": "json",
+            },
+        )
+        c2_pages = q_commons2.get("query", {}).get("pages", {})
+        c2_scored: list[tuple[float, str, dict[str, Any]]] = []
+        for p in c2_pages.values():
+            ft = p.get("title") or ""
+            infos = p.get("imageinfo") or []
+            if not infos:
                 continue
-            w, h = int(info.get("width") or 0), int(info.get("height") or 0)
-            if w >= 400 and h >= 300 and (w / max(h, 1)) >= 0.85 and info.get("thumburl"):
-                sc = score_candidate(file_title, info, name, False)
-                candidates.append((sc, file_title, info))
+            info = infos[0]
+            if is_valid_photo_candidate(ft, info, min_width=450, min_ratio=0.9):
+                sc = score_candidate(ft, info, clean_name, from_wikipedia=False)
+                c2_scored.append((sc, ft, info))
+        c2_scored.sort(key=lambda item: item[0], reverse=True)
+        for _, ft, info in c2_scored:
+            if len(gallery) >= TARGET_PER_CITY:
+                break
+            stem = dedupe_stem(ft)
+            if ft.lower() in seen_titles or stem in seen_stems:
+                continue
+            seen_titles.add(ft.lower())
+            seen_stems.add(stem)
+            gallery.append(info_to_record(ft, info, raw_name, state, article_title))
 
-    if not candidates:
-        return cid, None
-
-    candidates.sort(key=lambda item: item[0], reverse=True)
-    _, best_title, best_info = candidates[0]
-
-    ext = best_info.get("extmetadata") or {}
-    artist = strip_html((ext.get("Artist") or {}).get("value"))
-    if len(artist) > 70:
-        artist = artist[:67].rstrip() + "..."
-    license_short = strip_html((ext.get("LicenseShortName") or {}).get("value")) or "Wikimedia Commons"
-    desc = strip_html((ext.get("ImageDescription") or {}).get("value"))
-    if len(desc) > 140:
-        desc = desc[:137].rstrip() + "..."
-
-    record = {
-        "url": best_info["thumburl"],
-        "thumb_url": best_info["thumburl"],
-        "width": int(best_info.get("width") or 0),
-        "height": int(best_info.get("height") or 0),
-        "file_title": best_title,
-        "caption": desc or f"{name}, {state}",
-        "attribution": artist or "Wikimedia Commons contributor",
-        "license": license_short,
-        "source_url": best_info.get("descriptionurl")
-        or f"https://en.wikipedia.org/wiki/{urllib.parse.quote(resolved_title.replace(' ', '_'))}",
-        "wikipedia_article": resolved_title,
-    }
-    return cid, record
+    return gallery
 
 
 def main() -> None:
     with SEED_CSV.open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
 
-    existing: dict[str, dict[str, Any]] = {}
-    if OUT_JSON.exists():
-        existing = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    heroes: dict[str, dict[str, Any]] = (
+        json.loads(HERO_JSON.read_text(encoding="utf-8")) if HERO_JSON.exists() else {}
+    )
+    galleries: dict[str, list[dict[str, Any]]] = (
+        json.loads(GALLERY_JSON.read_text(encoding="utf-8")) if GALLERY_JSON.exists() else {}
+    )
 
-    to_fetch = [r for r in rows if r["city_id"] not in existing]
-    print(f"Loaded {len(existing)} cached photos; fetching {len(to_fetch)} remaining cities politely...")
-
-    results = dict(existing)
-    missing: list[str] = []
+    to_fetch = [r for r in rows if len(galleries.get(r["city_id"], [])) < TARGET_PER_CITY]
+    print(
+        f"Loaded {len(galleries)} existing galleries; fetching up to {TARGET_PER_CITY} photos for {len(to_fetch)} cities..."
+    )
 
     for idx, row in enumerate(to_fetch, start=1):
         cid = row["city_id"]
         try:
-            _, photo = fetch_city_photo(row)
-            if photo:
-                results[cid] = photo
-                print(f"  [{idx}/{len(to_fetch)}] OK   {cid} -> {photo['file_title']}")
-            else:
-                missing.append(cid)
-                print(f"  [{idx}/{len(to_fetch)}] MISS {cid}")
+            gal = fetch_gallery_for_city(row, heroes.get(cid))
+            galleries[cid] = gal
+            if idx % 10 == 0 or idx == len(to_fetch) or len(gal) < TARGET_PER_CITY:
+                print(f"  [{idx:3d}/{len(to_fetch)}] {cid:24s} -> {len(gal)} photos")
         except Exception as exc:
-            missing.append(cid)
-            print(f"  [{idx}/{len(to_fetch)}] ERR  {cid}: {exc}")
+            print(f"  [{idx:3d}/{len(to_fetch)}] ERR {cid}: {exc}")
 
-        # Checkpoint periodically
-        if idx % 10 == 0:
-            ordered = {r["city_id"]: results[r["city_id"]] for r in rows if r["city_id"] in results}
-            OUT_JSON.write_text(json.dumps(ordered, indent=2, ensure_ascii=False))
+        if idx % 15 == 0:
+            ordered_g = {r["city_id"]: galleries[r["city_id"]] for r in rows if r["city_id"] in galleries}
+            GALLERY_JSON.write_text(json.dumps(ordered_g, indent=2, ensure_ascii=False))
 
-    # Batch-fetch crisp 320px thumbnail URLs for any newly added entries
+    # Batch-fetch canonical 320px thumbnails from Wikimedia Commons API for all gallery images that lack one
     need_thumbs = [
         rec["file_title"]
-        for rec in results.values()
+        for gal in galleries.values()
+        for rec in gal
         if rec.get("thumb_url") == rec.get("url") and rec.get("file_title")
     ]
     if need_thumbs:
-        print(f"Batch-fetching 320px thumbnails for {len(need_thumbs)} files...")
-        thumb_map = batch_fetch_thumb_urls(need_thumbs, 320)
-        for rec in results.values():
-            ft = rec.get("file_title")
-            if ft in thumb_map:
-                rec["thumb_url"] = thumb_map[ft]
+        print(f"\nBatch-fetching 320px thumbnails for {len(need_thumbs)} gallery photos...")
+        thumb_map = batch_fetch_thumb_urls("https://commons.wikimedia.org/w/api.php", need_thumbs, 320)
+        # Fallback on en.wikipedia.org for any locally uploaded Wikipedia files
+        still_missing = [t for t in need_thumbs if t not in thumb_map]
+        if still_missing:
+            thumb_map.update(batch_fetch_thumb_urls("https://en.wikipedia.org/w/api.php", still_missing, 320))
+        for gal in galleries.values():
+            for rec in gal:
+                ft = rec.get("file_title")
+                if ft in thumb_map:
+                    rec["thumb_url"] = thumb_map[ft]
 
-    ordered = {r["city_id"]: results[r["city_id"]] for r in rows if r["city_id"] in results}
-    OUT_JSON.write_text(json.dumps(ordered, indent=2, ensure_ascii=False))
-    print(f"\nSaved {len(ordered)}/{len(rows)} city photos to {OUT_JSON}.")
-    if missing:
-        print("Missing cities:", ", ".join(missing))
-        sys.exit(1)
+    ordered_g = {r["city_id"]: galleries[r["city_id"]] for r in rows if r["city_id"] in galleries}
+    GALLERY_JSON.write_text(json.dumps(ordered_g, indent=2, ensure_ascii=False))
+
+    counts = [len(v) for v in ordered_g.values()]
+    under = [(cid, len(v)) for cid, v in ordered_g.items() if len(v) < TARGET_PER_CITY]
+    print(
+        f"\nSaved galleries for {len(ordered_g)}/{len(rows)} cities to {GALLERY_JSON} "
+        f"(total={sum(counts)} photos, min={min(counts) if counts else 0}, avg={sum(counts)/max(len(counts),1):.2f})."
+    )
+    if under:
+        print(f"Cities under {TARGET_PER_CITY}: {under}")
 
 
 if __name__ == "__main__":

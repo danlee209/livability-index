@@ -42,7 +42,7 @@ export const CORE_CONCEPTS: Record<string, ConceptDefinition> = {
     id: 'quality',
     term: 'Composite Quality',
     symbol: 'Q',
-    short: 'Weighted Geometric Mean of all 9 pillar scores (1–100). Penalizes lopsided places.',
+    short: 'Weighted Geometric Mean of all 11 pillar scores (1–100). Penalizes lopsided places.',
     detail:
       'Combines all 4 Hard Data pillars and 5 Structured Vibe pillars using your active 1–10 slider weights. Unlike a simple average, a geometric mean penalizes severe weaknesses—a city scoring 95 everywhere but 20 on Connectivity or Climate drops sharply.',
     formula: 'Q = ∏ max(sᵢ, 1)^wᵢ   where Σ wᵢ = 1',
@@ -156,6 +156,28 @@ export const PILLAR_DEFINITIONS: Record<PillarKey, PillarDefinition> = {
     ],
     highVsLow:
       'High: Northeast Corridor rail towns near EWR/BOS/DCA/PHL and Chicago/Bay Area rail suburbs. Low: Car-dependent towns near small regional airports.',
+  },
+  family_raising: {
+    key: 'family_raising',
+    title: 'Raising Young Kids (0–5)',
+    shortLabel: 'Yng Kids',
+    group: 'hard',
+    defaultWeightPct: 13,
+    oneLiner: 'Stroller-friendly walkability, parks/playgrounds, universal Pre-K, and early-childhood community (ages 0–5).',
+    description:
+      'Evaluates how great a place is for raising infants, toddlers, and preschoolers (ages 0–5). Blends 40% hard early-childhood & urban fundamentals (park/playground access, transit/stroller walkability, everyday safety, and school foundation) with 60% live Gemini pairwise Bradley-Terry Elo judgments on playgrounds, museums/libraries, Pre-K/3-K, and car-free parent life.',
+    inputs: [
+      'Park & playground access + stroller-friendly transit density (hard data)',
+      'Everyday safety & early-school SEDA foundation (hard data)',
+      'Live Gemini pairwise Bradley-Terry Elo rating on raising young kids (ages 0–5)',
+    ],
+    highVsLow:
+      'High: Walkable, park-rich cities and rail suburbs with great Pre-K, playgrounds, and parent community (Brookline, Brooklyn, SF, Cambridge, Montclair). Low: Car-seat sprawl with thin park/pedestrian access.',
+    calibrationAnchors: {
+      high: 'Brookline MA / Brooklyn NY / SF CA',
+      mid: 'Minneapolis MN / Montclair NJ',
+      low: 'Las Vegas NV / Phoenix AZ',
+    },
   },
   civic_floor: {
     key: 'civic_floor',
@@ -287,6 +309,22 @@ export const PILLAR_DEFINITIONS: Record<PillarKey, PillarDefinition> = {
       mid: 'Richmond VA',
       low: 'Greensboro NC',
     },
+  },
+  beach_access: {
+    key: 'beach_access',
+    title: 'Beach Access',
+    shortLabel: 'Beach',
+    group: 'vibe',
+    defaultWeightPct: 3,
+    oneLiner: 'Proximity to swimmable ocean, gulf, bay, or Great Lakes beaches (light 2/10 default weight).',
+    description:
+      'Measures distance to the nearest major sandy ocean, gulf, bay, or Great Lakes beach weighted by coastline swimmability. Intentionally weighted lightly (2/10 default, ~2.8%) so inland gems are not penalized heavily, while coastal towns get a clean tiebreaker boost.',
+    inputs: [
+      'Great-circle distance to nearest major U.S. ocean, gulf, or Great Lakes beach (exponential decay)',
+      'Coastline swimmability & beach quality tier (warm ocean/gulf vs. cool Atlantic/Pacific/Great Lakes)',
+    ],
+    highVsLow:
+      'High: Walk-to-sand coastal towns (Laguna Beach, Encinitas, Santa Monica, Honolulu, Miami). Low: Landlocked inland metros.',
   },
 };
 

@@ -49,7 +49,9 @@ def test_exported_cities_json_schema():
     assert doc["metadata"]["universe_size"] == 200
     assert len(doc["cities"]) == 200
     sample = doc["cities"][0]
-    assert len(sample["scores"]) == 9
+    assert len(sample["scores"]) == 11
+    assert "family_raising" in sample["scores"]
+    assert "beach_access" in sample["scores"]
     assert all(1.0 <= v <= 100.0 for v in sample["scores"].values())
     assert sample["cost_inputs"]["median_home_value"] > 50_000
     assert all(
@@ -58,3 +60,8 @@ def test_exported_cities_json_schema():
         and c["photo"].get("thumb_url", "").startswith("https://")
         for c in doc["cities"]
     )
+    galleries_path = ROOT.parent / "web" / "public" / "data" / "city_galleries.json"
+    if galleries_path.exists():
+        galleries = json.loads(galleries_path.read_text())
+        assert len(galleries) == len(doc["cities"])
+        assert all(isinstance(v, list) and len(v) >= 5 for v in galleries.values())

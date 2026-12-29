@@ -26,19 +26,70 @@ MANIFEST_IN = DATA_DIR / "data_sources.json"
 ELO_FULL_IN = DATA_DIR / "elo_results.json"
 ELO_DRY_IN = DATA_DIR / "elo_results_dry_run.json"
 PHOTOS_IN = DATA_DIR / "city_photos.json"
+GALLERIES_IN = DATA_DIR / "city_galleries.json"
 WEB_OUT = BASE_DIR.parent / "web" / "public" / "data" / "cities.json"
+WEB_GALLERIES_OUT = BASE_DIR.parent / "web" / "public" / "data" / "city_galleries.json"
 
 PILLAR_META = [
-    {"key": "economic_gravity", "label": "Economic Gravity", "shortLabel": "Economic", "group": "hard", "defaultWeight": 15, "defaultSlider": 9},
-    {"key": "connectivity", "label": "Connectivity", "shortLabel": "Connect", "group": "hard", "defaultWeight": 15, "defaultSlider": 9},
-    {"key": "civic_floor", "label": "Civic Floor", "shortLabel": "Civic", "group": "hard", "defaultWeight": 10, "defaultSlider": 6},
-    {"key": "climate_risk", "label": "Climate & Physical Risk", "shortLabel": "Climate", "group": "hard", "defaultWeight": 10, "defaultSlider": 6},
-    {"key": "streetscape", "label": "Streetscape & Cohesion", "shortLabel": "Street", "group": "vibe", "defaultWeight": 12, "defaultSlider": 7},
-    {"key": "culinary_craft", "label": "Culinary & Third-Place", "shortLabel": "Culinary", "group": "vibe", "defaultWeight": 12, "defaultSlider": 7},
-    {"key": "ambient_energy", "label": "Ambient Energy & Foot Traffic", "shortLabel": "Energy", "group": "vibe", "defaultWeight": 10, "defaultSlider": 6},
-    {"key": "groundedness", "label": "Groundedness / Anti-Bubble", "shortLabel": "Grounded", "group": "vibe", "defaultWeight": 8, "defaultSlider": 5},
-    {"key": "nature_integration", "label": "Nature Integration", "shortLabel": "Nature", "group": "vibe", "defaultWeight": 8, "defaultSlider": 5},
+    {"key": "economic_gravity", "label": "Economic Gravity", "shortLabel": "Economic", "group": "hard", "defaultWeight": 13, "defaultSlider": 9},
+    {"key": "connectivity", "label": "Connectivity", "shortLabel": "Connect", "group": "hard", "defaultWeight": 11, "defaultSlider": 8},
+    {"key": "family_raising", "label": "Raising Young Kids", "shortLabel": "Young Kids", "group": "hard", "defaultWeight": 13, "defaultSlider": 9},
+    {"key": "civic_floor", "label": "Civic Floor", "shortLabel": "Civic", "group": "hard", "defaultWeight": 7, "defaultSlider": 5},
+    {"key": "climate_risk", "label": "Climate & Physical Risk", "shortLabel": "Climate", "group": "hard", "defaultWeight": 7, "defaultSlider": 5},
+    {"key": "streetscape", "label": "Streetscape & Cohesion", "shortLabel": "Street", "group": "vibe", "defaultWeight": 10, "defaultSlider": 7},
+    {"key": "culinary_craft", "label": "Culinary & Third-Place", "shortLabel": "Culinary", "group": "vibe", "defaultWeight": 10, "defaultSlider": 7},
+    {"key": "ambient_energy", "label": "Ambient Energy & Foot Traffic", "shortLabel": "Energy", "group": "vibe", "defaultWeight": 10, "defaultSlider": 7},
+    {"key": "groundedness", "label": "Groundedness / Anti-Bubble", "shortLabel": "Grounded", "group": "vibe", "defaultWeight": 10, "defaultSlider": 7},
+    {"key": "nature_integration", "label": "Nature Integration", "shortLabel": "Nature", "group": "vibe", "defaultWeight": 8, "defaultSlider": 6},
+    {"key": "beach_access", "label": "Beach Access", "shortLabel": "Beach", "group": "vibe", "defaultWeight": 3, "defaultSlider": 2},
 ]
+
+
+BEACH_POINTS: list[tuple[float, float, float]] = [
+    # (lat, lon, swimmable/coastline quality 0.35-1.0)
+    # California & Hawaii
+    (21.2766, -157.8278, 1.00), (32.8473, -117.2742, 0.96), (33.0370, -117.2950, 0.96),
+    (33.5427, -117.7854, 0.98), (34.0095, -118.4975, 0.95), (34.4075, -119.6850, 0.95),
+    (35.1428, -120.6413, 0.90), (36.6002, -121.8947, 0.88), (36.9635, -122.0180, 0.88),
+    (37.7694, -122.5107, 0.82), (37.9000, -122.6440, 0.84),
+    # Pacific Northwest & Alaska
+    (47.6790, -122.4050, 0.68), (47.8107, -122.3840, 0.66), (48.7200, -122.5100, 0.64),
+    (45.8918, -123.9615, 0.78), (43.9820, -124.1150, 0.76), (61.2000, -149.9800, 0.35),
+    # Gulf & Florida
+    (25.7907, -80.1300, 0.98), (26.1224, -80.1050, 0.97), (27.2670, -82.5530, 0.98),
+    (27.9775, -82.8270, 0.96), (30.2900, -81.3900, 0.92), (29.7500, -84.8800, 0.90),
+    (30.3000, -89.3300, 0.80), (29.2800, -94.8200, 0.76), (27.8000, -97.0600, 0.82),
+    # Southeast & Mid-Atlantic
+    (32.0020, -80.8450, 0.90), (32.6550, -79.9400, 0.92), (34.2100, -77.7960, 0.92),
+    (36.8529, -75.9780, 0.88), (38.9784, -76.4000, 0.72), (38.3365, -75.0849, 0.88),
+    (39.3643, -74.4229, 0.88), (40.2200, -74.0000, 0.87),
+    # NYC / Long Island / New England
+    (40.5755, -73.9707, 0.84), (40.5830, -73.8160, 0.85), (40.9100, -73.7600, 0.74),
+    (41.1200, -73.3600, 0.76), (41.4830, -71.3100, 0.86), (41.6700, -70.2800, 0.88),
+    (42.3300, -71.0200, 0.80), (42.5400, -70.8500, 0.80), (43.0500, -70.7100, 0.78),
+    (43.5500, -70.2000, 0.76),
+    # Great Lakes & Lake Champlain
+    (41.9100, -87.6250, 0.72), (42.0500, -87.6700, 0.72), (42.1800, -87.7750, 0.72),
+    (43.0550, -87.8800, 0.70), (41.4900, -81.7900, 0.68), (42.9600, -86.2100, 0.74),
+    (44.7680, -85.6200, 0.76), (42.8800, -78.8900, 0.66), (43.2550, -77.6000, 0.68),
+    (44.4800, -73.2250, 0.65),
+]
+
+
+def compute_beach_access_score(lat: float, lon: float) -> float:
+    best = 0.0
+    p1 = np.radians(lat)
+    for blat, blon, qual in BEACH_POINTS:
+        dp = np.radians(blat - lat)
+        dl = np.radians(blon - lon)
+        a = np.sin(dp / 2) ** 2 + np.cos(p1) * np.cos(np.radians(blat)) * np.sin(dl / 2) ** 2
+        dist_mi = float(2 * 3958.7613 * np.arcsin(np.sqrt(a)))
+        prox = 100.0 * float(np.exp(-dist_mi / 42.0))
+        sc = prox * (0.35 + 0.65 * qual)
+        if sc > best:
+            best = sc
+    # Scale gently onto [12, 99] so inland cities aren't unfairly zeroed at low weights
+    return round(float(np.clip(12.0 + (best / 100.0) * 87.0, 12.0, 99.0)), 1)
 
 
 def normalize_series(
@@ -277,9 +328,11 @@ def main() -> None:
     elo_ratings: dict[str, dict[str, float]] = (elo_payload or {}).get("ratings", {})
     elo_matchups_by_city: dict[str, list[dict[str, Any]]] = (elo_payload or {}).get("city_matchups", {})
 
-    # Prepare vibe scores map
+    # Prepare vibe scores map + hybrid family_raising (Raising Young Kids 0-5) score
     vibe_scores_map: dict[str, dict[str, float]] = {}
-    for cid in city_ids:
+    hard_family_raw = 0.40 * s_parks + 0.25 * s_rail + 0.20 * s_vcrime + 0.15 * s_seda
+    family_scores_raw: list[float] = []
+    for idx, cid in enumerate(city_ids):
         st, cu, en, gr, na, _acc = VIBE_PRIORS[cid]
         base = {
             "streetscape": float(st),
@@ -293,6 +346,21 @@ def main() -> None:
                 if k in base:
                     base[k] = round(float(v), 1)
         vibe_scores_map[cid] = base
+
+        elo_fam = elo_ratings.get(cid, {}).get("family_raising")
+        if elo_fam is not None:
+            fam_val = 0.40 * float(hard_family_raw[idx]) + 0.60 * float(elo_fam)
+        else:
+            fam_val = float(hard_family_raw[idx])
+        family_scores_raw.append(fam_val)
+
+    fam_arr = np.asarray(family_scores_raw, dtype=float)
+    f_lo, f_hi = float(np.percentile(fam_arr, 1)), float(np.max(fam_arr))
+    family_scores = np.clip(
+        22.0 + ((np.clip(fam_arr, f_lo, f_hi) - f_lo) / max(f_hi - f_lo, 1e-12)) * 77.0,
+        1.0,
+        99.0,
+    )
 
     # --- Load Optional City Photos ---
     city_photos: dict[str, dict[str, Any]] = (
@@ -351,6 +419,7 @@ def main() -> None:
             "scores": {
                     "economic_gravity": round(float(econ_scores[idx]), 1),
                     "connectivity": round(float(conn_scores[idx]), 1),
+                    "family_raising": round(float(family_scores[idx]), 1),
                     "civic_floor": round(float(civic_scores[idx]), 1),
                     "climate_risk": round(float(clim_scores[idx]), 1),
                     "streetscape": round(vs["streetscape"], 1),
@@ -358,6 +427,7 @@ def main() -> None:
                     "ambient_energy": round(vs["ambient_energy"], 1),
                     "groundedness": round(vs["groundedness"], 1),
                     "nature_integration": round(vs["nature_integration"], 1),
+                    "beach_access": compute_beach_access_score(hd["lat"], hd["lon"]),
                 },
                 "cost_inputs": {
                     "median_home_value": hd["housing_and_tax"]["median_home_value"],
@@ -422,6 +492,29 @@ def main() -> None:
     WEB_OUT.parent.mkdir(parents=True, exist_ok=True)
     WEB_OUT.write_text(json.dumps(export_doc, indent=2))
     print(f"Exported {len(cities_out)} cities to {WEB_OUT} (vibe_mode={vibe_mode}).")
+
+    if GALLERIES_IN.exists():
+        raw_galleries: dict[str, list[dict[str, Any]]] = json.loads(GALLERIES_IN.read_text())
+        web_galleries = {
+            cid: [
+                {
+                    "url": p["url"],
+                    "thumb_url": p.get("thumb_url", p["url"]),
+                    "width": p.get("width"),
+                    "height": p.get("height"),
+                    "caption": p.get("caption", ""),
+                    "attribution": p.get("attribution", "Wikimedia Commons"),
+                    "license": p.get("license", "Wikimedia Commons"),
+                    "source_url": p.get("source_url", ""),
+                }
+                for p in raw_galleries.get(cid, [])
+                if p.get("url")
+            ]
+            for cid in city_ids
+        }
+        WEB_GALLERIES_OUT.write_text(json.dumps(web_galleries, separators=(",", ":"), ensure_ascii=False))
+        total_photos = sum(len(v) for v in web_galleries.values())
+        print(f"Exported {total_photos} gallery photos across {len(web_galleries)} cities to {WEB_GALLERIES_OUT}.")
 
 
 if __name__ == "__main__":

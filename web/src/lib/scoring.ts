@@ -10,13 +10,15 @@ export const ALL_ARCHETYPES: Archetype[] = [
 export type PillarKey =
   | 'economic_gravity'
   | 'connectivity'
+  | 'family_raising'
   | 'civic_floor'
   | 'climate_risk'
   | 'streetscape'
   | 'culinary_craft'
   | 'ambient_energy'
   | 'groundedness'
-  | 'nature_integration';
+  | 'nature_integration'
+  | 'beach_access';
 
 export type IncomeTier = 150000 | 300000 | 500000;
 
@@ -156,6 +158,7 @@ export interface EvaluationResult {
 export const HARD_PILLARS: PillarKey[] = [
   'economic_gravity',
   'connectivity',
+  'family_raising',
   'civic_floor',
   'climate_risk',
 ];
@@ -166,6 +169,7 @@ export const VIBE_PILLARS: PillarKey[] = [
   'ambient_energy',
   'groundedness',
   'nature_integration',
+  'beach_access',
 ];
 
 export const ALL_PILLARS: PillarKey[] = [...HARD_PILLARS, ...VIBE_PILLARS];
@@ -173,6 +177,7 @@ export const ALL_PILLARS: PillarKey[] = [...HARD_PILLARS, ...VIBE_PILLARS];
 export const PILLAR_LABELS: Record<PillarKey, { label: string; short: string; group: 'hard' | 'vibe' }> = {
   economic_gravity: { label: 'Economic Gravity', short: 'Econ', group: 'hard' },
   connectivity: { label: 'Connectivity', short: 'Conn', group: 'hard' },
+  family_raising: { label: 'Raising Young Kids', short: 'Yng Kids', group: 'hard' },
   civic_floor: { label: 'Civic Floor', short: 'Civic', group: 'hard' },
   climate_risk: { label: 'Climate & Risk', short: 'Clim', group: 'hard' },
   streetscape: { label: 'Streetscape & Cohesion', short: 'Street', group: 'vibe' },
@@ -180,6 +185,7 @@ export const PILLAR_LABELS: Record<PillarKey, { label: string; short: string; gr
   ambient_energy: { label: 'Ambient Energy', short: 'Energy', group: 'vibe' },
   groundedness: { label: 'Groundedness', short: 'Ground', group: 'vibe' },
   nature_integration: { label: 'Nature Integration', short: 'Nature', group: 'vibe' },
+  beach_access: { label: 'Beach Access', short: 'Beach', group: 'vibe' },
 };
 
 export const ARCHETYPE_META: Record<
@@ -221,46 +227,69 @@ export interface WeightPreset {
 
 export const DEFAULT_SLIDERS: WeightSliders = {
   economic_gravity: 9,
-  connectivity: 9,
-  civic_floor: 6,
-  climate_risk: 6,
+  connectivity: 8,
+  family_raising: 9,
+  civic_floor: 5,
+  climate_risk: 5,
   streetscape: 7,
   culinary_craft: 7,
-  ambient_energy: 6,
-  groundedness: 5,
-  nature_integration: 5,
+  ambient_energy: 7,
+  groundedness: 7,
+  nature_integration: 6,
+  beach_access: 2,
 };
 
 export const WEIGHT_PRESETS: WeightPreset[] = [
   {
     id: 'balanced',
     label: 'Balanced (50/50)',
-    description: 'Exact 50% Hard Data / 50% Structured Vibes per SPEC defaults',
+    description: 'Exact 50% Hard Data / 50% Structured Vibes with heavy Raising Young Kids & Career Gravity and light Beach bonus',
     sliders: { ...DEFAULT_SLIDERS },
+  },
+  {
+    id: 'family',
+    label: 'Raising Young Kids',
+    description: 'Maximizes playgrounds, stroller-friendly walkability, universal Pre-K, safety, and parent community (ages 0–5)',
+    sliders: {
+      economic_gravity: 7,
+      connectivity: 6,
+      family_raising: 10,
+      civic_floor: 8,
+      climate_risk: 6,
+      streetscape: 9,
+      culinary_craft: 6,
+      ambient_energy: 6,
+      groundedness: 6,
+      nature_integration: 8,
+      beach_access: 2,
+    },
   },
   {
     id: 'commuter',
     label: 'Tethered Commuter',
-    description: 'Prioritizes regional job depth, rail/flight reach, and school value-add',
+    description: 'Prioritizes regional job depth, rail/flight reach, and family/school quality',
     sliders: {
       economic_gravity: 10,
       connectivity: 10,
-      civic_floor: 8,
+      family_raising: 8,
+      civic_floor: 7,
       climate_risk: 5,
       streetscape: 7,
       culinary_craft: 6,
       ambient_energy: 6,
       groundedness: 4,
       nature_integration: 4,
+      beach_access: 1,
     },
   },
   {
     id: 'remote',
     label: 'Full Remote',
-    description: 'Down-weights local job gravity; elevates nature, climate, and craft',
+    description: 'Down-weights local job gravity; elevates nature, climate, family, and craft',
     sliders: {
       economic_gravity: 2,
       connectivity: 5,
+      family_raising: 8,
       civic_floor: 7,
       climate_risk: 9,
       streetscape: 9,
@@ -268,6 +297,7 @@ export const WEIGHT_PRESETS: WeightPreset[] = [
       ambient_energy: 7,
       groundedness: 7,
       nature_integration: 10,
+      beach_access: 4,
     },
   },
   {
@@ -277,6 +307,7 @@ export const WEIGHT_PRESETS: WeightPreset[] = [
     sliders: {
       economic_gravity: 2,
       connectivity: 2,
+      family_raising: 3,
       civic_floor: 3,
       climate_risk: 3,
       streetscape: 10,
@@ -284,22 +315,25 @@ export const WEIGHT_PRESETS: WeightPreset[] = [
       ambient_energy: 9,
       groundedness: 8,
       nature_integration: 9,
+      beach_access: 4,
     },
   },
   {
     id: 'hard_data',
     label: 'Pure Hard Data',
-    description: 'Maximizes objective economic, transit, civic, and climate indicators',
+    description: 'Maximizes objective economic, transit, raising-kids, civic, and climate indicators',
     sliders: {
       economic_gravity: 10,
       connectivity: 10,
-      civic_floor: 9,
-      climate_risk: 9,
+      family_raising: 9,
+      civic_floor: 8,
+      climate_risk: 8,
       streetscape: 1,
       culinary_craft: 1,
       ambient_energy: 1,
       groundedness: 1,
       nature_integration: 1,
+      beach_access: 1,
     },
   },
 ];
