@@ -189,26 +189,26 @@ export const ARCHETYPE_META: Record<
   major_metro_core: {
     label: 'Major Cities',
     shortLabel: 'Major City',
-    color: '#27272A',
-    bgTint: '#F4F4F5',
+    color: '#E2E8F0',
+    bgTint: 'rgba(226, 232, 240, 0.12)',
   },
   rail_suburb: {
     label: 'Rail Suburbs',
     shortLabel: 'Rail Suburb',
-    color: '#1E40AF',
-    bgTint: '#EFF6FF',
+    color: '#38BDF8',
+    bgTint: 'rgba(56, 189, 248, 0.12)',
   },
   mid_sized_city: {
     label: 'Mid-Sized Cities',
     shortLabel: 'Mid-Sized',
-    color: '#0F766E',
-    bgTint: '#F0FDFA',
+    color: '#34D399',
+    bgTint: 'rgba(52, 211, 153, 0.12)',
   },
   lifestyle_uni: {
     label: 'Lifestyle / Uni',
     shortLabel: 'Lifestyle/Uni',
-    color: '#C2410C',
-    bgTint: '#FFF7ED',
+    color: '#F59E0B',
+    bgTint: 'rgba(245, 158, 11, 0.12)',
   },
 };
 

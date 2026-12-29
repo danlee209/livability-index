@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, LayoutGrid, Map as MapIcon, ScatterChart } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { ArrowUpRight, BookOpen, LayoutGrid, Map as MapIcon, ScatterChart } from 'lucide-react';
 import { CityDrawer } from './components/CityDrawer';
 import { CityTable } from './components/CityTable';
 import { CompareModal } from './components/CompareModal';
@@ -29,10 +29,13 @@ type VizView = 'both' | 'frontier' | 'map';
 const INCOME_TIERS: IncomeTier[] = [150000, 300000, 500000];
 
 export function App() {
-  const [dataset, setDataset] = useState<CitiesDataset | null>(null);
+  const [dataset, setDataset] = useState<CitiesDataset | null>(
+    () => (window as unknown as { __CITIES_DATA__?: CitiesDataset }).__CITIES_DATA__ ?? null
+  );
   const [error, setError] = useState<string | null>(null);
 
   const [archetypeFilter, setArchetypeFilter] = useState<ArchetypeFilter>('all');
+  const [paretoOnly, setParetoOnly] = useState<boolean>(false);
   const [incomeTier, setIncomeTier] = useState<IncomeTier>(300000);
   const [mortgageRate, setMortgageRate] = useState<number>(0.065);
   const [sliders, setSliders] = useState<WeightSlidersType>({ ...DEFAULT_SLIDERS });
@@ -40,16 +43,29 @@ export function App() {
   const [vizView, setVizView] = useState<VizView>('both');
 
   const [selectedCityId, setSelectedCityId] = useState<string | null>(null);
+  const [hoveredCityId, setHoveredCityId] = useState<string | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState<boolean>(false);
   const [fieldGuideOpen, setFieldGuideOpen] = useState<boolean>(false);
 
+  const headerRef = useRef<HTMLElement | null>(null);
+  const [headerHeight, setHeaderHeight] = useState<number>(88);
+
   useEffect(() => {
-    const embedded = (window as unknown as { __CITIES_DATA__?: CitiesDataset }).__CITIES_DATA__;
-    if (embedded) {
-      setDataset(embedded);
-      return;
-    }
+    const el = headerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const measure = () => {
+      const h = Math.round(el.getBoundingClientRect().height);
+      if (h > 0) setHeaderHeight(h);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [dataset]);
+
+  useEffect(() => {
+    if (dataset) return;
     let mounted = true;
     fetch('/data/cities.json')
       .then((res) => {
@@ -65,7 +81,7 @@ export function App() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [dataset]);
 
   const evaluation = useMemo(() => {
     if (!dataset) return null;
@@ -74,9 +90,12 @@ export function App() {
 
   const visibleCities = useMemo(() => {
     if (!evaluation) return [];
-    if (archetypeFilter === 'all') return evaluation.cities;
-    return evaluation.cities.filter((c) => c.archetype === archetypeFilter);
-  }, [evaluation, archetypeFilter]);
+    return evaluation.cities.filter((c) => {
+      if (archetypeFilter !== 'all' && c.archetype !== archetypeFilter) return false;
+      if (paretoOnly && !c.isPareto) return false;
+      return true;
+    });
+  }, [evaluation, archetypeFilter, paretoOnly]);
 
   const selectedCity: ScoredCity | null = useMemo(() => {
     if (!evaluation || !selectedCityId) return null;
@@ -89,6 +108,11 @@ export function App() {
       .map((id) => evaluation.cities.find((c) => c.city_id === id))
       .filter((c): c is ScoredCity => Boolean(c));
   }, [evaluation, compareIds]);
+
+  const activePreset = useMemo(
+    () => WEIGHT_PRESETS.find((p) => p.id === activePresetId),
+    [activePresetId]
+  );
 
   const handleSliderChange = (pillar: PillarKey, value: number) => {
     setActivePresetId('custom');
@@ -118,10 +142,10 @@ export function App() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="bg-white border border-[#C2BCB0] p-6 max-w-md rounded-[2px]">
-          <h1 className="font-serif text-xl font-bold mb-2">Dataset Load Error</h1>
-          <p className="text-sm text-[#57534E] font-mono">{error}</p>
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#0B0E11] text-[#F1F5F9]">
+        <div className="bg-[#12161C] border border-[#2A3444] p-6 max-w-md rounded-[2px]">
+          <h1 className="font-serif text-xl font-semibold mb-2">Dataset Load Error</h1>
+          <p className="text-sm text-[#8B98A9] font-mono">{error}</p>
         </div>
       </div>
     );
@@ -129,7 +153,7 @@ export function App() {
 
   if (!dataset || !evaluation) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F9F7F2] text-[#57534E] font-mono text-xs">
+      <div className="min-h-screen flex items-center justify-center bg-[#0B0E11] text-[#8B98A9] font-mono text-xs">
         Loading livability universe...
       </div>
     );
@@ -142,52 +166,53 @@ export function App() {
         Math.floor(visibleCities.length / 2)
       ].cost.monthlyTotal
     : 0;
+  const isFiltered = archetypeFilter !== 'all' || paretoOnly;
+  const vibeSourceLabel =
+    dataset.metadata.vibe_mode === 'elo_full_tournament'
+      ? 'Live Bradley-Terry Elo Tournament'
+      : 'Calibrated Anchors (Pre-Elo)';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F7F2] text-[#141413]">
-      {/* Editorial Top Masthead & Controls */}
-      <header className="bg-white border-b border-[#C9C3B8] sticky top-0 z-30">
-        {/* Row 1: Title + Field Guide + Live Universe Status + Income Tier Toggle */}
-        <div className="px-4 lg:px-5 py-2.5 border-b border-[#EAE5DC] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-baseline gap-3">
-            <h1 className="font-serif text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-[#141413]">
+    <div
+      className="min-h-screen flex flex-col bg-[#0B0E11] text-[#F1F5F9]"
+      style={{ '--header-h': `${headerHeight}px` } as CSSProperties}
+    >
+      {/* Editorial Top Masthead & Controls (sticky on desktop only so mobile preserves viewport) */}
+      <header
+        ref={headerRef}
+        className="bg-[#12161C] border-b border-[#222B37] lg:sticky lg:top-0 z-30"
+      >
+        {/* Row 1: Title + Field Guide + Income Tier Toggle */}
+        <div className="px-4 lg:px-5 py-2 border-b border-[#1E2530] flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-baseline gap-3 min-w-0">
+            <h1 className="font-serif text-[21px] sm:text-[23px] font-semibold tracking-[-0.02em] text-[#F8FAFC] leading-none">
               Top {evaluation.cities.length} U.S. Livability Index
             </h1>
-            <span className="hidden md:inline-block text-[11px] text-[#57534E] border-l border-[#DDD8CE] pl-3">
+            <span className="hidden md:inline-block text-[11px] text-[#8B98A9] border-l border-[#252E3B] pl-3">
               Geometric Quality · OLS Value Alpha · Pareto Frontier
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <span
-              className="hidden xl:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase px-2 py-0.5 bg-[#F2EFE8] border border-[#DDD8CE] text-[#57534E] rounded-[2px]"
-              title="Structured Vibe scoring source"
-            >
-              Vibes:{' '}
-              {dataset.metadata.vibe_mode === 'elo_full_tournament'
-                ? 'Live Bradley-Terry Elo'
-                : 'Calibrated Anchors (Pre-Elo)'}
-            </span>
-
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               id="btn-open-field-guide"
               type="button"
               onClick={() => setFieldGuideOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-[#141413] bg-[#F9F7F2] hover:bg-[#EFECE5] border border-[#C9C3B8] hover:border-[#141413] rounded-[2px] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 bg-[#161B22] hover:bg-[#1E2633] border border-[#252E3B] text-[#CBD5E1] hover:text-[#F8FAFC] rounded-[2px] transition-colors cursor-pointer"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#1E40AF]" />
+              <BookOpen className="w-3.5 h-3.5 text-[#38BDF8]" />
               Field Guide
             </button>
 
             {/* Household Income Toggle */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#57534E]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#8B98A9]">
                 HH Income
               </span>
               <div
                 role="group"
                 aria-label="Household income tier"
-                className="inline-flex border border-[#C9C3B8] rounded-[2px] overflow-hidden bg-[#F9F7F2]"
+                className="inline-flex border border-[#2A3444] rounded-[2px] overflow-hidden bg-[#0B0E11]"
               >
                 {INCOME_TIERS.map((tier) => {
                   const active = tier === incomeTier;
@@ -199,8 +224,8 @@ export function App() {
                       onClick={() => setIncomeTier(tier)}
                       className={`num font-mono text-[11px] px-2.5 py-1 transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#141413] text-[#F9F7F2] font-semibold'
-                          : 'text-[#57534E] hover:text-[#141413] hover:bg-[#EFECE5]'
+                          ? 'bg-[#F1F5F9] text-[#0B0E11] font-semibold'
+                          : 'text-[#8B98A9] hover:text-[#F1F5F9] hover:bg-[#181F29]'
                       }`}
                     >
                       ${tier / 1000}k
@@ -213,7 +238,7 @@ export function App() {
         </div>
 
         {/* Row 2: Archetype Filter Pills + Weight Presets */}
-        <div className="px-4 lg:px-5 py-2 bg-[#FCFBF8] flex flex-wrap items-center justify-between gap-2.5">
+        <div className="px-4 lg:px-5 py-1.5 bg-[#0F1318] flex flex-wrap items-center justify-between gap-2">
           {/* Archetype Filters */}
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Archetype filter">
             <button
@@ -222,8 +247,8 @@ export function App() {
               onClick={() => setArchetypeFilter('all')}
               className={`px-2.5 py-1 text-[11px] font-medium rounded-[2px] border transition-colors cursor-pointer ${
                 archetypeFilter === 'all'
-                  ? 'bg-[#141413] text-[#F9F7F2] border-[#141413]'
-                  : 'bg-white text-[#57534E] border-[#D4CEC2] hover:border-[#8C867B] hover:text-[#141413]'
+                  ? 'bg-[#F1F5F9] text-[#0B0E11] border-[#F1F5F9] font-semibold'
+                  : 'bg-[#161B22] text-[#94A3B8] border-[#252E3B] hover:border-[#3D4B61] hover:text-[#F1F5F9]'
               }`}
             >
               All ({evaluation.cities.length})
@@ -239,8 +264,8 @@ export function App() {
                   onClick={() => setArchetypeFilter(arch)}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-[2px] border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#141413] text-[#F9F7F2] border-[#141413]'
-                      : 'bg-white text-[#57534E] border-[#D4CEC2] hover:border-[#8C867B] hover:text-[#141413]'
+                      ? 'bg-[#F1F5F9] text-[#0B0E11] border-[#F1F5F9] font-semibold'
+                      : 'bg-[#161B22] text-[#94A3B8] border-[#252E3B] hover:border-[#3D4B61] hover:text-[#F1F5F9]'
                   }`}
                 >
                   <span
@@ -255,7 +280,7 @@ export function App() {
 
           {/* Weight Presets */}
           <div className="flex flex-wrap items-center gap-1">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#78716C] mr-1">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#64748B] mr-1">
               Presets:
             </span>
             {WEIGHT_PRESETS.map((preset) => {
@@ -269,8 +294,8 @@ export function App() {
                   onClick={() => handleApplyPreset(preset.id)}
                   className={`px-2 py-1 text-[11px] rounded-[2px] border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#E6E0D3] text-[#141413] border-[#9E988C] font-semibold'
-                      : 'bg-white text-[#57534E] border-[#DDD8CE] hover:border-[#9E988C] hover:text-[#141413]'
+                      ? 'bg-[#222B37] text-[#F8FAFC] border-[#475569] font-semibold'
+                      : 'bg-[#141920] text-[#8B98A9] border-[#222B37] hover:border-[#3D4B61] hover:text-[#F1F5F9]'
                   }`}
                 >
                   {preset.label}
@@ -281,14 +306,16 @@ export function App() {
         </div>
       </header>
 
-      {/* Main Split Workspace: Left Slider Rail + Right Analytical Desk */}
-      <div className="flex-1 flex flex-col lg:flex-row">
+      {/* Main Split Workspace: Sticky Left Slider Rail + Right Analytical Desk */}
+      <div className="flex-1 flex flex-col lg:flex-row items-stretch">
         <WeightSliders
           sliders={sliders}
           normalizedWeights={evaluation.normalizedWeights}
           hardWeightShare={evaluation.hardWeightShare}
           vibeWeightShare={evaluation.vibeWeightShare}
           mortgageRate={mortgageRate}
+          activePresetLabel={activePreset ? activePreset.label : 'Custom'}
+          activePresetDescription={activePreset?.description}
           onChangeSlider={handleSliderChange}
           onChangeMortgageRate={setMortgageRate}
           onReset={handleReset}
@@ -296,93 +323,155 @@ export function App() {
         />
 
         <main className="flex-1 min-w-0 p-4 lg:p-5 space-y-4">
-          {/* Compact Desk Telemetry Strip */}
+          {/* Interactive Desk Telemetry Strip */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div
+              role="button"
+              tabIndex={topRanked ? 0 : -1}
               onClick={() => topRanked && setSelectedCityId(topRanked.city_id)}
-              className={`bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5 ${
-                topRanked ? 'cursor-pointer hover:border-[#9E988C] transition-colors' : ''
-              }`}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && topRanked) {
+                  e.preventDefault();
+                  setSelectedCityId(topRanked.city_id);
+                }
+              }}
+              onMouseEnter={() => topRanked && setHoveredCityId(topRanked.city_id)}
+              onMouseLeave={() => setHoveredCityId(null)}
+              className="group text-left bg-[#12161C] border border-[#222B37] hover:border-[#38BDF8]/70 rounded-[2px] px-3 xl:px-3.5 py-2.5 transition-colors cursor-pointer"
+              title="Click to inspect #1 city dossier"
             >
-              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C] flex items-center gap-1">
-                #1 Composite Quality
-                <InfoTooltip
-                  title={CORE_CONCEPTS.quality.term}
-                  meta="1–100"
-                  body={CORE_CONCEPTS.quality.short}
-                  formula={CORE_CONCEPTS.quality.formula}
-                />
+              <div className="flex items-center justify-between gap-1 text-[9.5px] font-semibold uppercase tracking-[0.07em] text-[#8B98A9] whitespace-nowrap">
+                <span className="inline-flex items-center gap-1">
+                  #1 Quality
+                  <InfoTooltip
+                    title={CORE_CONCEPTS.quality.term}
+                    meta="1–100"
+                    body={CORE_CONCEPTS.quality.short}
+                    formula={CORE_CONCEPTS.quality.formula}
+                  />
+                </span>
+                <ArrowUpRight className="w-3 h-3 text-[#64748B] group-hover:text-[#38BDF8] transition-colors shrink-0" />
               </div>
-              <div className="flex items-baseline justify-between mt-0.5">
-                <span className="font-serif font-bold text-[15px] text-[#141413] truncate pr-2">
+              <div className="flex items-baseline justify-between mt-0.5 gap-2">
+                <span className="font-serif font-semibold text-[16px] text-[#F8FAFC] truncate">
                   {topRanked ? `${topRanked.name}, ${topRanked.state}` : '—'}
                 </span>
-                <span className="num font-mono text-[13px] font-bold text-[#1E40AF]">
+                <span className="num font-mono text-[13.5px] font-bold text-[#38BDF8] shrink-0">
                   {topRanked ? topRanked.quality.toFixed(1) : '—'}
                 </span>
               </div>
+              {topRanked && (
+                <div className="num font-mono text-[10px] text-[#8B98A9] mt-0.5 truncate">
+                  ${topRanked.cost.monthlyTotal.toLocaleString()}/mo · α {topRanked.valueAlpha >= 0 ? '+' : ''}
+                  {topRanked.valueAlpha.toFixed(1)}
+                </div>
+              )}
             </div>
 
             <div
+              role="button"
+              tabIndex={topAlpha ? 0 : -1}
               onClick={() => topAlpha && setSelectedCityId(topAlpha.city_id)}
-              className={`bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5 ${
-                topAlpha ? 'cursor-pointer hover:border-[#9E988C] transition-colors' : ''
-              }`}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && topAlpha) {
+                  e.preventDefault();
+                  setSelectedCityId(topAlpha.city_id);
+                }
+              }}
+              onMouseEnter={() => topAlpha && setHoveredCityId(topAlpha.city_id)}
+              onMouseLeave={() => setHoveredCityId(null)}
+              className="group text-left bg-[#12161C] border border-[#222B37] hover:border-[#34D399]/70 rounded-[2px] px-3 xl:px-3.5 py-2.5 transition-colors cursor-pointer"
+              title="Click to inspect top Value Alpha city dossier"
             >
-              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C] flex items-center gap-1">
-                Top Value Alpha (<span className="normal-case">α</span>)
-                <InfoTooltip
-                  title={CORE_CONCEPTS.value_alpha.term}
-                  meta="OLS Residual"
-                  body={CORE_CONCEPTS.value_alpha.detail}
-                  formula={CORE_CONCEPTS.value_alpha.formula}
-                />
+              <div className="flex items-center justify-between gap-1 text-[9.5px] font-semibold uppercase tracking-[0.07em] text-[#8B98A9] whitespace-nowrap">
+                <span className="inline-flex items-center gap-1">
+                  Top Alpha (<span className="normal-case">α</span>)
+                  <InfoTooltip
+                    title={CORE_CONCEPTS.value_alpha.term}
+                    meta="OLS Residual"
+                    body={CORE_CONCEPTS.value_alpha.detail}
+                    formula={CORE_CONCEPTS.value_alpha.formula}
+                  />
+                </span>
+                <ArrowUpRight className="w-3 h-3 text-[#64748B] group-hover:text-[#34D399] transition-colors shrink-0" />
               </div>
-              <div className="flex items-baseline justify-between mt-0.5">
-                <span className="font-serif font-bold text-[15px] text-[#141413] truncate pr-2">
+              <div className="flex items-baseline justify-between mt-0.5 gap-2">
+                <span className="font-serif font-semibold text-[16px] text-[#F8FAFC] truncate">
                   {topAlpha ? `${topAlpha.name}, ${topAlpha.state}` : '—'}
                 </span>
-                <span className="num font-mono text-[13px] font-bold text-[#15803D]">
-                  {topAlpha ? `+${topAlpha.valueAlpha.toFixed(1)}` : '—'}
+                <span className="num font-mono text-[13.5px] font-bold text-[#34D399] shrink-0">
+                  {topAlpha ? `${topAlpha.valueAlpha >= 0 ? '+' : ''}${topAlpha.valueAlpha.toFixed(1)}` : '—'}
                 </span>
               </div>
+              {topAlpha && (
+                <div className="num font-mono text-[10px] text-[#8B98A9] mt-0.5 truncate">
+                  Q {topAlpha.quality.toFixed(1)} · ${topAlpha.cost.monthlyTotal.toLocaleString()}/mo
+                </div>
+              )}
             </div>
 
-            <div className="bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5">
-              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C] flex items-center gap-1">
-                Median Monthly Carry
+            <div className="bg-[#12161C] border border-[#222B37] rounded-[2px] px-3 xl:px-3.5 py-2.5">
+              <div className="text-[9.5px] font-semibold uppercase tracking-[0.07em] text-[#8B98A9] whitespace-nowrap flex items-center gap-1">
+                Median Carry / Mo
                 <InfoTooltip
                   title={CORE_CONCEPTS.monthly_carry.term}
                   meta="$/mo"
                   body={CORE_CONCEPTS.monthly_carry.short}
                 />
               </div>
-              <div className="flex items-baseline justify-between mt-0.5">
-                <span className="num font-mono font-bold text-[16px] text-[#141413]">
+              <div className="flex items-baseline justify-between mt-0.5 gap-2">
+                <span className="num font-mono font-bold text-[15.5px] text-[#F8FAFC] whitespace-nowrap">
                   ${medianCarry.toLocaleString('en-US')}
                 </span>
-                <span className="text-[10.5px] text-[#78716C] font-mono">
+                <span className="text-[10.5px] text-[#8B98A9] font-mono shrink-0">
                   @${incomeTier / 1000}k
                 </span>
               </div>
+              <div className="num font-mono text-[10px] text-[#8B98A9] mt-0.5 truncate">
+                20% down · {(mortgageRate * 100).toFixed(2)}% 30yr
+              </div>
             </div>
 
-            <div className="bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5">
-              <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C] flex items-center gap-1">
-                Pareto Frontier Hull
-                <InfoTooltip
-                  title={CORE_CONCEPTS.pareto_frontier.term}
-                  meta="Optimal Tradeoffs"
-                  body={CORE_CONCEPTS.pareto_frontier.detail}
-                />
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => setParetoOnly((p) => !p)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setParetoOnly((p) => !p);
+                }
+              }}
+              className={`text-left rounded-[2px] px-3 xl:px-3.5 py-2.5 border transition-colors cursor-pointer ${
+                paretoOnly
+                  ? 'bg-[#FB7185]/12 border-[#FB7185]/70'
+                  : 'bg-[#12161C] border-[#222B37] hover:border-[#FB7185]/70'
+              }`}
+              title="Click to toggle Pareto Efficiency Frontier filter"
+            >
+              <div className="flex items-center justify-between gap-1 text-[9.5px] font-semibold uppercase tracking-[0.07em] text-[#8B98A9] whitespace-nowrap">
+                <span className="inline-flex items-center gap-1">
+                  Pareto Hull
+                  <InfoTooltip
+                    title={CORE_CONCEPTS.pareto_frontier.term}
+                    meta="Optimal Tradeoffs"
+                    body={CORE_CONCEPTS.pareto_frontier.detail}
+                  />
+                </span>
+                <span className="font-mono text-[9px] text-[#FB7185] shrink-0">
+                  {paretoOnly ? 'ON' : 'FILTER'}
+                </span>
               </div>
-              <div className="flex items-baseline justify-between mt-0.5">
-                <span className="num font-mono font-bold text-[16px] text-[#991B1B]">
+              <div className="flex items-baseline justify-between mt-0.5 gap-2">
+                <span className="num font-mono font-bold text-[15.5px] text-[#FB7185] whitespace-nowrap">
                   {evaluation.paretoFrontier.length} cities
                 </span>
-                <span className="text-[10.5px] text-[#78716C] font-mono">
+                <span className="text-[10.5px] text-[#8B98A9] font-mono shrink-0">
                   R²={evaluation.regression.rSquared.toFixed(2)}
                 </span>
+              </div>
+              <div className="num font-mono text-[10px] text-[#8B98A9] mt-0.5 truncate">
+                Non-dominated hull
               </div>
             </div>
           </div>
@@ -392,7 +481,7 @@ export function App() {
             <div
               role="group"
               aria-label="Primary visualization layout"
-              className="inline-flex border border-[#C9C3B8] rounded-[2px] overflow-hidden bg-white"
+              className="inline-flex border border-[#2A3444] rounded-[2px] overflow-hidden bg-[#12161C]"
             >
               {(
                 [
@@ -410,8 +499,8 @@ export function App() {
                     onClick={() => setVizView(id)}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#141413] text-[#F9F7F2] font-semibold'
-                        : 'text-[#57534E] hover:text-[#141413] hover:bg-[#F2EFE8]'
+                        ? 'bg-[#F1F5F9] text-[#0B0E11] font-semibold'
+                        : 'text-[#8B98A9] hover:text-[#F1F5F9] hover:bg-[#1A212C]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -421,7 +510,7 @@ export function App() {
               })}
             </div>
 
-            <span className="text-[11px] text-[#78716C] hidden sm:inline">
+            <span className="text-[11px] text-[#8B98A9] hidden sm:inline">
               Click any city on the frontier, map, or table to open its dossier &amp; photos.
             </span>
           </div>
@@ -436,7 +525,9 @@ export function App() {
                 regression={evaluation.regression}
                 incomeTier={incomeTier}
                 selectedCityId={selectedCityId}
+                hoveredCityId={hoveredCityId}
                 compareIds={compareIds}
+                isFiltered={isFiltered}
                 onSelectCity={(c) => setSelectedCityId(c.city_id)}
               />
             )}
@@ -447,6 +538,7 @@ export function App() {
                 allCities={evaluation.cities}
                 incomeTier={incomeTier}
                 selectedCityId={selectedCityId}
+                hoveredCityId={hoveredCityId}
                 compareIds={compareIds}
                 onSelectCity={(c) => setSelectedCityId(c.city_id)}
               />
@@ -458,11 +550,25 @@ export function App() {
             cities={visibleCities}
             selectedCityId={selectedCityId}
             compareIds={compareIds}
+            paretoOnly={paretoOnly}
+            onToggleParetoOnly={() => setParetoOnly((p) => !p)}
             onSelectCity={(c) => setSelectedCityId(c.city_id)}
+            onHoverCity={setHoveredCityId}
             onToggleCompare={handleToggleCompare}
             onOpenCompare={() => setCompareOpen(true)}
             onClearCompare={() => setCompareIds([])}
           />
+
+          {/* Editorial Colophon Footer */}
+          <footer className="pt-2.5 pb-4 border-t border-[#1E2530] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#7D8A9C]">
+            <div>
+              <span className="font-semibold text-[#94A3B8]">Data Desk Provenance:</span>{' '}
+              Zillow ZHVI · BLS QCEW · OpenFlights · Stanford SEDA · FBI Crime · NOAA / Open-Meteo · FEMA NRI · OSM Overpass
+            </div>
+            <div className="font-mono text-[10.5px]">
+              Vibe Engine: <span className="text-[#CBD5E1] font-medium">{vibeSourceLabel}</span>
+            </div>
+          </footer>
         </main>
       </div>
 
@@ -470,8 +576,16 @@ export function App() {
       <CityDrawer
         city={selectedCity}
         allCities={evaluation.cities}
+        navigableCities={visibleCities}
+        normalizedWeights={evaluation.normalizedWeights}
+        hardWeightShare={evaluation.hardWeightShare}
+        vibeWeightShare={evaluation.vibeWeightShare}
         incomeTier={incomeTier}
         mortgageRate={mortgageRate}
+        isCompared={selectedCity ? compareIds.includes(selectedCity.city_id) : false}
+        compareCount={compareIds.length}
+        onToggleCompare={handleToggleCompare}
+        onSelectCity={(c) => setSelectedCityId(c.city_id)}
         onClose={() => setSelectedCityId(null)}
       />
 
@@ -480,6 +594,13 @@ export function App() {
         <CompareModal
           cities={comparedCities}
           incomeTier={incomeTier}
+          onRemoveCity={(id) => {
+            setCompareIds((prev) => {
+              const next = prev.filter((x) => x !== id);
+              if (next.length < 2) setCompareOpen(false);
+              return next;
+            });
+          }}
           onClose={() => setCompareOpen(false)}
         />
       )}

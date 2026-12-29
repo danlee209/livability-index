@@ -165,7 +165,7 @@ export const PILLAR_DEFINITIONS: Record<PillarKey, PillarDefinition> = {
     defaultWeightPct: 10,
     oneLiner: 'Public school value-add (income-adjusted), low violent/property crime, and park access.',
     description:
-      'Captures the baseline public-goods floor of daily life: how well local public schools lift student learning *above* what household wealth alone predicts, neighborhood safety, and everyday park/trail infrastructure.',
+      'Captures the baseline public-goods floor of daily life: how well local public schools lift student learning above what household wealth alone predicts, neighborhood safety, and everyday park/trail infrastructure.',
     inputs: [
       'Stanford SEDA school value-add controlling for income (35% weight)',
       'Violent crime rate per 100k residents, inverted & log-scaled (25% weight)',
