@@ -150,6 +150,16 @@ EXTRA_NJPA_TOWNS: list[dict[str, Any]] = [
         "tags": ["Shore Gateway", "Arts & Dining", "Ferry + Rail"],
     },
     {
+        "city_id": "middletown-nj", "name": "Middletown", "state": "NJ",
+        "lat": 40.3943, "lon": -74.1157, "prop_tax": 0.0178, "local_tax": 0.0,
+        "sub_region": "Monmouth County", "rail_line": "NJT North Jersey Coast + Belford Seastreak Ferry",
+        "commute_label": "~40m Belford Ferry / ~62m NJCL", "est_quality": 62.5, "est_young_kids": 83.0, "est_streetscape": 68.0,
+        "tagline": "Belford NY Waterway ferry hub with Sandy Hook beaches, Deep Cut Gardens, and room to spread out.",
+        "summary": "Sprawling Monmouth County bayshore township offering direct Belford high-speed ferry service to Midtown/Wall St, Sandy Hook ocean beaches 10 minutes east, and lower taxes (~1.78%) than North Jersey.",
+        "tradeoff": "Auto-oriented township layout outside the train/ferry nodes rather than a single walkable Victorian main street.",
+        "tags": ["Belford Ferry", "Sandy Hook", "Young Kids 0–5"],
+    },
+    {
         "city_id": "fair-haven-nj", "name": "Fair Haven", "state": "NJ",
         "lat": 40.3601, "lon": -74.0340, "prop_tax": 0.0165, "local_tax": 0.0,
         "sub_region": "Monmouth Peninsula", "rail_line": "Seastreak Ferry (Highlands) + Red Bank NJCL",
@@ -447,11 +457,8 @@ def main() -> None:
             "dist_nyc_miles": round(dist, 1),
             "in_top_200": True,
             "quality": round(q, 1),
-            "young_kids": round(c["scores"]["family_raising"], 1),
-            "streetscape": round(c["scores"]["streetscape"], 1),
-            "beach_access": round(c["scores"]["beach_access"], 1),
+            "scores": c["scores"],
             "cost_inputs": c["cost_inputs"],
-            # Optional inline profile for extra towns; Top 200 towns use TOWN_PROFILES in TSX
         })
 
     for t in EXTRA_NJPA_TOWNS:
@@ -460,6 +467,20 @@ def main() -> None:
         st150, st300, st500 = STATE_TAX[t["state"]]
         loc = t["local_tax"]
         dist = haversine_miles(t["lat"], t["lon"], MIDTOWN_LAT, MIDTOWN_LON)
+        beach = compute_beach_access_score(t["lat"], t["lon"])
+        # Derive clean sub-pillar estimates anchored around est_quality/est_young_kids/est_streetscape
+        q_est = float(t["est_quality"])
+        yk_est = float(t["est_young_kids"])
+        st_est = float(t["est_streetscape"])
+        econ_est = round(max(35.0, min(98.0, 98.0 - (dist * 0.45))), 1)
+        conn_est = round(max(25.0, min(92.0, 88.0 - (dist * 0.52))), 1)
+        civic_est = round(max(35.0, min(94.0, yk_est * 0.92)), 1)
+        clim_est = round(max(35.0, min(68.0, 44.0 + (beach - 20.0) * 0.14)), 1)
+        cul_est = round(max(40.0, min(90.0, st_est * 0.90)), 1)
+        eng_est = round(max(35.0, min(88.0, st_est * 0.85)), 1)
+        grd_est = round(max(24.0, min(86.0, 84.0 - max(0.0, (hv - 650000) / 35000.0))), 1)
+        nat_est = round(max(45.0, min(86.0, 54.0 + (beach - 20.0) * 0.22)), 1)
+
         out_towns.append({
             "city_id": t["city_id"],
             "name": t["name"],
@@ -468,10 +489,20 @@ def main() -> None:
             "lon": t["lon"],
             "dist_nyc_miles": round(dist, 1),
             "in_top_200": False,
-            "quality": t["est_quality"],
-            "young_kids": t["est_young_kids"],
-            "streetscape": t["est_streetscape"],
-            "beach_access": compute_beach_access_score(t["lat"], t["lon"]),
+            "quality": q_est,
+            "scores": {
+                "economic_gravity": econ_est,
+                "connectivity": conn_est,
+                "family_raising": yk_est,
+                "civic_floor": civic_est,
+                "climate_risk": clim_est,
+                "streetscape": st_est,
+                "culinary_craft": cul_est,
+                "ambient_energy": eng_est,
+                "groundedness": grd_est,
+                "nature_integration": nat_est,
+                "beach_access": beach,
+            },
             "cost_inputs": {
                 "median_home_value": round(hv),
                 "property_tax_rate": t["prop_tax"],
