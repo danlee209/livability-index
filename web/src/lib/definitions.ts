@@ -42,7 +42,7 @@ export const CORE_CONCEPTS: Record<string, ConceptDefinition> = {
     id: 'quality',
     term: 'Composite Quality',
     symbol: 'Q',
-    short: 'Weighted Geometric Mean of all 9 pillar scores (1–100). Penalizes lopsided places.',
+    short: 'Weighted Geometric Mean of all 11 pillar scores (1–100). Penalizes lopsided places.',
     detail:
       'Combines all 4 Hard Data pillars and 5 Structured Vibe pillars using your active 1–10 slider weights. Unlike a simple average, a geometric mean penalizes severe weaknesses—a city scoring 95 everywhere but 20 on Connectivity or Climate drops sharply.',
     formula: 'Q = ∏ max(sᵢ, 1)^wᵢ   where Σ wᵢ = 1',
@@ -187,7 +187,7 @@ export const PILLAR_DEFINITIONS: Record<PillarKey, PillarDefinition> = {
     defaultWeightPct: 10,
     oneLiner: 'Public school value-add (income-adjusted), low violent/property crime, and park access.',
     description:
-      'Captures the baseline public-goods floor of daily life: how well local public schools lift student learning *above* what household wealth alone predicts, neighborhood safety, and everyday park/trail infrastructure.',
+      'Captures the baseline public-goods floor of daily life: how well local public schools lift student learning above what household wealth alone predicts, neighborhood safety, and everyday park/trail infrastructure.',
     inputs: [
       'Stanford SEDA school value-add controlling for income (35% weight)',
       'Violent crime rate per 100k residents, inverted & log-scaled (25% weight)',

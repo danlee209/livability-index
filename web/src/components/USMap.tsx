@@ -19,6 +19,7 @@ interface USMapProps {
   allCities: ScoredCity[];
   incomeTier: IncomeTier;
   selectedCityId: string | null;
+  hoveredCityId: string | null;
   compareIds: string[];
   onSelectCity: (city: ScoredCity) => void;
 }
@@ -34,7 +35,6 @@ interface RegionPreset {
 const MAP_W = 975;
 const MAP_H = 580;
 
-// View presets in projected 975x580 SVG coordinates
 const REGION_PRESETS: RegionPreset[] = [
   { id: 'us', label: 'All U.S.', scale: 1, cx: MAP_W / 2, cy: MAP_H / 2 },
   { id: 'ne', label: 'Northeast', scale: 4.1, cx: 828, cy: 205 },
@@ -61,23 +61,23 @@ function getMarkerColor(
   }
   if (mode === 'quality') {
     const t = (city.quality - bounds.minQ) / Math.max(bounds.maxQ - bounds.minQ, 1);
-    // Warm sand -> teal -> deep cobalt
+    // Warm amber -> bright emerald -> electric cyan
     return t < 0.5
-      ? lerpColor([217, 119, 6], [15, 118, 110], t * 2)
-      : lerpColor([15, 118, 110], [30, 64, 175], (t - 0.5) * 2);
+      ? lerpColor([245, 158, 11], [52, 211, 153], t * 2)
+      : lerpColor([52, 211, 153], [56, 189, 248], (t - 0.5) * 2);
   }
   if (mode === 'valueAlpha') {
     const norm = Math.max(-1, Math.min(1, city.valueAlpha / Math.max(bounds.maxAbsAlpha, 1)));
-    // Crimson (negative alpha) -> neutral stone -> emerald green (positive alpha)
+    // Coral-rose (negative alpha) -> cool slate -> emerald (positive alpha)
     return norm < 0
-      ? lerpColor([185, 28, 28], [168, 162, 158], norm + 1)
-      : lerpColor([168, 162, 158], [21, 128, 61], norm);
+      ? lerpColor([251, 113, 133], [148, 163, 184], norm + 1)
+      : lerpColor([148, 163, 184], [52, 211, 153], norm);
   }
-  // Monthly Carry cost ramp: sage -> amber -> deep crimson
+  // Monthly Carry cost ramp: emerald -> warm amber -> coral-rose
   const t = (city.cost.monthlyTotal - bounds.minCost) / Math.max(bounds.maxCost - bounds.minCost, 1);
   return t < 0.5
-    ? lerpColor([15, 118, 110], [217, 119, 6], t * 2)
-    : lerpColor([217, 119, 6], [153, 27, 27], (t - 0.5) * 2);
+    ? lerpColor([52, 211, 153], [245, 158, 11], t * 2)
+    : lerpColor([245, 158, 11], [251, 113, 133], (t - 0.5) * 2);
 }
 
 export function USMap({
@@ -85,6 +85,7 @@ export function USMap({
   allCities,
   incomeTier,
   selectedCityId,
+  hoveredCityId,
   compareIds,
   onSelectCity,
 }: USMapProps) {
@@ -151,8 +152,8 @@ export function USMap({
     const costs = allCities.map((c) => c.cost.monthlyTotal);
     const alphas = allCities.map((c) => Math.abs(c.valueAlpha));
     return {
-      minQ: Math.min(...qualities, 45),
-      maxQ: Math.max(...qualities, 90),
+      minQ: Math.min(...qualities),
+      maxQ: Math.max(...qualities),
       minCost: Math.min(...costs, 2000),
       maxCost: Math.max(...costs, 11000),
       maxAbsAlpha: Math.max(...alphas, 10),
@@ -166,14 +167,19 @@ export function USMap({
       if (!pt) continue;
       out.push({ city, x: pt[0], y: pt[1] });
     }
-    // Draw lower-ranked first so top-ranked, Pareto, and selected cities sit on top
     out.sort((a, b) => {
-      const aPri = (a.city.city_id === selectedCityId ? 1000 : 0) + (a.city.isPareto ? 200 : 0) - a.city.rank;
-      const bPri = (b.city.city_id === selectedCityId ? 1000 : 0) + (b.city.isPareto ? 200 : 0) - b.city.rank;
+      const aPri =
+        (a.city.city_id === selectedCityId || a.city.city_id === hoveredCityId ? 1000 : 0) +
+        (a.city.isPareto ? 200 : 0) -
+        a.city.rank;
+      const bPri =
+        (b.city.city_id === selectedCityId || b.city.city_id === hoveredCityId ? 1000 : 0) +
+        (b.city.isPareto ? 200 : 0) -
+        b.city.rank;
       return aPri - bPri;
     });
     return out;
-  }, [visibleCities, projection, selectedCityId]);
+  }, [visibleCities, projection, selectedCityId, hoveredCityId]);
 
   const clampCenter = (cx: number, cy: number, nextZoom: number) => {
     if (nextZoom <= 1.01) return { x: MAP_W / 2, y: MAP_H / 2 };
@@ -232,10 +238,8 @@ export function USMap({
   const vbH = MAP_H / zoom;
   const vbX = center.x - vbW / 2;
   const vbY = center.y - vbH / 2;
-
   const invScale = 1 / Math.sqrt(zoom);
 
-  // Greedy bounding-box label decluttering so dense metro corridors never overlap
   const visibleLabelIds = useMemo(() => {
     const placed = new Set<string>();
     if (!showLabels) return placed;
@@ -246,11 +250,10 @@ export function USMap({
     const charW = 5.4 * invScale;
     const labelH = 11.5 * invScale;
 
-    // Higher-priority cities get label placement first
     const ordered = [...projectedCities].sort((a, b) => {
       const score = (c: ScoredCity) =>
         (c.city_id === selectedCityId ? 10000 : 0) +
-        (c.city_id === hoveredCity?.city.city_id ? 5000 : 0) +
+        (c.city_id === hoveredCity?.city.city_id || c.city_id === hoveredCityId ? 5000 : 0) +
         (c.isPareto ? 500 : 0) -
         c.rank;
       return score(b.city) - score(a.city);
@@ -258,7 +261,9 @@ export function USMap({
 
     for (const { city, x, y } of ordered) {
       const isPinned =
-        city.city_id === selectedCityId || city.city_id === hoveredCity?.city.city_id;
+        city.city_id === selectedCityId ||
+        city.city_id === hoveredCity?.city.city_id ||
+        city.city_id === hoveredCityId;
       const eligible = isPinned || (zoom >= 2.2 ? true : city.isPareto || city.rank <= 6);
       if (!eligible) continue;
 
@@ -277,40 +282,40 @@ export function USMap({
       }
     }
     return placed;
-  }, [projectedCities, showLabels, zoom, invScale, selectedCityId, hoveredCity]);
+  }, [projectedCities, showLabels, zoom, invScale, selectedCityId, hoveredCity, hoveredCityId]);
 
   return (
     <section
       id="us-map-section"
       aria-label="United States Geographic Livability Map"
-      className="bg-white border border-[#DDD8CE] rounded-[2px] flex flex-col"
+      className="bg-[#12161C] border border-[#222B37] rounded-[2px] flex flex-col"
     >
       {/* Map Header */}
-      <div className="px-4 py-3 border-b border-[#EAE5DC] flex flex-wrap items-center justify-between gap-2.5">
+      <div className="px-4 py-3 border-b border-[#1E2530] flex flex-wrap items-center justify-between gap-2.5">
         <div>
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[#1E40AF] shrink-0" />
-            <h2 className="font-serif text-[17px] font-bold text-[#141413] tracking-[-0.01em]">
+            <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0" />
+            <h2 className="font-serif text-[18px] font-semibold text-[#F1F5F9] tracking-[-0.015em]">
               U.S. Geographic Distribution
             </h2>
-            <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 bg-[#F2EFE8] border border-[#DDD8CE] text-[#57534E] rounded-[2px]">
+            <span className="num text-[10px] font-mono uppercase px-1.5 py-0.5 bg-[#181F29] border border-[#283242] text-[#94A3B8] rounded-[2px]">
               {projectedCities.length} cities · ${(incomeTier / 1000).toFixed(0)}k tier
             </span>
           </div>
-          <p className="text-[11.5px] text-[#57534E] mt-0.5">
+          <p className="text-[11.5px] text-[#8B98A9] mt-0.5">
             Zoom into dense corridors (e.g. Northeast rail suburbs) or color by Quality, Value Alpha, or Monthly Carry.
           </p>
         </div>
 
         {/* Color Mode Switcher */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#78716C]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#8B98A9]">
             Color by
           </span>
           <div
             role="group"
             aria-label="Map marker color encoding"
-            className="inline-flex border border-[#C9C3B8] rounded-[2px] overflow-hidden bg-[#F9F7F2]"
+            className="inline-flex border border-[#2A3444] rounded-[2px] overflow-hidden bg-[#0E1217]"
           >
             {(
               [
@@ -329,8 +334,8 @@ export function USMap({
                   onClick={() => setColorMode(m.id)}
                   className={`px-2 py-1 text-[10.5px] font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#141413] text-[#F9F7F2] font-semibold'
-                      : 'text-[#57534E] hover:text-[#141413] hover:bg-[#EFECE5]'
+                      ? 'bg-[#F1F5F9] text-[#0B0E11] font-semibold'
+                      : 'text-[#8B98A9] hover:text-[#F1F5F9] hover:bg-[#1A212C]'
                   }`}
                 >
                   {m.label}
@@ -342,9 +347,9 @@ export function USMap({
       </div>
 
       {/* Regional Zoom Strip + Legend */}
-      <div className="px-4 py-1.5 border-b border-[#F0ECE3] bg-[#FCFBF8] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div className="px-4 py-1.5 border-b border-[#1E2530] bg-[#0F1318] flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <div className="flex flex-wrap items-center gap-1">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#78716C] mr-1">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#64748B] mr-1">
             Focus:
           </span>
           {REGION_PRESETS.map((preset) => {
@@ -357,8 +362,8 @@ export function USMap({
                 onClick={() => applyRegion(preset)}
                 className={`px-2 py-0.5 text-[10.5px] rounded-[2px] border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#E6E0D3] text-[#141413] border-[#9E988C] font-semibold'
-                    : 'bg-white text-[#57534E] border-[#DDD8CE] hover:border-[#9E988C] hover:text-[#141413]'
+                    ? 'bg-[#222B37] text-[#F8FAFC] border-[#475569] font-semibold'
+                    : 'bg-[#141920] text-[#8B98A9] border-[#222B37] hover:border-[#3D4B61] hover:text-[#F1F5F9]'
                 }`}
               >
                 {preset.label}
@@ -368,7 +373,7 @@ export function USMap({
         </div>
 
         {/* Dynamic Color Legend + Labels Toggle */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-[#57534E]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-[#94A3B8]">
           {colorMode === 'archetype' && (
             <>
               {ALL_ARCHETYPES.map((arch) => (
@@ -386,50 +391,50 @@ export function USMap({
             <div className="inline-flex items-center gap-1.5 font-mono text-[10px]">
               <span>{bounds.minQ.toFixed(0)}</span>
               <span
-                className="w-24 h-2 rounded-[1px] inline-block border border-[#DDD8CE]"
-                style={{ background: 'linear-gradient(90deg, #D97706, #0F766E, #1E40AF)' }}
+                className="w-24 h-2 rounded-[1px] inline-block border border-[#252E3B]"
+                style={{ background: 'linear-gradient(90deg, #F59E0B, #34D399, #38BDF8)' }}
               />
               <span>{bounds.maxQ.toFixed(0)} Q</span>
             </div>
           )}
           {colorMode === 'valueAlpha' && (
             <div className="inline-flex items-center gap-1.5 font-mono text-[10px]">
-              <span className="text-[#B91C1C]">Overpriced (−α)</span>
+              <span className="text-[#FB7185]">Overpriced (−α)</span>
               <span
-                className="w-24 h-2 rounded-[1px] inline-block border border-[#DDD8CE]"
-                style={{ background: 'linear-gradient(90deg, #B91C1C, #A8A29E, #15803D)' }}
+                className="w-24 h-2 rounded-[1px] inline-block border border-[#252E3B]"
+                style={{ background: 'linear-gradient(90deg, #FB7185, #94A3B8, #34D399)' }}
               />
-              <span className="text-[#15803D]">Undervalued (+α)</span>
+              <span className="text-[#34D399]">Undervalued (+α)</span>
             </div>
           )}
           {colorMode === 'cost' && (
             <div className="inline-flex items-center gap-1.5 font-mono text-[10px]">
               <span>${(bounds.minCost / 1000).toFixed(1)}k</span>
               <span
-                className="w-24 h-2 rounded-[1px] inline-block border border-[#DDD8CE]"
-                style={{ background: 'linear-gradient(90deg, #0F766E, #D97706, #991B1B)' }}
+                className="w-24 h-2 rounded-[1px] inline-block border border-[#252E3B]"
+                style={{ background: 'linear-gradient(90deg, #34D399, #F59E0B, #FB7185)' }}
               />
               <span>${(bounds.maxCost / 1000).toFixed(1)}k/mo</span>
             </div>
           )}
 
-          <label className="inline-flex items-center gap-1.5 text-[10.5px] text-[#57534E] cursor-pointer select-none">
+          <label className="inline-flex items-center gap-1.5 text-[10.5px] text-[#94A3B8] hover:text-[#F1F5F9] cursor-pointer select-none">
             <input
               id="toggle-map-labels"
               type="checkbox"
               checked={showLabels}
               onChange={(e) => setShowLabels(e.target.checked)}
-              className="accent-[#141413] rounded-[2px]"
+              className="accent-[#38BDF8] rounded-[2px] cursor-pointer"
             />
             Labels
           </label>
         </div>
       </div>
 
-      {/* SVG Map Canvas */}
+      {/* Dark Cartographic SVG Map Canvas */}
       <div
         ref={containerRef}
-        className="relative w-full bg-[#FAF8F4] overflow-hidden select-none"
+        className="relative w-full bg-[#0C1016] overflow-hidden select-none"
         style={{ aspectRatio: '975 / 540', maxHeight: '470px' }}
       >
         <svg
@@ -442,8 +447,8 @@ export function USMap({
           onPointerCancel={handlePointerUp}
           onMouseLeave={() => setHoveredCity(null)}
         >
-          {/* Subtle ocean/paper backdrop */}
-          <rect x={0} y={0} width={MAP_W} height={MAP_H} fill="#FAF8F4" />
+          {/* Obsidian ocean backdrop */}
+          <rect x={0} y={0} width={MAP_W} height={MAP_H} fill="#0C1016" />
 
           {/* US States */}
           <g>
@@ -451,7 +456,7 @@ export function USMap({
               <path
                 key={st.id}
                 d={st.d}
-                fill="#EFECE4"
+                fill="#171F2A"
                 stroke="none"
               />
             ))}
@@ -461,7 +466,7 @@ export function USMap({
           <path
             d={interiorMeshPath}
             fill="none"
-            stroke="#D2CCC0"
+            stroke="#283345"
             strokeWidth={0.85 * invScale}
             strokeLinejoin="round"
           />
@@ -470,7 +475,7 @@ export function USMap({
           <path
             d={nationPath}
             fill="none"
-            stroke="#B3ACA0"
+            stroke="#3B4A61"
             strokeWidth={1.1 * invScale}
             strokeLinejoin="round"
           />
@@ -480,14 +485,15 @@ export function USMap({
             {projectedCities.map(({ city, x, y }) => {
               const isSelected = city.city_id === selectedCityId;
               const isCompared = compareSet.has(city.city_id);
-              const isHovered = hoveredCity?.city.city_id === city.city_id;
+              const isHovered =
+                hoveredCity?.city.city_id === city.city_id || city.city_id === hoveredCityId;
               const baseR = isSelected
                 ? 7.8
                 : isHovered
                   ? 7.0
                   : city.isPareto || isCompared
-                    ? 5.8
-                    : 4.5;
+                    ? 5.6
+                    : 4.3;
               const r = baseR * invScale;
               const fill = getMarkerColor(city, colorMode, bounds);
               const showCityLabel = visibleLabelIds.has(city.city_id);
@@ -506,8 +512,19 @@ export function USMap({
                   onMouseMove={(e) => handleMarkerHover(city, e)}
                   onMouseLeave={() => setHoveredCity(null)}
                 >
-                  {/* Generous hit target */}
                   <circle cx={x} cy={y} r={Math.max(10 * invScale, r + 4 * invScale)} fill="transparent" />
+
+                  {isHovered && (
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={r + 5.5 * invScale}
+                      fill={fill}
+                      fillOpacity={0.2}
+                      stroke={fill}
+                      strokeWidth={1.2 * invScale}
+                    />
+                  )}
 
                   {city.isPareto && (
                     <circle
@@ -515,9 +532,9 @@ export function USMap({
                       cy={y}
                       r={r + 2.6 * invScale}
                       fill="none"
-                      stroke="#991B1B"
+                      stroke="#FB7185"
                       strokeWidth={1.3 * invScale}
-                      strokeOpacity={0.9}
+                      strokeOpacity={0.92}
                     />
                   )}
                   {isCompared && (
@@ -526,7 +543,7 @@ export function USMap({
                       cy={y}
                       r={r + 4.2 * invScale}
                       fill="none"
-                      stroke="#141413"
+                      stroke="#F1F5F9"
                       strokeWidth={1.3 * invScale}
                       strokeDasharray={`${2 * invScale} ${2 * invScale}`}
                     />
@@ -536,8 +553,8 @@ export function USMap({
                     cy={y}
                     r={r}
                     fill={fill}
-                    fillOpacity={isSelected || isHovered || city.isPareto ? 0.96 : 0.84}
-                    stroke={isSelected || isHovered ? '#141413' : '#FAF8F4'}
+                    fillOpacity={isSelected || isHovered || city.isPareto ? 0.98 : 0.85}
+                    stroke={isSelected || isHovered ? '#F8FAFC' : '#0C1016'}
                     strokeWidth={(isSelected || isHovered ? 1.8 : 1.05) * invScale}
                   />
 
@@ -546,14 +563,14 @@ export function USMap({
                       x={x + (r + 3.2 * invScale)}
                       y={y + 3 * invScale}
                       fontSize={9.6 * invScale}
-                      fontWeight={city.isPareto || isSelected ? 600 : 500}
-                      fill={city.isPareto ? '#7F1D1D' : '#141413'}
+                      fontWeight={city.isPareto || isSelected || isHovered ? 600 : 500}
+                      fill={isSelected || isHovered ? '#F8FAFC' : city.isPareto ? '#FDA4AF' : '#CBD5E1'}
                       style={{
                         pointerEvents: 'none',
                         userSelect: 'none',
                         paintOrder: 'stroke',
-                        stroke: '#FAF8F4',
-                        strokeWidth: 2.8 * invScale,
+                        stroke: '#0C1016',
+                        strokeWidth: 3 * invScale,
                         strokeLinejoin: 'round',
                       }}
                     >
@@ -567,14 +584,14 @@ export function USMap({
         </svg>
 
         {/* Compact Zoom Controls (Bottom-Right) */}
-        <div className="absolute bottom-3 right-3 flex flex-col gap-1 bg-white/95 border border-[#C9C3B8] rounded-[2px] p-1 shadow-sm">
+        <div className="absolute bottom-3 right-3 flex flex-col gap-1 bg-[#12161C]/95 border border-[#2A3444] rounded-[2px] p-1 shadow-lg">
           <button
             id="btn-map-zoom-in"
             type="button"
             onClick={() => adjustZoom(1.45)}
             aria-label="Zoom in map"
             title="Zoom in"
-            className="p-1 text-[#57534E] hover:text-[#141413] hover:bg-[#F2EFE8] rounded-[2px] cursor-pointer"
+            className="p-1 text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#1E2633] rounded-[2px] cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
           </button>
@@ -585,7 +602,7 @@ export function USMap({
             disabled={zoom <= 1.01}
             aria-label="Zoom out map"
             title="Zoom out"
-            className="p-1 text-[#57534E] hover:text-[#141413] hover:bg-[#F2EFE8] disabled:opacity-35 rounded-[2px] cursor-pointer"
+            className="p-1 text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#1E2633] disabled:opacity-30 rounded-[2px] cursor-pointer"
           >
             <Minus className="w-3.5 h-3.5" />
           </button>
@@ -596,7 +613,7 @@ export function USMap({
             disabled={zoom <= 1.01}
             aria-label="Reset map view"
             title="Reset to full U.S."
-            className="p-1 text-[#57534E] hover:text-[#141413] hover:bg-[#F2EFE8] disabled:opacity-35 rounded-[2px] cursor-pointer border-t border-[#EAE5DC]"
+            className="p-1 text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#1E2633] disabled:opacity-30 rounded-[2px] cursor-pointer border-t border-[#222B37]"
           >
             <LocateFixed className="w-3.5 h-3.5" />
           </button>
@@ -604,7 +621,7 @@ export function USMap({
 
         {/* Zoom hint when zoomed */}
         {zoom > 1.05 && (
-          <div className="absolute bottom-3 left-3 px-2 py-0.5 bg-white/90 border border-[#DDD8CE] rounded-[2px] text-[10px] font-mono text-[#57534E] pointer-events-none">
+          <div className="absolute bottom-3 left-3 px-2 py-0.5 bg-[#12161C]/90 border border-[#2A3444] rounded-[2px] text-[10px] font-mono text-[#94A3B8] pointer-events-none">
             {zoom.toFixed(1)}× · Drag to pan
           </div>
         )}
@@ -613,21 +630,21 @@ export function USMap({
         {hoveredCity && (
           <div
             style={{ left: hoveredCity.left, top: hoveredCity.top, width: 248 }}
-            className="absolute z-20 pointer-events-none bg-[#141413] text-[#F9F7F2] rounded-[2px] shadow-xl border border-[#2F2E2C] overflow-hidden"
+            className="absolute z-20 pointer-events-none bg-[#090C10] text-[#F1F5F9] rounded-[2px] shadow-2xl border border-[#334155] overflow-hidden"
           >
             {hoveredCity.city.photo?.thumb_url && (
-              <div className="w-full h-24 bg-[#222120] overflow-hidden relative">
+              <div className="w-full h-24 bg-[#161B22] overflow-hidden relative">
                 <img
                   src={hoveredCity.city.photo.thumb_url}
                   alt={`${hoveredCity.city.name}, ${hoveredCity.city.state}`}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090C10]/90 via-transparent to-transparent" />
                 <div className="absolute bottom-1.5 left-2.5 right-2.5 flex items-baseline justify-between gap-2">
-                  <span className="font-serif font-bold text-[14px] text-white leading-tight truncate">
+                  <span className="font-serif font-semibold text-[15px] text-white leading-tight truncate">
                     {hoveredCity.city.name}, {hoveredCity.city.state}
                   </span>
-                  <span className="font-mono text-[10px] text-[#E7E5E4] shrink-0">
+                  <span className="font-mono text-[10px] text-[#CBD5E1] shrink-0">
                     #{hoveredCity.city.rank}
                   </span>
                 </div>
@@ -635,32 +652,34 @@ export function USMap({
             )}
             <div className="px-2.5 py-2">
               {!hoveredCity.city.photo?.thumb_url && (
-                <div className="flex items-baseline justify-between gap-2 border-b border-[#2F2E2C] pb-1 mb-1.5">
-                  <span className="font-serif font-bold text-[13.5px]">
+                <div className="flex items-baseline justify-between gap-2 border-b border-[#1E2633] pb-1 mb-1.5">
+                  <span className="font-serif font-semibold text-[14px]">
                     {hoveredCity.city.name}, {hoveredCity.city.state}
                   </span>
-                  <span className="font-mono text-[10px] text-[#A8A29E]">#{hoveredCity.city.rank}</span>
+                  <span className="font-mono text-[10px] text-[#8B98A9]">#{hoveredCity.city.rank}</span>
                 </div>
               )}
 
               <div className="grid grid-cols-3 gap-1.5 num font-mono text-[11px] mb-1.5">
                 <div>
-                  <div className="text-[9px] uppercase text-[#A8A29E]">Quality Q</div>
-                  <div className="font-semibold text-[12.5px]">
+                  <div className="text-[9px] uppercase text-[#8B98A9]">Quality Q</div>
+                  <div className="font-semibold text-[12.5px] text-[#F8FAFC]">
                     {hoveredCity.city.quality.toFixed(1)}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[9px] uppercase text-[#A8A29E]">Carry/mo</div>
-                  <div className="font-semibold text-[12.5px]">
+                  <div className="text-[9px] uppercase text-[#8B98A9]">Carry/mo</div>
+                  <div className="font-semibold text-[12.5px] text-[#F8FAFC]">
                     ${hoveredCity.city.cost.monthlyTotal.toLocaleString('en-US')}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[9px] uppercase text-[#A8A29E]">Alpha α</div>
+                  <div className="text-[9px] uppercase text-[#8B98A9]">
+                    Alpha <span className="normal-case">α</span>
+                  </div>
                   <div
                     className={`font-semibold text-[12.5px] ${
-                      hoveredCity.city.valueAlpha >= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'
+                      hoveredCity.city.valueAlpha >= 0 ? 'text-[#34D399]' : 'text-[#FB7185]'
                     }`}
                   >
                     {hoveredCity.city.valueAlpha >= 0 ? '+' : ''}
@@ -669,10 +688,10 @@ export function USMap({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-[10px] text-[#D6D3D1] border-t border-[#2F2E2C] pt-1">
+              <div className="flex items-center justify-between text-[10px] text-[#CBD5E1] border-t border-[#1E2633] pt-1">
                 <span>{ARCHETYPE_META[hoveredCity.city.archetype].shortLabel}</span>
-                <span className="text-[#A8A29E]">
-                  Top: <strong className="text-white">{PILLAR_LABELS[hoveredCity.city.topPillar].short}</strong>
+                <span className="text-[#8B98A9]">
+                  Top: <strong className="text-[#F8FAFC]">{PILLAR_LABELS[hoveredCity.city.topPillar].short}</strong>
                 </span>
               </div>
             </div>

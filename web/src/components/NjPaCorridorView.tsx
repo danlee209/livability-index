@@ -353,47 +353,49 @@ export function NjPaCorridorView({
       });
   }, [rawTowns, top200Map, incomeTier, maxDistance, stateFilter, nycWeight, sortBy, query]);
 
+  const distFillPct = ((maxDistance - 10) / 85) * 100;
+
   return (
     <div id="nj-pa-corridor-view" className="flex-1 p-4 lg:p-6 max-w-[1440px] w-full mx-auto space-y-4">
       {/* Editorial Section Masthead & Lightweight Controls */}
-      <section className="bg-white border border-[#DDD8CE] rounded-[2px] p-4 lg:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#EAE5DC]">
+      <section className="bg-[#12161C] border border-[#222B37] rounded-[2px] p-4 lg:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#1E2530]">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] font-mono uppercase tracking-[0.08em] px-1.5 py-0.5 bg-[#1E40AF] text-white rounded-[2px]">
+              <span className="text-[10px] font-mono uppercase tracking-[0.08em] px-1.5 py-0.5 bg-[#38BDF8] text-[#0B0E11] font-semibold rounded-[2px]">
                 Regional Deep-Dive
               </span>
-              <span className="text-[11px] font-mono text-[#57534E]">
+              <span className="text-[11px] font-mono text-[#8B98A9]">
                 {corridorTowns.length} of {rawTowns?.length ?? 57} NJ &amp; PA towns shown (≤ {maxDistance} mi from Midtown)
               </span>
             </div>
-            <h2 className="font-serif text-[22px] font-bold text-[#141413] tracking-[-0.01em]">
+            <h2 className="font-serif text-[22px] font-bold text-[#F8FAFC] tracking-[-0.01em]">
               NJ &amp; PA — NYC Corridor Field Guide
             </h2>
-            <p className="text-[12.5px] text-[#57534E] mt-0.5 max-w-3xl">
-              Comprehensive explorer of <span className="text-[#141413] font-medium">57 NJ &amp; PA towns</span> worth
+            <p className="text-[12.5px] text-[#8B98A9] mt-0.5 max-w-3xl">
+              Comprehensive explorer of <span className="text-[#F1F5F9] font-medium">57 NJ &amp; PA towns</span> worth
               considering—spanning Hudson Gold Coast, Essex/Bergen/Union/Morris rail suburbs, Monmouth Shore &amp; ferry
               towns, Princeton/Delaware River, Bucks/Chester/Montco, Main Line PA, and Lehigh Valley—with live Zillow
-              carry (${incomeTier / 1000}k tier) and <span className="text-[#141413] font-medium">distance to Midtown NYC</span>.
+              carry (${incomeTier / 1000}k tier) and <span className="text-[#F1F5F9] font-medium">distance to Midtown NYC</span>.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Search */}
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#78716C] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-[#8B98A9] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="njp-search-input"
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search town, county, rail..."
-                className="pl-8 pr-3 py-1 text-[11.5px] bg-[#F9F7F2] border border-[#C9C3B8] focus:border-[#141413] rounded-[2px] outline-none w-48 sm:w-56"
+                className="pl-8 pr-3 py-1 text-[11.5px] bg-[#0B0E11] border border-[#2A3444] focus:border-[#38BDF8] text-[#F1F5F9] placeholder-[#64748B] rounded-[2px] outline-none w-48 sm:w-56"
               />
             </div>
 
             {/* State Toggle */}
-            <div className="inline-flex border border-[#C9C3B8] rounded-[2px] overflow-hidden bg-[#F9F7F2]">
+            <div className="inline-flex border border-[#2A3444] rounded-[2px] overflow-hidden bg-[#0B0E11]">
               {(['ALL', 'NJ', 'PA'] as const).map((st) => (
                 <button
                   key={st}
@@ -402,8 +404,8 @@ export function NjPaCorridorView({
                   onClick={() => setStateFilter(st)}
                   className={`px-2.5 py-1 text-[11px] font-mono font-medium cursor-pointer transition-colors ${
                     stateFilter === st
-                      ? 'bg-[#141413] text-[#F9F7F2]'
-                      : 'text-[#57534E] hover:text-[#141413] hover:bg-[#EFECE5]'
+                      ? 'bg-[#F1F5F9] text-[#0B0E11] font-semibold'
+                      : 'text-[#8B98A9] hover:text-[#F1F5F9] hover:bg-[#181F29]'
                   }`}
                 >
                   {st === 'ALL' ? 'All (NJ+PA)' : st}
@@ -413,14 +415,14 @@ export function NjPaCorridorView({
 
             {/* Sort Select */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#78716C]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#8B98A9]">
                 Sort:
               </span>
               <select
                 id="njp-sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as CorridorSort)}
-                className="text-[11.5px] bg-[#F9F7F2] border border-[#C9C3B8] rounded-[2px] px-2 py-1 text-[#141413] font-medium cursor-pointer"
+                className="text-[11.5px] bg-[#0B0E11] border border-[#2A3444] focus:border-[#38BDF8] rounded-[2px] px-2 py-1 text-[#F1F5F9] font-medium cursor-pointer outline-none"
               >
                 <option value="fit">Corridor Fit (Quality + NYC Dist)</option>
                 <option value="distance">Closest to Midtown NYC</option>
@@ -437,10 +439,10 @@ export function NjPaCorridorView({
         <div className="pt-3.5 grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
           <div>
             <div className="flex items-baseline justify-between text-[11.5px] mb-1.5">
-              <span className="font-medium text-[#141413]">
+              <span className="font-medium text-[#E2E8F0]">
                 Max Distance to Midtown Manhattan
               </span>
-              <span className="num font-mono font-semibold text-[#1E40AF]">
+              <span className="num font-mono font-semibold text-[#38BDF8]">
                 ≤ {maxDistance} miles
               </span>
             </div>
@@ -452,9 +454,12 @@ export function NjPaCorridorView({
               step={5}
               value={maxDistance}
               onChange={(e) => setMaxDistance(Number(e.target.value))}
+              style={{
+                background: `linear-gradient(to right, #38BDF8 0%, #38BDF8 ${distFillPct}%, #252E3B ${distFillPct}%, #252E3B 100%)`,
+              }}
               className="desk-slider"
             />
-            <div className="flex justify-between text-[10px] font-mono text-[#78716C] mt-1">
+            <div className="flex justify-between text-[10px] font-mono text-[#8B98A9] mt-1">
               <span>10 mi (Gold Coast)</span>
               <span>30 mi (Direct NJT)</span>
               <span>50 mi (Princeton / Shore)</span>
@@ -464,14 +469,14 @@ export function NjPaCorridorView({
 
           <div className="flex flex-wrap items-center justify-between md:justify-end gap-3">
             <div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#57534E]">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.07em] text-[#CBD5E1]">
                 NYC Proximity Weight in Fit Score
               </div>
-              <div className="text-[11px] text-[#78716C]">
+              <div className="text-[11px] text-[#8B98A9]">
                 How heavily distance to NYC pulls Corridor Fit
               </div>
             </div>
-            <div className="inline-flex border border-[#C9C3B8] rounded-[2px] overflow-hidden bg-[#F9F7F2]">
+            <div className="inline-flex border border-[#2A3444] rounded-[2px] overflow-hidden bg-[#0B0E11]">
               {(['light', 'moderate', 'heavy'] as NycWeightLevel[]).map((lvl) => (
                 <button
                   key={lvl}
@@ -480,8 +485,8 @@ export function NjPaCorridorView({
                   onClick={() => setNycWeight(lvl)}
                   className={`px-2.5 py-1 text-[11px] capitalize cursor-pointer transition-colors ${
                     nycWeight === lvl
-                      ? 'bg-[#1E40AF] text-white font-semibold'
-                      : 'text-[#57534E] hover:text-[#141413] hover:bg-[#EFECE5]'
+                      ? 'bg-[#38BDF8] text-[#0B0E11] font-semibold'
+                      : 'text-[#8B98A9] hover:text-[#F1F5F9] hover:bg-[#181F29]'
                   }`}
                 >
                   {lvl} ({Math.round(NYC_WEIGHT_MAP[lvl] * 100)}%)
@@ -501,72 +506,72 @@ export function NjPaCorridorView({
             <article
               key={item.city_id}
               onClick={() => item.liveCity && onSelectCity(item.liveCity)}
-              className={`bg-white border rounded-[2px] p-4 flex flex-col justify-between transition-all ${
-                item.liveCity ? 'cursor-pointer hover:border-[#141413]' : ''
+              className={`bg-[#12161C] border rounded-[2px] p-4 flex flex-col justify-between transition-all ${
+                item.liveCity ? 'cursor-pointer hover:border-[#3D4B61] hover:bg-[#161B22]' : ''
               } ${
-                isSelected ? 'border-[#1E40AF] ring-1 ring-[#1E40AF]' : 'border-[#DDD8CE]'
+                isSelected ? 'border-[#38BDF8] ring-1 ring-[#38BDF8]' : 'border-[#222B37]'
               }`}
             >
               <div>
                 {/* Card Header */}
-                <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-[#F0ECE3]">
+                <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-[#1E2530]">
                   <div>
                     <div className="flex items-center gap-1.5 mb-0.5">
-                      <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 bg-[#141413] text-[#F9F7F2] rounded-[2px] num">
+                      <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 bg-[#1D2430] border border-[#2B3545] text-[#F1F5F9] rounded-[2px] num">
                         #{idx + 1}
                       </span>
-                      <span className="text-[10px] font-mono uppercase tracking-[0.06em] text-[#57534E]">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.06em] text-[#8B98A9]">
                         {profile?.subRegion ?? item.state}
                       </span>
                     </div>
-                    <h3 className="font-serif text-[18px] font-bold text-[#141413] leading-snug">
+                    <h3 className="font-serif text-[18px] font-bold text-[#F8FAFC] leading-snug">
                       {item.name}, {item.state}
                     </h3>
                   </div>
 
                   <div className="text-right shrink-0 num">
-                    <div className="text-[9.5px] font-semibold uppercase tracking-[0.07em] text-[#78716C]">
+                    <div className="text-[9.5px] font-semibold uppercase tracking-[0.07em] text-[#8B98A9]">
                       Corridor Fit
                     </div>
-                    <div className="font-mono text-[19px] font-bold text-[#1E40AF] leading-none mt-0.5">
+                    <div className="font-mono text-[19px] font-bold text-[#38BDF8] leading-none mt-0.5">
                       {item.corridorFit.toFixed(1)}
                     </div>
                   </div>
                 </div>
 
                 {/* Distance & Transit Line Strip */}
-                <div className="py-2 border-b border-[#F5F2EB] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#44403C]">
-                  <span className="inline-flex items-center gap-1 font-mono font-medium num text-[#141413]">
-                    <MapPin className="w-3 h-3 text-[#1E40AF]" />
+                <div className="py-2 border-b border-[#1E2530] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#CBD5E1]">
+                  <span className="inline-flex items-center gap-1 font-mono font-medium num text-[#E2E8F0]">
+                    <MapPin className="w-3 h-3 text-[#38BDF8]" />
                     {item.dist_nyc_miles} mi to Midtown
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[10.5px] text-[#57534E]">
-                    <Train className="w-3 h-3 text-[#0F766E]" />
+                  <span className="inline-flex items-center gap-1 text-[10.5px] text-[#8B98A9]">
+                    <Train className="w-3 h-3 text-[#34D399]" />
                     {profile?.commuteLabel ?? 'Regional Rail'}
                   </span>
                 </div>
 
                 {/* Compact KPI Grid */}
-                <div className="grid grid-cols-4 gap-2 py-2.5 border-b border-[#F0ECE3] num font-mono">
+                <div className="grid grid-cols-4 gap-2 py-2.5 border-b border-[#1E2530] num font-mono">
                   <div>
-                    <div className="text-[9px] uppercase text-[#78716C]">Quality</div>
-                    <div className="text-[13px] font-bold text-[#141413]">{item.quality.toFixed(1)}</div>
+                    <div className="text-[9px] uppercase text-[#8B98A9]">Quality</div>
+                    <div className="text-[13px] font-bold text-[#F8FAFC]">{item.quality.toFixed(1)}</div>
                   </div>
                   <div>
-                    <div className="text-[9px] uppercase text-[#78716C]">Carry/mo</div>
-                    <div className="text-[13px] font-semibold text-[#141413]">
+                    <div className="text-[9px] uppercase text-[#8B98A9]">Carry/mo</div>
+                    <div className="text-[13px] font-semibold text-[#F1F5F9]">
                       ${item.cost.monthlyTotal.toLocaleString()}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[9px] uppercase text-[#78716C]">Yng Kids</div>
-                    <div className="text-[13px] font-semibold text-[#0F766E]">
+                    <div className="text-[9px] uppercase text-[#8B98A9]">Yng Kids</div>
+                    <div className="text-[13px] font-semibold text-[#34D399]">
                       {item.youngKids.toFixed(0)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[9px] uppercase text-[#78716C]">Home Med</div>
-                    <div className="text-[12px] font-semibold text-[#44403C]">
+                    <div className="text-[9px] uppercase text-[#8B98A9]">Home Med</div>
+                    <div className="text-[12px] font-semibold text-[#CBD5E1]">
                       ${Math.round(item.cost_inputs.median_home_value / 1000)}k
                     </div>
                   </div>
@@ -575,14 +580,14 @@ export function NjPaCorridorView({
                 {/* Qualitative Descriptors */}
                 {profile && (
                   <div className="pt-2.5 space-y-1.5">
-                    <p className="text-[12px] font-semibold text-[#141413] leading-snug">
+                    <p className="text-[12px] font-semibold text-[#F1F5F9] leading-snug">
                       {profile.tagline}
                     </p>
-                    <p className="text-[11.5px] text-[#44403C] leading-relaxed">
+                    <p className="text-[11.5px] text-[#94A3B8] leading-relaxed">
                       {profile.summary}
                     </p>
-                    <p className="text-[11px] text-[#78716C] leading-snug">
-                      <span className="font-semibold text-[#991B1B]">Tradeoff:</span>{' '}
+                    <p className="text-[11px] text-[#8B98A9] leading-snug">
+                      <span className="font-semibold text-[#FB7185]">Tradeoff:</span>{' '}
                       {profile.tradeoff}
                     </p>
                   </div>
@@ -590,23 +595,23 @@ export function NjPaCorridorView({
               </div>
 
               {/* Footer Tags & Drawer Cue */}
-              <div className="pt-3 mt-3 border-t border-[#F5F2EB] flex items-center justify-between gap-2">
+              <div className="pt-3 mt-3 border-t border-[#1E2530] flex items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-1">
                   {(profile?.tags ?? []).map((t) => (
                     <span
                       key={t}
-                      className="text-[9.5px] font-mono px-1.5 py-0.5 bg-[#F2EFE8] border border-[#DDD8CE] text-[#44403C] rounded-[2px]"
+                      className="text-[9.5px] font-mono px-1.5 py-0.5 bg-[#0F1318] border border-[#252E3B] text-[#CBD5E1] rounded-[2px]"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
                 {item.liveCity ? (
-                  <span className="inline-flex items-center gap-0.5 text-[10.5px] font-medium text-[#1E40AF] shrink-0">
+                  <span className="inline-flex items-center gap-0.5 text-[10.5px] font-medium text-[#38BDF8] shrink-0">
                     Full Dossier <ArrowUpRight className="w-3 h-3" />
                   </span>
                 ) : (
-                  <span className="text-[10px] font-mono text-[#78716C] shrink-0">
+                  <span className="text-[10px] font-mono text-[#64748B] shrink-0">
                     Corridor Town
                   </span>
                 )}

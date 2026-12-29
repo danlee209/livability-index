@@ -119,10 +119,10 @@ export function CityPhotoGallery({
     <>
       <figure
         id="city-photo-gallery"
-        className="bg-white border border-[#DDD8CE] rounded-[2px] overflow-hidden"
+        className="bg-[#12161C] border border-[#222B37] rounded-[2px] overflow-hidden"
       >
         {/* Main Editorial Hero Frame */}
-        <div className="relative w-full h-52 bg-[#EAE5DC] overflow-hidden group">
+        <div className="relative w-full h-52 bg-[#181F29] overflow-hidden group">
           <img
             key={current.url}
             src={current.url}
@@ -132,12 +132,12 @@ export function CityPhotoGallery({
             className="w-full h-full object-cover cursor-zoom-in transition-opacity duration-150"
           />
 
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#141413]/80 via-[#141413]/25 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0B0E11]/85 via-[#0B0E11]/30 to-transparent pointer-events-none" />
 
           {/* Top-right Counter + Lightbox Expand */}
           <div className="absolute top-2 right-2 flex items-center gap-1">
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#141413]/80 text-[#F9F7F2] font-mono text-[10px] rounded-[2px] num">
-              <Images className="w-3 h-3" />
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#0B0E11]/85 border border-[#252E3B] text-[#F1F5F9] font-mono text-[10px] rounded-[2px] num">
+              <Images className="w-3 h-3 text-[#38BDF8]" />
               {safeIndex + 1} / {photos.length}
             </span>
             <button
@@ -146,7 +146,7 @@ export function CityPhotoGallery({
               onClick={() => setLightboxOpen(true)}
               aria-label="Open full-screen photo gallery"
               title="Inspect full-screen"
-              className="p-1 bg-[#141413]/80 hover:bg-[#141413] text-[#F9F7F2] rounded-[2px] cursor-pointer transition-colors"
+              className="p-1 bg-[#0B0E11]/85 border border-[#252E3B] hover:bg-[#161B22] text-[#F1F5F9] rounded-[2px] cursor-pointer transition-colors"
             >
               <Maximize2 className="w-3 h-3" />
             </button>
@@ -163,7 +163,7 @@ export function CityPhotoGallery({
                   stepPrev();
                 }}
                 aria-label="Previous photo"
-                className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 bg-[#141413]/70 hover:bg-[#141413] text-white rounded-[2px] opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+                className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 bg-[#0B0E11]/80 hover:bg-[#161B22] border border-[#252E3B] text-[#F8FAFC] rounded-[2px] opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -175,7 +175,7 @@ export function CityPhotoGallery({
                   stepNext();
                 }}
                 aria-label="Next photo"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 bg-[#141413]/70 hover:bg-[#141413] text-white rounded-[2px] opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 bg-[#0B0E11]/80 hover:bg-[#161B22] border border-[#252E3B] text-[#F8FAFC] rounded-[2px] opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -183,7 +183,7 @@ export function CityPhotoGallery({
           )}
 
           {/* Bottom Caption Overlay */}
-          <div className="absolute bottom-2 left-3 right-3 flex items-end justify-between gap-2 text-white pointer-events-none">
+          <div className="absolute bottom-2 left-3 right-3 flex items-end justify-between gap-2 text-[#F8FAFC] pointer-events-none">
             <span className="text-[11px] leading-snug line-clamp-1 drop-shadow-sm">
               {current.caption}
             </span>
@@ -191,7 +191,7 @@ export function CityPhotoGallery({
         </div>
 
         {/* Attribution Strip */}
-        <figcaption className="px-3 py-1.5 bg-[#FCFBF8] border-t border-[#EAE5DC] flex items-center justify-between gap-2 text-[10px] text-[#78716C]">
+        <figcaption className="px-3 py-1.5 bg-[#0F1318] border-t border-[#1E2530] flex items-center justify-between gap-2 text-[10px] text-[#8B98A9]">
           <span className="truncate">
             Photo: {current.attribution} ({current.license})
           </span>
@@ -200,7 +200,7 @@ export function CityPhotoGallery({
               href={current.source_url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[#57534E] hover:text-[#141413] shrink-0 font-mono"
+              className="inline-flex items-center gap-1 text-[#94A3B8] hover:text-[#38BDF8] shrink-0 font-mono"
             >
               Wikimedia
               <ExternalLink className="w-2.5 h-2.5" />
@@ -213,7 +213,7 @@ export function CityPhotoGallery({
           <div
             id="city-photo-contact-sheet"
             aria-label={`Photo gallery thumbnails for ${cityName}, ${state}`}
-            className="p-2 bg-[#F2EFE8] border-t border-[#DDD8CE] grid grid-cols-5 gap-1.5"
+            className="p-2 bg-[#0B0E11] border-t border-[#1E2530] grid grid-cols-5 gap-1.5"
           >
             {photos.map((photo, idx) => {
               const active = idx === safeIndex;
@@ -224,10 +224,10 @@ export function CityPhotoGallery({
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`View photo ${idx + 1} of ${photos.length}: ${photo.caption}`}
                   aria-pressed={active}
-                  className={`relative aspect-[16/10] overflow-hidden rounded-[2px] bg-[#E5E0D5] cursor-pointer transition-all ${
+                  className={`relative aspect-[16/10] overflow-hidden rounded-[2px] bg-[#181F29] cursor-pointer transition-all ${
                     active
-                      ? 'ring-2 ring-[#141413] ring-offset-1 ring-offset-[#F2EFE8] opacity-100'
-                      : 'opacity-75 hover:opacity-100 border border-[#CFC9BC]'
+                      ? 'ring-2 ring-[#38BDF8] ring-offset-1 ring-offset-[#0B0E11] opacity-100'
+                      : 'opacity-70 hover:opacity-100 border border-[#252E3B]'
                   }`}
                 >
                   <img
@@ -237,7 +237,7 @@ export function CityPhotoGallery({
                     onError={() => handleMarkFailed(photo.url)}
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute bottom-0.5 right-0.5 px-1 bg-[#141413]/75 text-white font-mono text-[8.5px] leading-tight rounded-[1px] num">
+                  <span className="absolute bottom-0.5 right-0.5 px-1 bg-[#0B0E11]/85 text-[#F1F5F9] font-mono text-[8.5px] leading-tight rounded-[1px] num">
                     {idx + 1}
                   </span>
                 </button>
@@ -255,12 +255,12 @@ export function CityPhotoGallery({
             id="city-photo-lightbox"
             role="dialog"
             aria-label={`${cityName}, ${state} full-screen photo gallery`}
-            className="fixed inset-0 z-[100] bg-[#141413]/96 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-6"
+            className="fixed inset-0 z-[100] bg-[#0B0E11]/95 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-6"
             onClick={() => setLightboxOpen(false)}
           >
             {/* Top Bar */}
             <div
-              className="flex items-center justify-between text-[#F9F7F2] max-w-5xl w-full mx-auto"
+              className="flex items-center justify-between text-[#F8FAFC] max-w-5xl w-full mx-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <div>
