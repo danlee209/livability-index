@@ -5,6 +5,8 @@ import type { Topology, GeometryCollection } from 'topojson-specification';
 import {
   ArrowDown,
   ArrowUp,
+  ChevronDown,
+  ChevronUp,
   LayoutGrid,
   LocateFixed,
   Map as MapIcon,
@@ -13,6 +15,7 @@ import {
   RotateCcw,
   ScatterChart as ScatterIcon,
   Search,
+  SlidersHorizontal,
   Star,
   Train,
   X,
@@ -309,12 +312,79 @@ type CorridorViz = 'both' | 'map' | 'frontier';
 type MapColorMode = 'state' | 'fit' | 'quality' | 'youngKids' | 'cost';
 type NycWeightLevel = 'light' | 'moderate' | 'heavy';
 type SortKey = 'rank' | 'name' | 'dist' | 'fit' | 'quality' | 'cost' | 'family_raising' | 'streetscape' | 'beach_access' | PillarKey;
+type RegionBucket =
+  | 'all'
+  | 'gold_coast'
+  | 'north_nj'
+  | 'shore_monmouth'
+  | 'central_nj'
+  | 'south_nj'
+  | 'pa_main_line'
+  | 'bucks_chester_montco'
+  | 'lehigh_brandywine';
+type TransitFilter = 'all' | 'direct_nyc' | 'philly_rail' | 'amtrak_bus';
+type BudgetCap = 0 | 5000 | 6500 | 8000 | 10000;
 
 const NYC_WEIGHT_MAP: Record<NycWeightLevel, number> = {
   light: 0.15,
   moderate: 0.30,
   heavy: 0.48,
 };
+
+const REGION_OPTIONS: { id: RegionBucket; label: string }[] = [
+  { id: 'all', label: 'All Regions' },
+  { id: 'gold_coast', label: 'Hudson Gold Coast' },
+  { id: 'north_nj', label: 'North NJ Rail (Essex/Bergen/Union/Morris)' },
+  { id: 'shore_monmouth', label: 'Jersey Shore & Monmouth' },
+  { id: 'central_nj', label: 'Central NJ & Princeton' },
+  { id: 'south_nj', label: 'South Jersey (PATCO)' },
+  { id: 'pa_main_line', label: 'PA Main Line & Delco' },
+  { id: 'bucks_chester_montco', label: 'Bucks, Chester & Montco' },
+  { id: 'lehigh_brandywine', label: 'Lehigh Valley & Brandywine' },
+];
+
+const BUDGET_OPTIONS: { cap: BudgetCap; label: string }[] = [
+  { cap: 0, label: 'Any' },
+  { cap: 5000, label: '≤$5k' },
+  { cap: 6500, label: '≤$6.5k' },
+  { cap: 8000, label: '≤$8k' },
+  { cap: 10000, label: '≤$10k' },
+];
+
+function classifyRegion(subRegion: string): RegionBucket {
+  const s = subRegion.toLowerCase();
+  if (s.includes('gold coast')) return 'gold_coast';
+  if (s.includes('shore') || s.includes('monmouth')) return 'shore_monmouth';
+  if (s.includes('essex') || s.includes('bergen') || s.includes('union') || s.includes('morris')) {
+    return 'north_nj';
+  }
+  if (s.includes('middlesex') || s.includes('somerset') || s.includes('mercer') || s.includes('central') || s.includes('hunterdon')) {
+    return 'central_nj';
+  }
+  if (s.includes('patco') || s.includes('south jersey')) return 'south_nj';
+  if (s.includes('main line') || s.includes('delco') || s.includes('philadelphia')) return 'pa_main_line';
+  if (s.includes('lehigh') || s.includes('brandywine')) return 'lehigh_brandywine';
+  return 'bucks_chester_montco';
+}
+
+function classifyTransit(railLine: string): TransitFilter {
+  const r = railLine.toLowerCase();
+  if (
+    r.includes('path') ||
+    r.includes('midtown direct') ||
+    r.includes('northeast corridor') ||
+    r.includes('nec') ||
+    r.includes('ferry') ||
+    r.includes('seastreak') ||
+    r.includes('njt')
+  ) {
+    if (!r.includes('amtrak') || r.includes('njt')) return 'direct_nyc';
+  }
+  if (r.includes('septa') || r.includes('patco') || r.includes('trolley') || r.includes('norristown')) {
+    return 'philly_rail';
+  }
+  return 'amtrak_bus';
+}
 
 const MAP_W = 860;
 const MAP_H = 520;
@@ -328,6 +398,41 @@ function lerpColor(a: [number, number, number], b: [number, number, number], t: 
   return `rgb(${r}, ${g}, ${bl})`;
 }
 
+interface SortHeaderProps {
+  colKey: SortKey;
+  label: string;
+  align?: 'left' | 'right';
+  sortKey: SortKey;
+  sortDir: 'asc' | 'desc';
+  onSort: (key: SortKey) => void;
+}
+
+function SortHeader({
+  colKey,
+  label,
+  align = 'right',
+  sortKey,
+  sortDir,
+  onSort,
+}: SortHeaderProps) {
+  const active = sortKey === colKey;
+  return (
+    <th
+      scope="col"
+      onClick={() => onSort(colKey)}
+      className={`py-2 px-2 text-[10px] font-semibold uppercase tracking-[0.06em] cursor-pointer select-none whitespace-nowrap transition-colors ${
+        align === 'right' ? 'text-right' : 'text-left'
+      } ${active ? 'text-[#F8FAFC] bg-[#1D2430]' : 'text-[#8B98A9] hover:text-[#F1F5F9]'}`}
+    >
+      <span className={`inline-flex items-center gap-0.5 ${align === 'right' ? 'justify-end' : ''}`}>
+        {label}
+        {active &&
+          (sortDir === 'asc' ? <ArrowUp className="w-2.5 h-2.5 text-[#38BDF8]" /> : <ArrowDown className="w-2.5 h-2.5 text-[#38BDF8]" />)}
+      </span>
+    </th>
+  );
+}
+
 export function NjPaCorridorView({
   allCities,
   incomeTier,
@@ -336,7 +441,13 @@ export function NjPaCorridorView({
 }: NjPaCorridorViewProps) {
   const [rawTowns, setRawTowns] = useState<CorridorRawTown[] | null>(null);
   const [stateFilter, setStateFilter] = useState<'ALL' | 'NJ' | 'PA'>('ALL');
-  const [maxDistance, setMaxDistance] = useState<number>(95);
+  const [regionFilter, setRegionFilter] = useState<RegionBucket>('all');
+  const [transitFilter, setTransitFilter] = useState<TransitFilter>('all');
+  const [budgetCap, setBudgetCap] = useState<BudgetCap>(0);
+  const [minKids, setMinKids] = useState<number>(0);
+  const [minBeach, setMinBeach] = useState<number>(0);
+  const [top200Only, setTop200Only] = useState<boolean>(false);
+  const [maxDistance, setMaxDistance] = useState<number>(115);
   const [nycWeight, setNycWeight] = useState<NycWeightLevel>('moderate');
   const [vizMode, setVizMode] = useState<CorridorViz>('both');
   const [colorMode, setColorMode] = useState<MapColorMode>('state');
@@ -346,6 +457,7 @@ export function NjPaCorridorView({
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [showAllPillars, setShowAllPillars] = useState<boolean>(false);
   const [corridorDrawerTown, setCorridorDrawerTown] = useState<EnrichedCorridorTown | null>(null);
+  const [mobileOpen, setMobileOpen] = useState<boolean>(false);
 
   // Map zoom/pan state
   const [zoom, setZoom] = useState<number>(1);
@@ -448,11 +560,59 @@ export function NjPaCorridorView({
     return ranked;
   }, [rawTowns, top200Map, incomeTier, nycWeight]);
 
+  useEffect(() => {
+    if (!corridorDrawerTown) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCorridorDrawerTown(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [corridorDrawerTown]);
+
+  const activeFilterCount =
+    (stateFilter !== 'ALL' ? 1 : 0) +
+    (regionFilter !== 'all' ? 1 : 0) +
+    (transitFilter !== 'all' ? 1 : 0) +
+    (budgetCap !== 0 ? 1 : 0) +
+    (minKids > 0 ? 1 : 0) +
+    (minBeach > 0 ? 1 : 0) +
+    (top200Only ? 1 : 0) +
+    (maxDistance < 115 ? 1 : 0) +
+    (query.trim() !== '' ? 1 : 0);
+
+  const resetAllFilters = () => {
+    setStateFilter('ALL');
+    setRegionFilter('all');
+    setTransitFilter('all');
+    setBudgetCap(0);
+    setMinKids(0);
+    setMinBeach(0);
+    setTop200Only(false);
+    setMaxDistance(115);
+    setNycWeight('moderate');
+    setQuery('');
+    setSortKey('fit');
+    setSortDir('desc');
+    setZoom(1);
+    setCenter({ x: MAP_W / 2, y: MAP_H / 2 });
+  };
+
   const visibleTowns = useMemo(() => {
     const q = query.trim().toLowerCase();
     const filtered = enrichedAll
       .filter((t) => t.dist_nyc_miles <= maxDistance)
       .filter((t) => stateFilter === 'ALL' || t.state === stateFilter)
+      .filter((t) => regionFilter === 'all' || classifyRegion(t.resolvedProfile?.subRegion ?? '') === regionFilter)
+      .filter((t) => transitFilter === 'all' || classifyTransit(t.resolvedProfile?.railLine ?? '') === transitFilter)
+      .filter((t) => budgetCap === 0 || t.cost.monthlyTotal <= budgetCap)
+      .filter((t) => minKids === 0 || t.scores.family_raising >= minKids)
+      .filter((t) => minBeach === 0 || t.scores.beach_access >= minBeach)
+      .filter((t) => !top200Only || t.in_top_200)
       .filter((t) => {
         if (!q) return true;
         return (
@@ -460,7 +620,8 @@ export function NjPaCorridorView({
           t.state.toLowerCase().includes(q) ||
           (t.resolvedProfile?.subRegion.toLowerCase().includes(q) ?? false) ||
           (t.resolvedProfile?.railLine.toLowerCase().includes(q) ?? false) ||
-          (t.resolvedProfile?.tagline.toLowerCase().includes(q) ?? false)
+          (t.resolvedProfile?.tagline.toLowerCase().includes(q) ?? false) ||
+          (t.resolvedProfile?.tags.some((tg) => tg.toLowerCase().includes(q)) ?? false)
         );
       });
 
@@ -496,7 +657,20 @@ export function NjPaCorridorView({
       return sortDir === 'asc' ? Number(va) - Number(vb) : Number(vb) - Number(va);
     });
     return copy;
-  }, [enrichedAll, maxDistance, stateFilter, query, sortKey, sortDir]);
+  }, [
+    enrichedAll,
+    maxDistance,
+    stateFilter,
+    regionFilter,
+    transitFilter,
+    budgetCap,
+    minKids,
+    minBeach,
+    top200Only,
+    query,
+    sortKey,
+    sortDir,
+  ]);
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -529,21 +703,21 @@ export function NjPaCorridorView({
   }, [enrichedAll]);
 
   const getTownColor = (t: EnrichedCorridorTown): string => {
-    if (colorMode === 'state') return t.state === 'NJ' ? '#1E40AF' : '#0F766E';
+    if (colorMode === 'state') return t.state === 'NJ' ? '#38BDF8' : '#34D399';
     if (colorMode === 'fit') {
       const k = (t.corridorFit - bounds.minFit) / Math.max(bounds.maxFit - bounds.minFit, 1);
-      return k < 0.5 ? lerpColor([217, 119, 6], [15, 118, 110], k * 2) : lerpColor([15, 118, 110], [30, 64, 175], (k - 0.5) * 2);
+      return k < 0.5 ? lerpColor([245, 158, 11], [52, 211, 153], k * 2) : lerpColor([52, 211, 153], [56, 189, 248], (k - 0.5) * 2);
     }
     if (colorMode === 'quality') {
       const k = (t.quality - bounds.minQ) / Math.max(bounds.maxQ - bounds.minQ, 1);
-      return k < 0.5 ? lerpColor([217, 119, 6], [15, 118, 110], k * 2) : lerpColor([15, 118, 110], [30, 64, 175], (k - 0.5) * 2);
+      return k < 0.5 ? lerpColor([245, 158, 11], [52, 211, 153], k * 2) : lerpColor([52, 211, 153], [56, 189, 248], (k - 0.5) * 2);
     }
     if (colorMode === 'youngKids') {
       const k = (t.scores.family_raising - bounds.minYK) / Math.max(bounds.maxYK - bounds.minYK, 1);
-      return k < 0.5 ? lerpColor([217, 119, 6], [15, 118, 110], k * 2) : lerpColor([15, 118, 110], [30, 64, 175], (k - 0.5) * 2);
+      return k < 0.5 ? lerpColor([245, 158, 11], [52, 211, 153], k * 2) : lerpColor([52, 211, 153], [56, 189, 248], (k - 0.5) * 2);
     }
     const k = (t.cost.monthlyTotal - bounds.minCost) / Math.max(bounds.maxCost - bounds.minCost, 1);
-    return k < 0.5 ? lerpColor([15, 118, 110], [217, 119, 6], k * 2) : lerpColor([217, 119, 6], [153, 27, 27], (k - 0.5) * 2);
+    return k < 0.5 ? lerpColor([52, 211, 153], [245, 158, 11], k * 2) : lerpColor([245, 158, 11], [251, 113, 133], (k - 0.5) * 2);
   };
 
   // Scatter plot OLS baseline
@@ -599,6 +773,56 @@ export function NjPaCorridorView({
       .filter((x): x is NonNullable<typeof x> => x !== null);
   }, [visibleTowns, projection]);
 
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      setZoom((z) => Math.max(1, Math.min(6, z * (e.deltaY < 0 ? 1.2 : 0.85))));
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [vizMode]);
+
+  const visibleLabelIds = useMemo(() => {
+    const out = new Set<string>();
+    if (!showLabels) return out;
+
+    const invZ = 1 / Math.sqrt(zoom);
+    const charW = 5.4 * invZ;
+    const boxH = 12 * invZ;
+    // Reserve Midtown NYC anchor box
+    const boxes: { x1: number; y1: number; x2: number; y2: number }[] = [
+      {
+        x1: nycXY.x - 4 * invZ,
+        y1: nycXY.y - 10 * invZ,
+        x2: nycXY.x + 80 * invZ,
+        y2: nycXY.y + 8 * invZ,
+      },
+    ];
+
+    const sorted = [...projectedMarkers].sort((a, b) => a.town.rank - b.town.rank);
+    for (const { town, x, y } of sorted) {
+      const isSel = town.city_id === selectedCityId || town.city_id === corridorDrawerTown?.city_id;
+      if (!isSel && zoom < 2.2 && town.rank > 18) continue;
+
+      const w = town.name.length * charW + 6 * invZ;
+      const x1 = x + 5 * invZ;
+      const y1 = y - 14 * invZ;
+      const x2 = x1 + w;
+      const y2 = y1 + boxH;
+
+      const collides = boxes.some(
+        (b) => x1 < b.x2 && x2 > b.x1 && y1 < b.y2 && y2 > b.y1
+      );
+      if (!collides || isSel) {
+        out.add(town.city_id);
+        boxes.push({ x1, y1, x2, y2 });
+      }
+    }
+    return out;
+  }, [showLabels, projectedMarkers, zoom, nycXY, selectedCityId, corridorDrawerTown]);
+
   const topFit = visibleTowns[0];
   const topKids = [...visibleTowns].sort((a, b) => b.scores.family_raising - a.scores.family_raising)[0];
   const lowestCost = [...visibleTowns].sort((a, b) => a.cost.monthlyTotal - b.cost.monthlyTotal)[0];
@@ -608,177 +832,269 @@ export function NjPaCorridorView({
       ].cost.monthlyTotal
     : 0;
 
-  const SortHeader = ({
-    colKey,
-    label,
-    align = 'right',
-  }: {
-    colKey: SortKey;
-    label: string;
-    align?: 'left' | 'right';
-  }) => {
-    const active = sortKey === colKey;
-    return (
-      <th
-        scope="col"
-        onClick={() => handleSort(colKey)}
-        className={`py-2 px-2 text-[10px] font-semibold uppercase tracking-[0.06em] cursor-pointer select-none whitespace-nowrap transition-colors ${
-          align === 'right' ? 'text-right' : 'text-left'
-        } ${active ? 'text-[#141413] bg-[#EAE5DC]' : 'text-[#57534E] hover:text-[#141413]'}`}
-      >
-        <span className={`inline-flex items-center gap-0.5 ${align === 'right' ? 'justify-end' : ''}`}>
-          {label}
-          {active &&
-            (sortDir === 'asc' ? <ArrowUp className="w-2.5 h-2.5" /> : <ArrowDown className="w-2.5 h-2.5" />)}
-        </span>
-      </th>
-    );
-  };
+  const distFillPct = ((maxDistance - 10) / 105) * 100;
 
   return (
-    <div id="nj-pa-corridor-view" className="flex-1 flex flex-col lg:flex-row">
+    <div id="nj-pa-corridor-view" className="flex-1 flex flex-col lg:flex-row items-stretch">
       {/* Left Control Rail (Matching WeightSliders Rail) */}
       <aside
         aria-label="NJ & PA Corridor Controls"
-        className="bg-[#F2EFE8] border-r border-[#DDD8CE] flex flex-col shrink-0 w-full lg:w-[272px] xl:w-[288px]"
+        className="bg-[#12161C] border-b lg:border-b-0 lg:border-r border-[#1E2530] flex flex-col shrink-0 w-full lg:w-[272px] xl:w-[288px] lg:sticky lg:top-[var(--header-h,88px)] lg:h-[calc(100vh-var(--header-h,88px))]"
       >
-        <div className="px-4 py-3 border-b border-[#DDD8CE] flex items-center justify-between">
-          <div>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#141413]">
-              NJ &amp; PA Corridor
-            </h2>
-            <p className="text-[10.5px] text-[#57534E] mt-0.5">
-              {visibleTowns.length} of {enrichedAll.length} towns · NYC radius
-            </p>
-          </div>
+        {/* Mobile Compact Collapsible Bar */}
+        <div className="lg:hidden px-4 py-2.5 flex items-center justify-between gap-2 bg-[#161B22] border-b border-[#1E2530]">
           <button
+            id="btn-toggle-mobile-corridor-filters"
             type="button"
-            onClick={() => {
-              setStateFilter('ALL');
-              setMaxDistance(95);
-              setNycWeight('moderate');
-              setQuery('');
-              setZoom(1);
-              setCenter({ x: MAP_W / 2, y: MAP_H / 2 });
-            }}
-            className="inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-medium text-[#57534E] hover:text-[#141413] bg-[#F9F7F2] border border-[#D4CEC2] rounded-[2px] cursor-pointer"
+            onClick={() => setMobileOpen((o) => !o)}
+            aria-expanded={mobileOpen}
+            className="flex-1 flex items-center justify-between gap-2 text-left cursor-pointer"
           >
-            <RotateCcw className="w-3 h-3" />
-            Reset
+            <div className="flex items-center gap-2 min-w-0">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F1F5F9]">
+                Corridor Filters
+              </span>
+              <span className="text-[11px] font-mono text-[#8B98A9] truncate num">
+                {visibleTowns.length}/{enrichedAll.length}
+                {activeFilterCount > 0 ? ` · ${activeFilterCount} active` : ''}
+              </span>
+            </div>
+            <div className="flex items-center gap-1 text-[10.5px] font-mono text-[#38BDF8] shrink-0">
+              <span>{mobileOpen ? 'Hide' : 'Filter'}</span>
+              {mobileOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </div>
           </button>
         </div>
 
-        <div className="px-4 py-3.5 space-y-4 text-[11.5px]">
-          {/* State Filter */}
-          <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E] mb-1.5">
-              State Filter
+        <div className={`${mobileOpen ? 'flex' : 'hidden'} lg:flex flex-col flex-1 min-h-0`}>
+          <div className="px-4 py-2.5 border-b border-[#1E2530] flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F1F5F9] whitespace-nowrap">
+                NJ &amp; PA Corridor
+              </h2>
+              <p className="text-[10.5px] text-[#8B98A9] mt-0.5 num">
+                {visibleTowns.length} of {enrichedAll.length} towns · ${incomeTier / 1000}k tier
+              </p>
             </div>
-            <div className="grid grid-cols-3 gap-1">
-              {(['ALL', 'NJ', 'PA'] as const).map((st) => (
-                <button
-                  key={st}
-                  id={`njp-state-${st}`}
-                  type="button"
-                  onClick={() => setStateFilter(st)}
-                  className={`py-1 font-mono text-[11px] rounded-[2px] border cursor-pointer transition-colors ${
-                    stateFilter === st
-                      ? 'bg-[#141413] text-[#F9F7F2] border-[#141413] font-semibold'
-                      : 'bg-[#F9F7F2] text-[#57534E] border-[#D4CEC2] hover:text-[#141413]'
-                  }`}
-                >
-                  {st === 'ALL' ? `All (${enrichedAll.length})` : st}
-                </button>
-              ))}
-            </div>
+            <button
+              id="njp-reset-filters"
+              type="button"
+              onClick={resetAllFilters}
+              disabled={activeFilterCount === 0 && nycWeight === 'moderate'}
+              className={`inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-medium rounded-[2px] border transition-colors shrink-0 ${
+                activeFilterCount > 0 || nycWeight !== 'moderate'
+                  ? 'bg-[#F1F5F9] text-[#0B0E11] border-[#F1F5F9] hover:bg-white cursor-pointer'
+                  : 'bg-[#161B22] text-[#64748B] border-[#252E3B] cursor-default'
+              }`}
+            >
+              <RotateCcw className="w-3 h-3" />
+              Reset{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+            </button>
           </div>
 
-          {/* Max Distance to Midtown NYC */}
-          <div className="pt-2 border-t border-[#DDD8CE]">
-            <div className="flex items-baseline justify-between mb-1.5">
-              <label htmlFor="njp-max-dist-slider" className="font-medium text-[#141413]">
-                Max Distance to NYC
-              </label>
-              <span className="num font-mono font-semibold text-[#1E40AF]">≤ {maxDistance} mi</span>
-            </div>
-            <input
-              id="njp-max-dist-slider"
-              type="range"
-              min={10}
-              max={95}
-              step={5}
-              value={maxDistance}
-              onChange={(e) => setMaxDistance(Number(e.target.value))}
-              className="desk-slider"
-            />
-            <div className="grid grid-cols-4 gap-1 mt-2">
-              {[15, 30, 50, 95].map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  onClick={() => setMaxDistance(d)}
-                  className={`num font-mono text-[10px] py-1 rounded-[2px] border cursor-pointer ${
-                    maxDistance === d
-                      ? 'bg-[#1E40AF] text-white border-[#1E40AF] font-semibold'
-                      : 'bg-[#F9F7F2] text-[#57534E] border-[#D4CEC2] hover:text-[#141413]'
-                  }`}
-                >
-                  ≤{d}m
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* NYC Proximity Weight */}
-          <div className="pt-2 border-t border-[#DDD8CE]">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E] mb-1.5">
-              NYC Proximity Weight
-            </div>
-            <div className="grid grid-cols-3 gap-1">
-              {(['light', 'moderate', 'heavy'] as NycWeightLevel[]).map((lvl) => (
-                <button
-                  key={lvl}
-                  id={`njp-nyc-weight-${lvl}`}
-                  type="button"
-                  onClick={() => setNycWeight(lvl)}
-                  className={`py-1 text-[10.5px] capitalize rounded-[2px] border cursor-pointer ${
-                    nycWeight === lvl
-                      ? 'bg-[#1E40AF] text-white border-[#1E40AF] font-semibold'
-                      : 'bg-[#F9F7F2] text-[#57534E] border-[#D4CEC2] hover:text-[#141413]'
-                  }`}
-                >
-                  {lvl} ({Math.round(NYC_WEIGHT_MAP[lvl] * 100)}%)
-                </button>
-              ))}
-            </div>
-            <p className="text-[10px] text-[#57534E] mt-1.5 leading-snug">
-              Corridor Fit geometrically blends Quality (<span className="font-mono">Q</span>) with exponential proximity to Midtown Manhattan.
-            </p>
-          </div>
-
-          {/* Quick Sub-Region Search Pills */}
-          <div className="pt-2 border-t border-[#DDD8CE]">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E] mb-1.5">
-              Quick Filter
-            </div>
-            <div className="flex flex-wrap gap-1">
-              {['Essex', 'Bergen', 'Morris', 'Monmouth', 'Bucks', 'Main Line', 'Ferry'].map((kw) => {
-                const active = query.toLowerCase() === kw.toLowerCase();
-                return (
+          <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3.5 text-[11.5px]">
+            {/* State Filter */}
+            <div>
+              <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9] mb-1.5">
+                State
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                {(['ALL', 'NJ', 'PA'] as const).map((st) => (
                   <button
-                    key={kw}
+                    key={st}
+                    id={`njp-state-${st}`}
                     type="button"
-                    onClick={() => setQuery(active ? '' : kw)}
-                    className={`px-2 py-0.5 text-[10.5px] rounded-[2px] border cursor-pointer ${
-                      active
-                        ? 'bg-[#141413] text-[#F9F7F2] border-[#141413]'
-                        : 'bg-[#F9F7F2] text-[#57534E] border-[#D4CEC2] hover:text-[#141413]'
+                    onClick={() => setStateFilter(st)}
+                    className={`py-1 font-mono text-[11px] rounded-[2px] border cursor-pointer transition-colors ${
+                      stateFilter === st
+                        ? 'bg-[#F1F5F9] text-[#0B0E11] border-[#F1F5F9] font-semibold'
+                        : 'bg-[#161B22] text-[#94A3B8] border-[#252E3B] hover:border-[#3D4B61] hover:text-[#F1F5F9]'
                     }`}
                   >
-                    {kw}
+                    {st === 'ALL' ? `All (${enrichedAll.length})` : st}
                   </button>
-                );
-              })}
+                ))}
+              </div>
+            </div>
+
+            {/* Max Monthly Carry Budget */}
+            <div className="pt-2.5 border-t border-[#1E2530]">
+              <div className="flex items-baseline justify-between mb-1.5">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9]">
+                  Max Monthly Carry
+                </span>
+                <span className="num font-mono text-[10px] text-[#34D399]">
+                  ${incomeTier / 1000}k HH
+                </span>
+              </div>
+              <div className="grid grid-cols-5 gap-1">
+                {BUDGET_OPTIONS.map((b) => (
+                  <button
+                    key={b.cap}
+                    id={`njp-budget-${b.cap}`}
+                    type="button"
+                    onClick={() => setBudgetCap(b.cap)}
+                    className={`num font-mono text-[10px] py-1 rounded-[2px] border cursor-pointer transition-colors ${
+                      budgetCap === b.cap
+                        ? 'bg-[#34D399] text-[#0B0E11] border-[#34D399] font-semibold'
+                        : 'bg-[#161B22] text-[#94A3B8] border-[#252E3B] hover:border-[#3D4B61] hover:text-[#F1F5F9]'
+                    }`}
+                  >
+                    {b.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Sub-Region / Corridor */}
+            <div className="pt-2.5 border-t border-[#1E2530]">
+              <label htmlFor="njp-region-select" className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9] mb-1.5">
+                Sub-Region / Corridor
+              </label>
+              <select
+                id="njp-region-select"
+                value={regionFilter}
+                onChange={(e) => setRegionFilter(e.target.value as RegionBucket)}
+                className="w-full text-[11px] bg-[#0B0E11] border border-[#2A3444] focus:border-[#38BDF8] rounded-[2px] px-2 py-1.5 text-[#F1F5F9] cursor-pointer outline-none"
+              >
+                {REGION_OPTIONS.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Commute / Rail Line */}
+            <div className="pt-2.5 border-t border-[#1E2530]">
+              <label htmlFor="njp-transit-select" className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9] mb-1.5">
+                Commute / Rail Line
+              </label>
+              <select
+                id="njp-transit-select"
+                value={transitFilter}
+                onChange={(e) => setTransitFilter(e.target.value as TransitFilter)}
+                className="w-full text-[11px] bg-[#0B0E11] border border-[#2A3444] focus:border-[#38BDF8] rounded-[2px] px-2 py-1.5 text-[#F1F5F9] cursor-pointer outline-none"
+              >
+                <option value="all">All Transit Modes</option>
+                <option value="direct_nyc">Direct NYC Rail / PATH / Ferry</option>
+                <option value="philly_rail">Philly SEPTA / PATCO</option>
+                <option value="amtrak_bus">Amtrak / Express Bus / Car</option>
+              </select>
+            </div>
+
+            {/* Lifestyle Floors */}
+            <div className="pt-2.5 border-t border-[#1E2530]">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9] mb-1.5">
+                Lifestyle Floors
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  id="njp-floor-kids"
+                  type="button"
+                  onClick={() => setMinKids((v) => (v === 75 ? 0 : 75))}
+                  className={`px-2 py-1 text-[10.5px] rounded-[2px] border cursor-pointer transition-colors ${
+                    minKids === 75
+                      ? 'bg-[#34D399] text-[#0B0E11] border-[#34D399] font-semibold'
+                      : 'bg-[#161B22] text-[#CBD5E1] border-[#252E3B] hover:border-[#3D4B61]'
+                  }`}
+                >
+                  Kids 0–5 (75+)
+                </button>
+                <button
+                  id="njp-floor-beach"
+                  type="button"
+                  onClick={() => setMinBeach((v) => (v === 60 ? 0 : 60))}
+                  className={`px-2 py-1 text-[10.5px] rounded-[2px] border cursor-pointer transition-colors ${
+                    minBeach === 60
+                      ? 'bg-[#38BDF8] text-[#0B0E11] border-[#38BDF8] font-semibold'
+                      : 'bg-[#161B22] text-[#CBD5E1] border-[#252E3B] hover:border-[#3D4B61]'
+                  }`}
+                >
+                  Beach (60+)
+                </button>
+                <button
+                  id="njp-floor-top200"
+                  type="button"
+                  onClick={() => setTop200Only((v) => !v)}
+                  className={`px-2 py-1 text-[10.5px] rounded-[2px] border cursor-pointer transition-colors ${
+                    top200Only
+                      ? 'bg-[#F59E0B] text-[#0B0E11] border-[#F59E0B] font-semibold'
+                      : 'bg-[#161B22] text-[#CBD5E1] border-[#252E3B] hover:border-[#3D4B61]'
+                  }`}
+                >
+                  ★ Top 200 Only
+                </button>
+              </div>
+            </div>
+
+            {/* Max Distance to Midtown NYC */}
+            <div className="pt-2.5 border-t border-[#1E2530]">
+              <div className="flex items-baseline justify-between mb-1.5">
+                <label htmlFor="njp-max-dist-slider" className="font-medium text-[#CBD5E1]">
+                  Max Distance to NYC
+                </label>
+                <span className="num font-mono font-semibold text-[#38BDF8]">
+                  {maxDistance >= 115 ? 'All (≤115m)' : `≤ ${maxDistance} mi`}
+                </span>
+              </div>
+              <input
+                id="njp-max-dist-slider"
+                type="range"
+                min={10}
+                max={115}
+                step={5}
+                value={maxDistance}
+                onChange={(e) => setMaxDistance(Number(e.target.value))}
+                style={{
+                  background: `linear-gradient(to right, #38BDF8 0%, #38BDF8 ${distFillPct}%, #252E3B ${distFillPct}%, #252E3B 100%)`,
+                }}
+                className="desk-slider"
+              />
+              <div className="grid grid-cols-4 gap-1 mt-2">
+                {[15, 30, 50, 115].map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => setMaxDistance(d)}
+                    className={`num font-mono text-[10px] py-1 rounded-[2px] border cursor-pointer transition-colors ${
+                      maxDistance === d
+                        ? 'bg-[#38BDF8] text-[#0B0E11] border-[#38BDF8] font-semibold'
+                        : 'bg-[#161B22] text-[#94A3B8] border-[#252E3B] hover:border-[#3D4B61] hover:text-[#F1F5F9]'
+                    }`}
+                  >
+                    {d === 115 ? 'All' : `≤${d}m`}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* NYC Proximity Weight */}
+            <div className="pt-2.5 border-t border-[#1E2530]">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9] mb-1.5">
+                NYC Proximity Weight
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                {(['light', 'moderate', 'heavy'] as NycWeightLevel[]).map((lvl) => (
+                  <button
+                    key={lvl}
+                    id={`njp-nyc-weight-${lvl}`}
+                    type="button"
+                    onClick={() => setNycWeight(lvl)}
+                    className={`py-1 text-[10.5px] capitalize rounded-[2px] border cursor-pointer transition-colors ${
+                      nycWeight === lvl
+                        ? 'bg-[#38BDF8] text-[#0B0E11] border-[#38BDF8] font-semibold'
+                        : 'bg-[#161B22] text-[#94A3B8] border-[#252E3B] hover:border-[#3D4B61] hover:text-[#F1F5F9]'
+                    }`}
+                  >
+                    {lvl} ({Math.round(NYC_WEIGHT_MAP[lvl] * 100)}%)
+                  </button>
+                ))}
+              </div>
+              <p className="text-[10px] text-[#8B98A9] mt-1.5 leading-snug">
+                Corridor Fit geometrically blends Quality (<span className="font-mono text-[#CBD5E1]">Q</span>) with exponential proximity to Midtown Manhattan.
+              </p>
             </div>
           </div>
         </div>
@@ -788,78 +1104,83 @@ export function NjPaCorridorView({
       <main className="flex-1 min-w-0 p-4 lg:p-5 space-y-4">
         {/* 4-Card KPI Strip */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div
+          <button
+            type="button"
             onClick={() => topFit && handleSelectTown(topFit)}
-            className="bg-white border border-[#DDD8CE] hover:border-[#9E988C] rounded-[2px] px-3.5 py-2.5 cursor-pointer"
+            className="text-left bg-[#12161C] border border-[#222B37] hover:border-[#3D4B61] rounded-[2px] px-3.5 py-2.5 cursor-pointer transition-colors"
           >
-            <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">
+            <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9]">
               #1 Corridor Fit
             </div>
             <div className="flex items-baseline justify-between mt-0.5">
-              <span className="font-serif font-bold text-[15px] text-[#141413] truncate pr-2">
+              <span className="font-serif font-bold text-[15px] text-[#F8FAFC] truncate pr-2">
                 {topFit ? `${topFit.name}, ${topFit.state}` : '—'}
               </span>
-              <span className="num font-mono text-[13px] font-bold text-[#1E40AF]">
+              <span className="num font-mono text-[13px] font-bold text-[#38BDF8]">
                 {topFit ? topFit.corridorFit.toFixed(1) : '—'}
               </span>
             </div>
-          </div>
+          </button>
 
-          <div
+          <button
+            type="button"
             onClick={() => topKids && handleSelectTown(topKids)}
-            className="bg-white border border-[#DDD8CE] hover:border-[#9E988C] rounded-[2px] px-3.5 py-2.5 cursor-pointer"
+            className="text-left bg-[#12161C] border border-[#222B37] hover:border-[#3D4B61] rounded-[2px] px-3.5 py-2.5 cursor-pointer transition-colors"
           >
-            <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">
+            <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9]">
               #1 Young Kids (0–5)
             </div>
             <div className="flex items-baseline justify-between mt-0.5">
-              <span className="font-serif font-bold text-[15px] text-[#141413] truncate pr-2">
+              <span className="font-serif font-bold text-[15px] text-[#F8FAFC] truncate pr-2">
                 {topKids ? `${topKids.name}, ${topKids.state}` : '—'}
               </span>
-              <span className="num font-mono text-[13px] font-bold text-[#0F766E]">
+              <span className="num font-mono text-[13px] font-bold text-[#34D399]">
                 {topKids ? topKids.scores.family_raising.toFixed(0) : '—'}
               </span>
             </div>
-          </div>
+          </button>
 
-          <div className="bg-white border border-[#DDD8CE] rounded-[2px] px-3.5 py-2.5">
-            <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">
+          <div className="bg-[#12161C] border border-[#222B37] rounded-[2px] px-3.5 py-2.5">
+            <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9]">
               Median Monthly Carry
             </div>
             <div className="flex items-baseline justify-between mt-0.5">
-              <span className="num font-mono font-bold text-[16px] text-[#141413]">
+              <span className="num font-mono font-bold text-[16px] text-[#F8FAFC]">
                 ${medianCarry.toLocaleString()}
               </span>
-              <span className="text-[10.5px] text-[#78716C] font-mono">@${incomeTier / 1000}k</span>
+              <span className="text-[10.5px] text-[#8B98A9] font-mono">@${incomeTier / 1000}k</span>
             </div>
           </div>
 
-          <div
+          <button
+            type="button"
             onClick={() => lowestCost && handleSelectTown(lowestCost)}
-            className="bg-white border border-[#DDD8CE] hover:border-[#9E988C] rounded-[2px] px-3.5 py-2.5 cursor-pointer"
+            className="text-left bg-[#12161C] border border-[#222B37] hover:border-[#3D4B61] rounded-[2px] px-3.5 py-2.5 cursor-pointer transition-colors"
           >
-            <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">
+            <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#8B98A9]">
               Lowest Carry Town
             </div>
             <div className="flex items-baseline justify-between mt-0.5">
-              <span className="font-serif font-bold text-[15px] text-[#141413] truncate pr-2">
+              <span className="font-serif font-bold text-[15px] text-[#F8FAFC] truncate pr-2">
                 {lowestCost ? `${lowestCost.name}, ${lowestCost.state}` : '—'}
               </span>
-              <span className="num font-mono text-[13px] font-bold text-[#15803D]">
+              <span className="num font-mono text-[13px] font-bold text-[#34D399]">
                 {lowestCost ? `$${lowestCost.cost.monthlyTotal.toLocaleString()}` : '—'}
               </span>
             </div>
-          </div>
+          </button>
         </div>
 
         {/* Visualization Mode Bar (Matching App.tsx) */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex border border-[#C9C3B8] rounded-[2px] overflow-hidden bg-white">
+          <div className="inline-flex border border-[#2A3444] rounded-[2px] overflow-hidden bg-[#12161C]">
             <button
               type="button"
               onClick={() => setVizMode('both')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
-                vizMode === 'both' ? 'bg-[#141413] text-[#F9F7F2]' : 'text-[#57534E] hover:text-[#141413]'
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium cursor-pointer transition-colors ${
+                vizMode === 'both'
+                  ? 'bg-[#F1F5F9] text-[#0B0E11] font-semibold'
+                  : 'text-[#8B98A9] hover:text-[#F1F5F9]'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -868,8 +1189,10 @@ export function NjPaCorridorView({
             <button
               type="button"
               onClick={() => setVizMode('map')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium border-l border-[#DDD8CE] cursor-pointer ${
-                vizMode === 'map' ? 'bg-[#141413] text-[#F9F7F2]' : 'text-[#57534E] hover:text-[#141413]'
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium border-l border-[#2A3444] cursor-pointer transition-colors ${
+                vizMode === 'map'
+                  ? 'bg-[#F1F5F9] text-[#0B0E11] font-semibold'
+                  : 'text-[#8B98A9] hover:text-[#F1F5F9]'
               }`}
             >
               <MapIcon className="w-3.5 h-3.5" />
@@ -878,16 +1201,18 @@ export function NjPaCorridorView({
             <button
               type="button"
               onClick={() => setVizMode('frontier')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium border-l border-[#DDD8CE] cursor-pointer ${
-                vizMode === 'frontier' ? 'bg-[#141413] text-[#F9F7F2]' : 'text-[#57534E] hover:text-[#141413]'
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium border-l border-[#2A3444] cursor-pointer transition-colors ${
+                vizMode === 'frontier'
+                  ? 'bg-[#F1F5F9] text-[#0B0E11] font-semibold'
+                  : 'text-[#8B98A9] hover:text-[#F1F5F9]'
               }`}
             >
               <ScatterIcon className="w-3.5 h-3.5" />
               Frontier
             </button>
           </div>
-          <span className="text-[11px] text-[#78716C] font-mono">
-            Click any map dot or table row to inspect scores, carry &amp; qualitative notes
+          <span className="text-[11px] text-[#8B98A9] font-mono">
+            Click any map dot or table row to inspect scores, Elo matchups &amp; carry
           </span>
         </div>
 
@@ -899,22 +1224,23 @@ export function NjPaCorridorView({
         >
           {/* Regional NJ & PA Map */}
           {(vizMode === 'both' || vizMode === 'map') && (
-            <section className="bg-white border border-[#DDD8CE] rounded-[2px] flex flex-col">
-              <div className="px-4 py-2.5 border-b border-[#EAE5DC] flex flex-wrap items-center justify-between gap-2">
+            <section className="bg-[#12161C] border border-[#222B37] rounded-[2px] flex flex-col">
+              <div className="px-4 py-2.5 border-b border-[#1E2530] flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="font-serif text-[17px] font-bold text-[#141413]">
+                  <h2 className="font-serif text-[17px] font-bold text-[#F8FAFC]">
                     NJ &amp; PA — NYC Corridor Map
                   </h2>
-                  <p className="text-[11px] text-[#57534E]">
+                  <p className="text-[11px] text-[#8B98A9]">
                     Concentric 15 / 30 / 50 mi rings from Midtown NYC · drag to pan
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
                   <select
+                    aria-label="Corridor map color mode"
                     value={colorMode}
                     onChange={(e) => setColorMode(e.target.value as MapColorMode)}
-                    className="text-[11px] bg-[#F9F7F2] border border-[#D4CEC2] rounded-[2px] px-2 py-1 text-[#141413] cursor-pointer"
+                    className="text-[11px] bg-[#0B0E11] border border-[#2A3444] focus:border-[#38BDF8] rounded-[2px] px-2 py-1 text-[#F1F5F9] cursor-pointer outline-none"
                   >
                     <option value="state">Color: State (NJ / PA)</option>
                     <option value="fit">Color: Corridor Fit</option>
@@ -922,12 +1248,12 @@ export function NjPaCorridorView({
                     <option value="youngKids">Color: Young Kids (0–5)</option>
                     <option value="cost">Color: Monthly Carry</option>
                   </select>
-                  <label className="inline-flex items-center gap-1 text-[11px] text-[#57534E] cursor-pointer">
+                  <label className="inline-flex items-center gap-1 text-[11px] text-[#CBD5E1] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={showLabels}
                       onChange={(e) => setShowLabels(e.target.checked)}
-                      className="accent-[#141413]"
+                      className="accent-[#38BDF8]"
                     />
                     Labels
                   </label>
@@ -936,11 +1262,7 @@ export function NjPaCorridorView({
 
               <div
                 ref={mapRef}
-                className="relative w-full h-[380px] sm:h-[420px] bg-[#EEF2F6] overflow-hidden select-none"
-                onWheel={(e) => {
-                  e.preventDefault();
-                  setZoom((z) => Math.max(1, Math.min(6, z * (e.deltaY < 0 ? 1.2 : 0.85))));
-                }}
+                className="relative w-full h-[380px] sm:h-[420px] bg-[#0B0E11] overflow-hidden select-none"
                 onMouseDown={(e) => {
                   dragRef.current = {
                     dragging: true,
@@ -977,15 +1299,15 @@ export function NjPaCorridorView({
                       <path
                         key={sp.id}
                         d={sp.d}
-                        fill="#F9F7F2"
-                        stroke="#D4CEC2"
+                        fill="#161B22"
+                        stroke="#252E3B"
                         strokeWidth={0.9 / zoom}
                       />
                     ))}
                     <path
                       d={borderMeshPath}
                       fill="none"
-                      stroke="#BDB6A7"
+                      stroke="#334155"
                       strokeWidth={1.1 / zoom}
                     />
                   </g>
@@ -998,7 +1320,7 @@ export function NjPaCorridorView({
                         cy={nycXY.y}
                         r={milesToPx(mi)}
                         fill="none"
-                        stroke="#94A3B8"
+                        stroke="#334155"
                         strokeWidth={1 / zoom}
                         strokeDasharray={`${4 / zoom} ${3 / zoom}`}
                       />
@@ -1007,7 +1329,7 @@ export function NjPaCorridorView({
                         y={nycXY.y + 3 / zoom}
                         fontSize={9 / zoom}
                         fontFamily="JetBrains Mono, monospace"
-                        fill="#64748B"
+                        fill="#8B98A9"
                       >
                         {mi}m
                       </text>
@@ -1020,8 +1342,8 @@ export function NjPaCorridorView({
                       cx={nycXY.x}
                       cy={nycXY.y}
                       r={6 / zoom}
-                      fill="#141413"
-                      stroke="#FFFFFF"
+                      fill="#F8FAFC"
+                      stroke="#0B0E11"
                       strokeWidth={1.5 / zoom}
                     />
                     <text
@@ -1029,8 +1351,8 @@ export function NjPaCorridorView({
                       y={nycXY.y + 3 / zoom}
                       fontSize={10 / zoom}
                       fontWeight={700}
-                      fill="#141413"
-                      style={{ paintOrder: 'stroke', stroke: '#FFFFFF', strokeWidth: 3 / zoom }}
+                      fill="#F8FAFC"
+                      style={{ paintOrder: 'stroke', stroke: '#0B0E11', strokeWidth: 3 / zoom }}
                     >
                       Midtown NYC
                     </text>
@@ -1068,21 +1390,21 @@ export function NjPaCorridorView({
                           cy={y}
                           r={r}
                           fill={fill}
-                          fillOpacity={0.9}
-                          stroke={isSel ? '#141413' : '#FFFFFF'}
+                          fillOpacity={0.92}
+                          stroke={isSel ? '#F8FAFC' : '#0B0E11'}
                           strokeWidth={(isSel ? 2 : 1.1) / Math.sqrt(zoom)}
                         />
-                        {showLabels && (town.rank <= 10 || isSel || zoom >= 2.2) && (
+                        {visibleLabelIds.has(town.city_id) && (
                           <text
                             x={x + 6 / Math.sqrt(zoom)}
                             y={y - 5 / Math.sqrt(zoom)}
                             fontSize={9.5 / Math.sqrt(zoom)}
                             fontWeight={town.rank <= 5 ? 700 : 500}
-                            fill="#141413"
+                            fill="#E2E8F0"
                             style={{
                               pointerEvents: 'none',
                               paintOrder: 'stroke',
-                              stroke: '#FFFFFF',
+                              stroke: '#0B0E11',
                               strokeWidth: 2.5 / Math.sqrt(zoom),
                             }}
                           >
@@ -1095,11 +1417,11 @@ export function NjPaCorridorView({
                 </svg>
 
                 {/* Zoom Controls */}
-                <div className="absolute bottom-3 right-3 flex flex-col bg-white border border-[#C9C3B8] rounded-[2px] shadow-sm">
+                <div className="absolute bottom-3 right-3 flex flex-col bg-[#12161C] border border-[#2A3444] rounded-[2px] shadow-lg text-[#CBD5E1]">
                   <button
                     type="button"
                     onClick={() => setZoom((z) => Math.min(6, z * 1.35))}
-                    className="p-1.5 hover:bg-[#F2EFE8] border-b border-[#EAE5DC] cursor-pointer"
+                    className="p-1.5 hover:bg-[#1E2633] hover:text-[#F8FAFC] border-b border-[#222B37] cursor-pointer"
                     aria-label="Zoom in"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -1107,7 +1429,7 @@ export function NjPaCorridorView({
                   <button
                     type="button"
                     onClick={() => setZoom((z) => Math.max(1, z / 1.35))}
-                    className="p-1.5 hover:bg-[#F2EFE8] border-b border-[#EAE5DC] cursor-pointer"
+                    className="p-1.5 hover:bg-[#1E2633] hover:text-[#F8FAFC] border-b border-[#222B37] cursor-pointer"
                     aria-label="Zoom out"
                   >
                     <Minus className="w-3.5 h-3.5" />
@@ -1118,7 +1440,7 @@ export function NjPaCorridorView({
                       setZoom(1);
                       setCenter({ x: MAP_W / 2, y: MAP_H / 2 });
                     }}
-                    className="p-1.5 hover:bg-[#F2EFE8] cursor-pointer"
+                    className="p-1.5 hover:bg-[#1E2633] hover:text-[#F8FAFC] cursor-pointer"
                     aria-label="Reset map zoom"
                   >
                     <LocateFixed className="w-3.5 h-3.5" />
@@ -1128,33 +1450,33 @@ export function NjPaCorridorView({
                 {/* Hover Tooltip */}
                 {hoveredTown && (
                   <div
-                    className="absolute z-20 pointer-events-none bg-[#141413] text-[#F9F7F2] px-3 py-2 rounded-[2px] shadow-xl border border-[#2C2B29] w-[245px]"
+                    className="absolute z-20 pointer-events-none bg-[#12161C] text-[#F1F5F9] px-3 py-2 rounded-[2px] shadow-xl border border-[#2A3444] w-[245px]"
                     style={{ left: hoveredTown.left, top: hoveredTown.top }}
                   >
-                    <div className="flex items-baseline justify-between border-b border-[#2F2E2C] pb-1 mb-1">
-                      <span className="font-serif font-semibold text-[13.5px]">
+                    <div className="flex items-baseline justify-between border-b border-[#222B37] pb-1 mb-1">
+                      <span className="font-serif font-semibold text-[13.5px] text-[#F8FAFC]">
                         #{hoveredTown.town.rank} {hoveredTown.town.name}, {hoveredTown.town.state}
                       </span>
-                      <span className="font-mono text-[10px] text-[#93C5FD]">
+                      <span className="font-mono text-[10px] text-[#38BDF8]">
                         {hoveredTown.town.dist_nyc_miles}m
                       </span>
                     </div>
                     <div className="grid grid-cols-3 gap-1.5 font-mono text-[10.5px] num mb-1.5">
                       <div>
-                        <span className="text-[#A8A29E] block text-[9px]">FIT</span>
+                        <span className="text-[#8B98A9] block text-[9px]">FIT</span>
                         <b>{hoveredTown.town.corridorFit.toFixed(1)}</b>
                       </div>
                       <div>
-                        <span className="text-[#A8A29E] block text-[9px]">CARRY</span>
+                        <span className="text-[#8B98A9] block text-[9px]">CARRY</span>
                         <b>${hoveredTown.town.cost.monthlyTotal.toLocaleString()}</b>
                       </div>
                       <div>
-                        <span className="text-[#A8A29E] block text-[9px]">KIDS</span>
-                        <b>{hoveredTown.town.scores.family_raising.toFixed(0)}</b>
+                        <span className="text-[#8B98A9] block text-[9px]">KIDS</span>
+                        <b className="text-[#34D399]">{hoveredTown.town.scores.family_raising.toFixed(0)}</b>
                       </div>
                     </div>
                     {hoveredTown.town.resolvedProfile && (
-                      <p className="text-[10.5px] text-[#D6D3D1] leading-snug">
+                      <p className="text-[10.5px] text-[#94A3B8] leading-snug">
                         {hoveredTown.town.resolvedProfile.tagline}
                       </p>
                     )}
@@ -1166,18 +1488,18 @@ export function NjPaCorridorView({
 
           {/* Corridor Efficiency Frontier Scatter Plot */}
           {(vizMode === 'both' || vizMode === 'frontier') && (
-            <section className="bg-white border border-[#DDD8CE] rounded-[2px] flex flex-col">
-              <div className="px-4 py-2.5 border-b border-[#EAE5DC] flex flex-wrap items-center justify-between gap-2">
+            <section className="bg-[#12161C] border border-[#222B37] rounded-[2px] flex flex-col">
+              <div className="px-4 py-2.5 border-b border-[#1E2530] flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="font-serif text-[17px] font-bold text-[#141413]">
+                  <h2 className="font-serif text-[17px] font-bold text-[#F8FAFC]">
                     Corridor Fit vs. Monthly Carry
                   </h2>
-                  <p className="text-[11px] text-[#57534E]">
-                    NJ (<span className="text-[#1E40AF] font-semibold">blue</span>) vs. PA (
-                    <span className="text-[#0F766E] font-semibold">teal</span>) · dashed OLS baseline
+                  <p className="text-[11px] text-[#8B98A9]">
+                    NJ (<span className="text-[#38BDF8] font-semibold">cyan</span>) vs. PA (
+                    <span className="text-[#34D399] font-semibold">emerald</span>) · dashed OLS baseline
                   </p>
                 </div>
-                <span className="font-mono text-[10.5px] bg-[#F2EFE8] border border-[#DDD8CE] px-2 py-0.5 rounded-[2px] text-[#57534E]">
+                <span className="font-mono text-[10.5px] bg-[#0F1318] border border-[#252E3B] px-2 py-0.5 rounded-[2px] text-[#CBD5E1] num">
                   N = {visibleTowns.length} towns
                 </span>
               </div>
@@ -1185,19 +1507,19 @@ export function NjPaCorridorView({
               <div className="w-full h-[380px] sm:h-[420px] px-2 pt-3 pb-2">
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart margin={{ top: 14, right: 24, bottom: 22, left: 6 }}>
-                    <CartesianGrid stroke="#ECE7DE" strokeDasharray="2 3" />
+                    <CartesianGrid stroke="#1E2530" strokeDasharray="2 3" />
                     <XAxis
                       type="number"
                       dataKey="cost"
                       domain={[minC, maxC]}
                       tickFormatter={(v) => `$${(v / 1000).toFixed(1)}k`}
-                      tick={{ fill: '#57534E', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
-                      stroke="#C9C3B8"
+                      tick={{ fill: '#8B98A9', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                      stroke="#2A3444"
                       label={{
                         value: 'All-In Monthly Carry ($/mo)',
                         position: 'insideBottom',
                         offset: -12,
-                        fill: '#57534E',
+                        fill: '#8B98A9',
                         fontSize: 11,
                       }}
                     />
@@ -1205,14 +1527,14 @@ export function NjPaCorridorView({
                       type="number"
                       dataKey="fit"
                       domain={[minF, maxF]}
-                      tick={{ fill: '#57534E', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
-                      stroke="#C9C3B8"
+                      tick={{ fill: '#8B98A9', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                      stroke="#2A3444"
                       label={{
                         value: 'Corridor Fit (Q + NYC Dist)',
                         angle: -90,
                         position: 'insideLeft',
                         offset: 12,
-                        fill: '#57534E',
+                        fill: '#8B98A9',
                         fontSize: 11,
                       }}
                     />
@@ -1221,7 +1543,7 @@ export function NjPaCorridorView({
                       data={olsLine}
                       type="monotone"
                       dataKey="ols"
-                      stroke="#57534E"
+                      stroke="#94A3B8"
                       strokeWidth={1.5}
                       strokeDasharray="5 4"
                       dot={false}
@@ -1235,12 +1557,12 @@ export function NjPaCorridorView({
                         const d = item.payload as { raw: EnrichedCorridorTown };
                         const t = d.raw;
                         return (
-                          <div className="bg-[#141413] text-[#F9F7F2] px-3 py-2 rounded-[2px] border border-[#2C2B29] text-[11px] num">
-                            <div className="font-serif font-semibold text-[13.5px] mb-1">
+                          <div className="bg-[#12161C] text-[#F1F5F9] px-3 py-2 rounded-[2px] border border-[#2A3444] shadow-xl text-[11px] num">
+                            <div className="font-serif font-semibold text-[13.5px] text-[#F8FAFC] mb-1">
                               #{t.rank} {t.name}, {t.state}
                             </div>
-                            <div className="font-mono space-y-0.5">
-                              <div>Fit: <b>{t.corridorFit.toFixed(1)}</b> · Quality: <b>{t.quality.toFixed(1)}</b></div>
+                            <div className="font-mono space-y-0.5 text-[#CBD5E1]">
+                              <div>Fit: <b className="text-[#38BDF8]">{t.corridorFit.toFixed(1)}</b> · Quality: <b>{t.quality.toFixed(1)}</b></div>
                               <div>Carry: <b>${t.cost.monthlyTotal.toLocaleString()}/mo</b> · {t.dist_nyc_miles} mi</div>
                             </div>
                           </div>
@@ -1250,7 +1572,7 @@ export function NjPaCorridorView({
                     <Scatter
                       name="NJ"
                       data={njPts}
-                      fill="#1E40AF"
+                      fill="#38BDF8"
                       isAnimationActive={false}
                       onClick={(e) => {
                         const raw = (e as unknown as { raw?: EnrichedCorridorTown })?.raw;
@@ -1261,7 +1583,7 @@ export function NjPaCorridorView({
                     <Scatter
                       name="PA"
                       data={paPts}
-                      fill="#0F766E"
+                      fill="#34D399"
                       isAnimationActive={false}
                       onClick={(e) => {
                         const raw = (e as unknown as { raw?: EnrichedCorridorTown })?.raw;
@@ -1277,21 +1599,21 @@ export function NjPaCorridorView({
         </div>
 
         {/* Dense Quantitative Table with Qualitative Notes & All Scores */}
-        <section className="bg-white border border-[#DDD8CE] rounded-[2px] flex flex-col">
-          <div className="px-4 py-2.5 border-b border-[#DDD8CE] flex flex-wrap items-center justify-between gap-2 bg-[#FCFBF8]">
-            <div className="flex items-center gap-3">
-              <h2 className="font-serif text-[16px] font-bold text-[#141413]">
+        <section className="bg-[#12161C] border border-[#222B37] rounded-[2px] flex flex-col">
+          <div className="px-4 py-2.5 border-b border-[#1E2530] flex flex-wrap items-center justify-between gap-2 bg-[#161B22]">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="font-serif text-[16px] font-bold text-[#F8FAFC]">
                 NJ &amp; PA Corridor Ranking ({visibleTowns.length} towns)
               </h2>
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-[#78716C] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-[#8B98A9] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="njp-search-input"
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Filter town, county, rail..."
-                  className="pl-8 pr-3 py-1 text-[12px] bg-white border border-[#D4CEC2] focus:border-[#141413] rounded-[2px] outline-none w-52 sm:w-64"
+                  placeholder="Search town, county, rail, tag..."
+                  className="pl-8 pr-3 py-1 text-[12px] bg-[#0B0E11] border border-[#2A3444] focus:border-[#38BDF8] text-[#F1F5F9] placeholder-[#64748B] rounded-[2px] outline-none w-52 sm:w-64"
                 />
               </div>
             </div>
@@ -1299,131 +1621,164 @@ export function NjPaCorridorView({
               id="btn-njp-toggle-pillars"
               type="button"
               onClick={() => setShowAllPillars((s) => !s)}
-              className={`px-2.5 py-1 text-[11px] font-medium rounded-[2px] border cursor-pointer ${
+              className={`px-2.5 py-1 text-[11px] font-medium rounded-[2px] border cursor-pointer transition-colors ${
                 showAllPillars
-                  ? 'bg-[#141413] text-[#F9F7F2] border-[#141413]'
-                  : 'bg-white text-[#57534E] border-[#D4CEC2] hover:border-[#141413] hover:text-[#141413]'
+                  ? 'bg-[#F1F5F9] text-[#0B0E11] border-[#F1F5F9] font-semibold'
+                  : 'bg-[#12161C] text-[#94A3B8] border-[#252E3B] hover:border-[#3D4B61] hover:text-[#F1F5F9]'
               }`}
             >
               {showAllPillars ? 'Compact View' : 'Show All 11 Pillars'}
             </button>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-[12px]">
-              <thead className="bg-[#F2EFE8] border-b border-[#DDD8CE] sticky top-0 z-10">
-                <tr>
-                  <SortHeader colKey="rank" label="Rk" align="right" />
-                  <SortHeader colKey="name" label="Town / State" align="left" />
-                  <SortHeader colKey="dist" label="NYC Dist" align="right" />
-                  <SortHeader colKey="fit" label="Fit" align="right" />
-                  <SortHeader colKey="quality" label="Quality Q" align="right" />
-                  <SortHeader colKey="cost" label="Carry / mo" align="right" />
-                  <SortHeader colKey="family_raising" label="Yng Kids" align="right" />
-                  <SortHeader colKey="streetscape" label="Street" align="right" />
-                  <SortHeader colKey="beach_access" label="Beach" align="right" />
-                  <th className="py-2 px-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-[#57534E]">
-                    Transit &amp; Qualitative Snapshot
-                  </th>
-                  {showAllPillars &&
-                    ALL_PILLARS.map((pk) => (
-                      <SortHeader key={pk} colKey={pk} label={PILLAR_LABELS[pk].short} align="right" />
-                    ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#EFECE5] num">
-                {visibleTowns.map((t) => {
-                  const isSel = t.city_id === selectedCityId || t.city_id === corridorDrawerTown?.city_id;
-                  return (
-                    <tr
-                      key={t.city_id}
-                      onClick={() => handleSelectTown(t)}
-                      className={`cursor-pointer transition-colors ${
-                        isSel ? 'bg-[#EFF6FF]' : 'hover:bg-[#F9F7F2]'
-                      }`}
-                    >
-                      <td className="py-2 px-2 text-right font-mono text-[11.5px] font-semibold text-[#57534E]">
-                        {t.rank}
-                      </td>
-                      <td className="py-2 px-2 whitespace-nowrap">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className="w-2 h-2 rounded-full shrink-0"
-                            style={{ backgroundColor: t.state === 'NJ' ? '#1E40AF' : '#0F766E' }}
-                          />
-                          <span className="font-semibold text-[#141413]">
-                            {t.name}, <span className="font-normal text-[#57534E]">{t.state}</span>
-                          </span>
-                          {t.in_top_200 && (
-                            <span title="In Top 200 National Index">
-                              <Star className="w-3 h-3 text-[#B45309] fill-[#F59E0B]/40" />
+          {visibleTowns.length === 0 ? (
+            <div className="p-8 text-center space-y-2.5">
+              <p className="font-serif text-[17px] text-[#F8FAFC]">No corridor towns match those filters.</p>
+              <p className="text-[12px] text-[#8B98A9]">
+                Try widening your monthly carry budget, increasing max distance, or clearing filters.
+              </p>
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11.5px] font-semibold bg-[#38BDF8] text-[#0B0E11] hover:bg-[#7DD3FC] rounded-[2px] cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Reset All Filters
+              </button>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-[12px]">
+                <thead className="bg-[#161B22] border-b border-[#252E3B] sticky top-0 z-10">
+                  <tr>
+                    <SortHeader colKey="rank" label="Rk" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
+                    <SortHeader colKey="name" label="Town / State" align="left" sortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
+                    <SortHeader colKey="dist" label="NYC Dist" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
+                    <SortHeader colKey="fit" label="Fit" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
+                    <SortHeader colKey="quality" label="Quality Q" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
+                    <SortHeader colKey="cost" label="Carry / mo" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
+                    {!showAllPillars ? (
+                      <>
+                        <SortHeader colKey="family_raising" label="Yng Kids" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
+                        <SortHeader colKey="streetscape" label="Street" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
+                        <SortHeader colKey="beach_access" label="Beach" align="right" sortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
+                        <th className="py-2 px-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-[#8B98A9]">
+                          Transit &amp; Qualitative Snapshot
+                        </th>
+                      </>
+                    ) : (
+                      ALL_PILLARS.map((pk) => (
+                        <SortHeader
+                          key={pk}
+                          colKey={pk}
+                          label={PILLAR_LABELS[pk].short}
+                          align="right"
+                          sortKey={sortKey}
+                          sortDir={sortDir}
+                          onSort={handleSort}
+                        />
+                      ))
+                    )}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#1E2530] num">
+                  {visibleTowns.map((t) => {
+                    const isSel = t.city_id === selectedCityId || t.city_id === corridorDrawerTown?.city_id;
+                    return (
+                      <tr
+                        key={t.city_id}
+                        onClick={() => handleSelectTown(t)}
+                        className={`cursor-pointer transition-colors ${
+                          isSel ? 'bg-[#1D2430]' : 'hover:bg-[#161B22]'
+                        }`}
+                      >
+                        <td className="py-2 px-2 text-right font-mono text-[11.5px] font-semibold text-[#8B98A9]">
+                          {t.rank}
+                        </td>
+                        <td className="py-2 px-2 whitespace-nowrap">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className="w-2 h-2 rounded-full shrink-0"
+                              style={{ backgroundColor: t.state === 'NJ' ? '#38BDF8' : '#34D399' }}
+                            />
+                            <span className="font-semibold text-[#F1F5F9]">
+                              {t.name}, <span className="font-normal text-[#8B98A9]">{t.state}</span>
                             </span>
-                          )}
-                        </div>
-                      </td>
-                      <td className="py-2 px-2 text-right font-mono text-[#1E40AF]">
-                        {t.dist_nyc_miles} mi
-                      </td>
-                      <td className="py-2 px-2 text-right font-mono font-bold text-[#141413]">
-                        {t.corridorFit.toFixed(1)}
-                      </td>
-                      <td className="py-2 px-2 text-right font-mono text-[#44403C]">
-                        {t.quality.toFixed(1)}
-                      </td>
-                      <td className="py-2 px-2 text-right font-mono text-[#141413]">
-                        ${t.cost.monthlyTotal.toLocaleString()}
-                      </td>
-                      <td className="py-2 px-2 text-right font-mono font-semibold text-[#0F766E]">
-                        {t.scores.family_raising.toFixed(0)}
-                      </td>
-                      <td className="py-2 px-2 text-right font-mono text-[#44403C]">
-                        {t.scores.streetscape.toFixed(0)}
-                      </td>
-                      <td className="py-2 px-2 text-right font-mono text-[#44403C]">
-                        {t.scores.beach_access.toFixed(0)}
-                      </td>
-                      <td className="py-2 px-2.5 max-w-[360px]">
-                        <div className="text-[11px] font-medium text-[#141413] truncate">
-                          {t.resolvedProfile?.tagline ?? t.resolvedProfile?.subRegion ?? ''}
-                        </div>
-                        <div className="text-[10px] text-[#78716C] truncate">
-                          {t.resolvedProfile?.commuteLabel} · {t.resolvedProfile?.railLine}
-                        </div>
-                      </td>
-                      {showAllPillars &&
-                        ALL_PILLARS.map((pk) => (
-                          <td key={pk} className="py-2 px-2 text-right font-mono text-[11px] text-[#57534E]">
-                            {t.scores[pk].toFixed(0)}
-                          </td>
-                        ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                            {t.in_top_200 && (
+                              <span title="In Top 200 National Index">
+                                <Star className="w-3 h-3 text-[#F59E0B] fill-[#F59E0B]/40" />
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono text-[#38BDF8] whitespace-nowrap">
+                          {t.dist_nyc_miles} mi
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono font-bold text-[#F8FAFC]">
+                          {t.corridorFit.toFixed(1)}
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono text-[#CBD5E1]">
+                          {t.quality.toFixed(1)}
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono text-[#F1F5F9]">
+                          ${t.cost.monthlyTotal.toLocaleString()}
+                        </td>
+                        {!showAllPillars ? (
+                          <>
+                            <td className="py-2 px-2 text-right font-mono font-semibold text-[#34D399]">
+                              {t.scores.family_raising.toFixed(0)}
+                            </td>
+                            <td className="py-2 px-2 text-right font-mono text-[#CBD5E1]">
+                              {t.scores.streetscape.toFixed(0)}
+                            </td>
+                            <td className="py-2 px-2 text-right font-mono text-[#CBD5E1]">
+                              {t.scores.beach_access.toFixed(0)}
+                            </td>
+                            <td className="py-2 px-2.5 max-w-[360px]">
+                              <div className="text-[11px] font-medium text-[#E2E8F0] truncate">
+                                {t.resolvedProfile?.tagline ?? t.resolvedProfile?.subRegion ?? ''}
+                              </div>
+                              <div className="text-[10px] text-[#8B98A9] truncate">
+                                {t.resolvedProfile?.commuteLabel} · {t.resolvedProfile?.railLine}
+                              </div>
+                            </td>
+                          </>
+                        ) : (
+                          ALL_PILLARS.map((pk) => (
+                            <td key={pk} className="py-2 px-1.5 text-right font-mono text-[11px] text-[#94A3B8]">
+                              {t.scores[pk].toFixed(0)}
+                            </td>
+                          ))
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
       </main>
 
-      {/* Slide-Over Dossier Drawer for Corridor-Only Towns (Top 200 towns open main CityDrawer) */}
+      {/* Slide-Over Dossier Drawer for Corridor Towns */}
       {corridorDrawerTown && (
         <div
           role="dialog"
           aria-label={`${corridorDrawerTown.name}, ${corridorDrawerTown.state} Dossier`}
-          className="fixed inset-0 z-50 flex justify-end bg-[#141413]/35"
+          className="fixed inset-0 z-50 flex justify-end bg-[#0B0E11]/75 backdrop-blur-[2px]"
           onClick={() => setCorridorDrawerTown(null)}
         >
           <div
-            className="w-full max-w-[500px] bg-[#F9F7F2] h-full shadow-2xl border-l border-[#C2BCB0] flex flex-col overflow-hidden"
+            className="w-full max-w-[500px] bg-[#0F1318] h-full shadow-2xl border-l border-[#222B37] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-4 bg-white border-b border-[#DDD8CE] flex items-start justify-between gap-3">
+            <div className="px-5 py-4 bg-[#12161C] border-b border-[#1E2530] flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-[11px] font-semibold bg-[#1E40AF] text-white px-1.5 py-0.5 rounded-[2px] num">
+                  <span className="font-mono text-[11px] font-semibold bg-[#38BDF8] text-[#0B0E11] px-1.5 py-0.5 rounded-[2px] num">
                     CORRIDOR #{corridorDrawerTown.rank}
                   </span>
-                  <span className="text-[10.5px] font-mono text-[#57534E]">
+                  <span className="text-[10.5px] font-mono text-[#8B98A9]">
                     {corridorDrawerTown.resolvedProfile?.subRegion}
                   </span>
                   {corridorDrawerTown.liveCity && (
@@ -1434,17 +1789,17 @@ export function NjPaCorridorView({
                         setCorridorDrawerTown(null);
                         if (lc) onSelectCity(lc);
                       }}
-                      className="text-[10px] font-mono font-semibold text-[#B45309] hover:underline cursor-pointer"
+                      className="text-[10px] font-mono font-semibold text-[#F59E0B] hover:underline cursor-pointer"
                     >
                       Top-200 Dossier →
                     </button>
                   )}
                 </div>
-                <h2 className="font-serif text-[24px] font-bold text-[#141413] leading-tight">
+                <h2 className="font-serif text-[24px] font-bold text-[#F8FAFC] leading-tight">
                   {corridorDrawerTown.name}, {corridorDrawerTown.state}
                 </h2>
-                <p className="text-[11.5px] text-[#57534E] mt-0.5 inline-flex items-center gap-1.5">
-                  <Train className="w-3.5 h-3.5 text-[#0F766E]" />
+                <p className="text-[11.5px] text-[#94A3B8] mt-0.5 inline-flex items-center gap-1.5">
+                  <Train className="w-3.5 h-3.5 text-[#34D399]" />
                   {corridorDrawerTown.dist_nyc_miles} mi to Midtown ·{' '}
                   {corridorDrawerTown.resolvedProfile?.commuteLabel}
                 </p>
@@ -1452,64 +1807,64 @@ export function NjPaCorridorView({
               <button
                 type="button"
                 onClick={() => setCorridorDrawerTown(null)}
-                className="p-1.5 text-[#57534E] hover:text-[#141413] hover:bg-[#F2EFE8] rounded-[2px] cursor-pointer"
+                className="p-1.5 text-[#8B98A9] hover:text-[#F1F5F9] hover:bg-[#1C232D] rounded-[2px] cursor-pointer"
                 aria-label="Close drawer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="grid grid-cols-4 border-b border-[#DDD8CE] bg-[#F2EFE8] divide-x divide-[#DDD8CE] num font-mono">
+            <div className="grid grid-cols-4 border-b border-[#1E2530] bg-[#12161C] divide-x divide-[#1E2530] num font-mono">
               <div className="px-3 py-2.5">
-                <div className="text-[9.5px] uppercase text-[#57534E]">Corridor Fit</div>
-                <div className="text-[18px] font-bold text-[#1E40AF]">
+                <div className="text-[9.5px] uppercase text-[#8B98A9]">Corridor Fit</div>
+                <div className="text-[18px] font-bold text-[#38BDF8]">
                   {corridorDrawerTown.corridorFit.toFixed(1)}
                 </div>
               </div>
               <div className="px-3 py-2.5">
-                <div className="text-[9.5px] uppercase text-[#57534E]">Quality Q</div>
-                <div className="text-[18px] font-bold text-[#141413]">
+                <div className="text-[9.5px] uppercase text-[#8B98A9]">Quality Q</div>
+                <div className="text-[18px] font-bold text-[#F8FAFC]">
                   {corridorDrawerTown.quality.toFixed(1)}
                 </div>
               </div>
               <div className="px-3 py-2.5">
-                <div className="text-[9.5px] uppercase text-[#57534E]">Carry / mo</div>
-                <div className="text-[16px] font-bold text-[#141413]">
+                <div className="text-[9.5px] uppercase text-[#8B98A9]">Carry / mo</div>
+                <div className="text-[16px] font-bold text-[#F1F5F9]">
                   ${corridorDrawerTown.cost.monthlyTotal.toLocaleString()}
                 </div>
               </div>
               <div className="px-3 py-2.5">
-                <div className="text-[9.5px] uppercase text-[#57534E]">Young Kids</div>
-                <div className="text-[18px] font-bold text-[#0F766E]">
+                <div className="text-[9.5px] uppercase text-[#8B98A9]">Young Kids</div>
+                <div className="text-[18px] font-bold text-[#34D399]">
                   {corridorDrawerTown.scores.family_raising.toFixed(0)}
                 </div>
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
               {corridorDrawerTown.resolvedProfile && (
-                <div className="bg-white border border-[#DDD8CE] rounded-[2px] p-4 space-y-2">
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#57534E]">
+                <div className="bg-[#12161C] border border-[#222B37] rounded-[2px] p-4 space-y-2">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#8B98A9]">
                     Qualitative Deep-Dive
                   </div>
-                  <p className="text-[13px] font-semibold text-[#141413]">
+                  <p className="text-[13px] font-semibold text-[#F1F5F9]">
                     {corridorDrawerTown.resolvedProfile.tagline}
                   </p>
-                  <p className="text-[12px] text-[#44403C] leading-relaxed">
+                  <p className="text-[12px] text-[#CBD5E1] leading-relaxed">
                     {corridorDrawerTown.resolvedProfile.summary}
                   </p>
-                  <p className="text-[11.5px] text-[#78716C] pt-1 border-t border-[#F0ECE3]">
-                    <span className="font-semibold text-[#991B1B]">Tradeoff:</span>{' '}
+                  <p className="text-[11.5px] text-[#94A3B8] pt-1.5 border-t border-[#1E2530]">
+                    <span className="font-semibold text-[#FB7185]">Tradeoff:</span>{' '}
                     {corridorDrawerTown.resolvedProfile.tradeoff}
                   </p>
-                  <div className="text-[11px] font-mono text-[#57534E] pt-1">
+                  <div className="text-[11px] font-mono text-[#8B98A9] pt-1">
                     Transit: {corridorDrawerTown.resolvedProfile.railLine}
                   </div>
                 </div>
               )}
 
-              <div className="bg-white border border-[#DDD8CE] rounded-[2px] p-4 space-y-2">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#57534E] mb-2">
+              <div className="bg-[#12161C] border border-[#222B37] rounded-[2px] p-4 space-y-2">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#8B98A9] mb-2">
                   All 11 Pillar Scores (Cohort-Calibrated)
                 </div>
                 {ALL_PILLARS.map((pk) => {
@@ -1517,12 +1872,12 @@ export function NjPaCorridorView({
                   return (
                     <div key={pk}>
                       <div className="flex justify-between text-[11.5px] mb-0.5">
-                        <span className="font-medium text-[#141413]">{PILLAR_LABELS[pk].label}</span>
-                        <span className="num font-mono font-semibold">{val.toFixed(1)}</span>
+                        <span className="font-medium text-[#CBD5E1]">{PILLAR_LABELS[pk].label}</span>
+                        <span className="num font-mono font-semibold text-[#F1F5F9]">{val.toFixed(1)}</span>
                       </div>
-                      <div className="h-1.5 bg-[#EAE5DC] rounded-[1px] overflow-hidden">
+                      <div className="h-1.5 bg-[#1D2430] rounded-[1px] overflow-hidden">
                         <div
-                          className="h-full bg-[#1E40AF]"
+                          className="h-full bg-[#38BDF8]"
                           style={{ width: `${Math.min(100, Math.max(2, val))}%` }}
                         />
                       </div>
@@ -1532,12 +1887,12 @@ export function NjPaCorridorView({
               </div>
 
               {corridorDrawerTown.elo_matchups && corridorDrawerTown.elo_matchups.length > 0 && (
-                <div className="bg-white border border-[#DDD8CE] rounded-[2px] p-4 space-y-2.5">
+                <div className="bg-[#12161C] border border-[#222B37] rounded-[2px] p-4 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#57534E]">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#8B98A9]">
                       Pairwise Elo Matchups (NJ &amp; PA Cohort)
                     </div>
-                    <span className="font-mono text-[9.5px] uppercase text-[#78716C]">
+                    <span className="font-mono text-[9.5px] uppercase text-[#8B98A9]">
                       Bradley-Terry Cohort
                     </span>
                   </div>
@@ -1545,55 +1900,55 @@ export function NjPaCorridorView({
                     {corridorDrawerTown.elo_matchups.map((m, idx) => (
                       <div
                         key={`${m.pillar}-${m.opponent_id}-${idx}`}
-                        className="p-2.5 bg-[#F9F7F2] border border-[#E5E0D5] rounded-[2px]"
+                        className="p-2.5 bg-[#0F1318] border border-[#1E2530] rounded-[2px]"
                       >
                         <div className="flex items-center justify-between gap-2 mb-1">
                           <div className="flex items-center gap-1.5">
                             <span
                               className={`font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded-[2px] ${
                                 m.outcome === 'WIN'
-                                  ? 'bg-[#DCFCE7] text-[#166534]'
+                                  ? 'bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30'
                                   : m.outcome === 'LOSS'
-                                    ? 'bg-[#FEE2E2] text-[#991B1B]'
-                                    : 'bg-[#E7E5E4] text-[#44403C]'
+                                    ? 'bg-[#FB7185]/15 text-[#FB7185] border border-[#FB7185]/30'
+                                    : 'bg-[#1D2430] text-[#94A3B8] border border-[#2B3545]'
                               }`}
                             >
                               {m.outcome}
                             </span>
-                            <span className="text-[11px] font-semibold text-[#141413]">
+                            <span className="text-[11px] font-semibold text-[#F1F5F9]">
                               vs. {m.opponent_name}
                             </span>
                           </div>
-                          <span className="text-[10px] font-mono text-[#57534E]">
+                          <span className="text-[10px] font-mono text-[#8B98A9]">
                             {PILLAR_LABELS[m.pillar]?.short ?? m.pillar}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#44403C] leading-snug">{m.reason}</p>
+                        <p className="text-[11px] text-[#94A3B8] leading-snug">{m.reason}</p>
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              <div className="bg-white border border-[#DDD8CE] rounded-[2px] p-4 text-[12px] num space-y-1.5">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#57534E] mb-1">
+              <div className="bg-[#12161C] border border-[#222B37] rounded-[2px] p-4 text-[12px] num space-y-1.5 text-[#CBD5E1]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#8B98A9] mb-1">
                   Monthly Carry Breakdown (${incomeTier / 1000}k HH · 6.5% 30yr)
                 </div>
                 <div className="flex justify-between">
                   <span>Mortgage (20% down on ${corridorDrawerTown.cost_inputs.median_home_value.toLocaleString()})</span>
-                  <span className="font-mono font-semibold">${corridorDrawerTown.cost.monthlyMortgage.toLocaleString()}/mo</span>
+                  <span className="font-mono font-semibold text-[#F1F5F9]">${corridorDrawerTown.cost.monthlyMortgage.toLocaleString()}/mo</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Property Tax ({(corridorDrawerTown.cost_inputs.property_tax_rate * 100).toFixed(2)}%)</span>
-                  <span className="font-mono font-semibold">${corridorDrawerTown.cost.monthlyPropertyTax.toLocaleString()}/mo</span>
+                  <span className="font-mono font-semibold text-[#F1F5F9]">${corridorDrawerTown.cost.monthlyPropertyTax.toLocaleString()}/mo</span>
                 </div>
                 <div className="flex justify-between">
                   <span>State + Local Income Tax</span>
-                  <span className="font-mono font-semibold">${corridorDrawerTown.cost.monthlyIncomeTax.toLocaleString()}/mo</span>
+                  <span className="font-mono font-semibold text-[#F1F5F9]">${corridorDrawerTown.cost.monthlyIncomeTax.toLocaleString()}/mo</span>
                 </div>
-                <div className="flex justify-between pt-2 border-t border-[#EAE5DC] font-semibold">
+                <div className="flex justify-between pt-2 border-t border-[#1E2530] font-semibold text-[#F8FAFC]">
                   <span>All-In Monthly Carry</span>
-                  <span className="font-mono">${corridorDrawerTown.cost.monthlyTotal.toLocaleString()}/mo</span>
+                  <span className="font-mono text-[#38BDF8]">${corridorDrawerTown.cost.monthlyTotal.toLocaleString()}/mo</span>
                 </div>
               </div>
             </div>
